@@ -436,11 +436,26 @@ main:focus { outline: none; }
   color: var(--creme-2);
   text-wrap: pretty;
 }
+/* Amostra da tabela logo no topo: o preço aparece antes da primeira rolagem */
+.hero__prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--creme-2);
+}
+.hero__price { white-space: nowrap; }
+.hero__prices b { font-weight: 800; color: var(--cobre); }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 .hero__status { margin-top: 1.5rem; }
 @media (max-width: 29.99em) {
@@ -470,6 +485,10 @@ main:focus { outline: none; }
   background: var(--carvao-2);
 }
 .mirror__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+/* No celular o espelho fica quadrado: menos altura antes da tabela e sem o fundo desfocado do alto da foto */
+@media (max-width: 59.99em) {
+  .mirror__img { aspect-ratio: 1; object-position: 50% 75%; }
+}
 
 .pole {
   position: relative;
@@ -1276,6 +1295,7 @@ main:focus { outline: none; }
   .hero__title { animation: rise 0.5s var(--ease-out) both; }
   .hero__title-accent { animation: rise 0.5s var(--ease-out) 0.08s both; }
   .hero__lead { animation: fade-up 0.45s var(--ease-out) 0.12s both; }
+  .hero__prices { animation: fade-up 0.45s var(--ease-out) 0.17s both; }
   .hero__actions { animation: fade-up 0.45s var(--ease-out) 0.22s both; }
   .hero__status { animation: fade-up 0.4s var(--ease-out) 0.3s both; }
 
