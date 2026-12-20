@@ -120,10 +120,14 @@ O script `tools/set-phone.mjs` troca o número em todos os lugares de uma vez: l
 └── LICENSE
 ```
 
+### Como foi feito
+
+Eu escrevi o brief: escopo, direção visual, regras de animação e desempenho, e critérios de pronto. A construção foi feita com o [Claude Code](https://claude.com/claude-code) (Opus 5.5) e a skill [Impeccable](https://impeccable.style): código, tratamento das imagens, testes no Chrome DevTools, medições com o Lighthouse, publicação e esta documentação. Eu revisei o resultado.
+
 ### Decisões técnicas
 
 - **Direção visual fixada pelo brief.** O fluxo do Impeccable rodou sem entrevistas (`PRODUCT.md` e o surface brief em `.impeccable/` foram escritos a partir do brief), seguido de `animate`, `audit`, `critique` e `polish`. O `audit` deu 19/20 e o `critique` 27/32; os achados P2 foram corrigidos.
-- **Fotos do Pexels.** A API do Unsplash bloqueou acesso automatizado, então todas as fotos vêm do Pexels (licença Pexels), baixadas e otimizadas localmente.
+- **Fotos do Pexels** (licença Pexels), baixadas e servidas localmente, nunca por hotlink, em AVIF, WebP e JPG com 3 larguras cada.
 - **Fontes:** Big Shoulders Display (títulos, lembra letreiro de barbearia) e Schibsted Grotesk (texto), ambas OFL, auto-hospedadas em woff2 com subset latino. Só a fonte do título tem preload.
 - **Preços** inventados, mas plausíveis para o interior de Goiás (de R$ 15 a R$ 65).
 - **Wrangler como devDependency**, para fixar a versão no projeto.
@@ -273,10 +277,14 @@ npm run deploy
 └── LICENSE
 ```
 
+### How it was built
+
+I wrote the brief: scope, visual direction, motion and performance rules, and the definition of done. The build was done with [Claude Code](https://claude.com/claude-code) (Opus 5.5) and the [Impeccable](https://impeccable.style) skill: code, image processing, testing in Chrome DevTools, Lighthouse measurements, deployment and this documentation. I reviewed the result.
+
 ### Technical decisions
 
 - **Visual direction pinned by the brief.** The Impeccable flow ran without interviews (`PRODUCT.md` and the surface brief in `.impeccable/` were written from the brief), followed by `animate`, `audit`, `critique` and `polish`. The audit scored 19/20 and the critique 27/32; the P2 findings were fixed.
-- **Pexels photos.** The Unsplash API blocked automated access, so every photo comes from Pexels (Pexels license) and was downloaded and optimized locally.
+- **Pexels photos** (Pexels license), downloaded and served locally, never hotlinked, as AVIF, WebP and JPG in 3 widths each.
 - **Fonts:** Big Shoulders Display (headings, with a barbershop-sign feel) and Schibsted Grotesk (body), both OFL, self-hosted as Latin-subset woff2. Only the heading font is preloaded.
 - **Prices** are made up but plausible for inland Goiás (R$ 15 to R$ 65).
 - **Wrangler as a devDependency**, so the project pins its version.
