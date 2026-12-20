@@ -535,3 +535,186 @@ html:not(.js) .menu-toggle { display: none; }
   opacity: 0;
 }
 .status--large { margin-top: 1.25rem; font-size: var(--step-1); }
+
+/* ==========================================================================
+   Serviços: tábua de preços de cardápio antigo
+   ========================================================================== */
+.services { padding: var(--section-y) var(--gutter); }
+.board {
+  --focus: var(--tinta);
+  position: relative;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 1.2rem + 4vw, 3.75rem) clamp(1.1rem, 0.4rem + 4vw, 3.5rem);
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: 0.25rem;
+  box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.95), 0 2px 0 rgb(255 255 255 / 0.35) inset;
+}
+/* Moldura dupla de cardápio impresso */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgb(36 27 21 / 0.35);
+  outline: 1px solid rgb(36 27 21 / 0.18);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+  pointer-events: none;
+}
+.board :focus-visible { outline-color: var(--tinta); }
+
+.board__head { text-align: center; }
+.board__head .section-title { color: var(--tinta); }
+.board__head .section-title::after {
+  content: "";
+  display: block;
+  width: 6rem;
+  height: 0.75rem;
+  margin: 1.1rem auto 0;
+  background: var(--stripes) 0 0 / 24px 24px;
+  border-radius: 999px;
+}
+.board__note {
+  max-width: 40ch;
+  margin: 1rem auto 0;
+  color: var(--tinta-2);
+  font-size: 0.975rem;
+  text-wrap: pretty;
+}
+
+.menu-list { margin-top: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
+.menu-list > li + li { border-top: 1px solid rgb(36 27 21 / 0.12); }
+
+.menu-item {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  margin-inline: -0.75rem;
+  padding: 1rem 0.75rem 1.05rem;
+  border-radius: var(--radius);
+  color: var(--tinta);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease-out);
+}
+/* Elevação: fundo claro e sombra aparecem só por opacidade */
+.menu-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--papel-2);
+  box-shadow: 0 14px 28px -16px rgb(36 27 21 / 0.55), 0 0 0 1px rgb(36 27 21 / 0.08);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.menu-item:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+.menu-item__line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.menu-item__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.menu-item__aka { font-weight: 600; text-transform: none; color: var(--tinta-2); font-size: 0.8em; }
+/* Pontilhado entre serviço e preço; a versão "acesa" em cobre aparece por opacidade */
+.menu-item__leader {
+  position: relative;
+  flex: 1;
+  min-width: 1.5rem;
+  height: 0;
+  border-bottom: 2px dotted rgb(36 27 21 / 0.45);
+  transform: translateY(-0.3rem);
+}
+.menu-item__leader::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2px;
+  border-bottom: 2px dotted var(--cobre-escuro);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menu-item__price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.menu-item__price small {
+  margin-right: 0.15em;
+  font-size: 0.5em;
+  font-weight: 700;
+  vertical-align: 0.6em;
+}
+
+.menu-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  color: var(--tinta-2);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.menu-item__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 600;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+.menu-item__time .icon { width: 1.05rem; height: 1.05rem; color: var(--cobre-escuro); }
+.menu-item__desc { flex: 1 1 16rem; }
+.menu-item__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  color: var(--cobre-escuro);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: opacity 0.25s, transform 0.3s var(--ease-out);
+}
+.menu-item__cta .icon { width: 1.1rem; height: 1.1rem; }
+
+.menu-item:is(:hover, :focus-visible) { transform: translateY(-3px); }
+.menu-item:is(:hover, :focus-visible)::before,
+.menu-item:is(:hover, :focus-visible) .menu-item__leader::after { opacity: 1; }
+/* Toque no celular: resposta imediata */
+.menu-item:active { transform: scale(0.985); transition-duration: 0.08s; }
+.menu-item:active::before,
+.menu-item:active .menu-item__leader::after { opacity: 1; transition-duration: 0.05s; }
+
+@media (hover: hover) {
+  .menu-item__cta { opacity: 0; transform: translateX(-0.4rem); }
+  .menu-item:is(:hover, :focus-visible) .menu-item__cta { opacity: 1; transform: none; }
+}
+
+.board__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+  padding-top: 1.4rem;
+  border-top: 1px dashed rgb(36 27 21 / 0.3);
+  color: var(--tinta-2);
+  font-size: 0.925rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.board__foot .icon { color: var(--cobre-escuro); }
