@@ -950,3 +950,48 @@ html:not(.js) .menu-toggle { display: none; }
   letter-spacing: 0.04em;
 }
 .reviews__note { font-size: 0.95rem; }
+
+/* ==========================================================================
+   Horário
+   ========================================================================== */
+.hours { padding-bottom: var(--section-y); }
+.hours__inner { display: grid; gap: 1rem 4rem; align-items: start; }
+.hours__table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.hours__table tr { border-bottom: 1px dotted rgb(242 233 216 / 0.22); }
+.hours__table tr:first-child { border-top: 1px dotted rgb(242 233 216 / 0.22); }
+.hours__table th,
+.hours__table td { padding: 0.85rem 0; text-align: left; }
+.hours__table tbody th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.hours__table td { text-align: right; font-weight: 600; }
+.hours__table .is-closed th,
+.hours__table .is-closed td { color: var(--creme-3); font-weight: 400; }
+.hours__table .is-closed th { font-weight: 600; }
+.hours__table .is-today th,
+.hours__table .is-today td { color: var(--cobre-claro); }
+.today-tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--cobre);
+  color: var(--carvao);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: 0.25em;
+}
+@media (min-width: 60em) {
+  .hours__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hours .section-head { margin-bottom: 0; }
+}

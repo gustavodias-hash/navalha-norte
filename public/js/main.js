@@ -144,3 +144,72 @@ carousel.addEventListener('keydown', (e) => {
 });
 $('[data-carousel-controls]').hidden = false;
 updateButtons();
+
+/* ---------- Horário: "Aberto agora / Fechado agora" no fuso America/Sao_Paulo ---------- */
+// dia da semana (0 = domingo) -> [abre, fecha] em horas; null = fechado
+const HORARIO = { 0: null, 1: null, 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [8, 18] };
+const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const WEEKDAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+const relogioSP = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+});
+
+const agoraSP = () => {
+  const p = Object.fromEntries(relogioSP.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return { dia: WEEKDAY[p.weekday], minutos: Number(p.hour) * 60 + Number(p.minute) };
+};
+
+const proximaAbertura = (dia, minutos) => {
+  for (let i = 0; i < 7; i++) {
+    const d = (dia + i) % 7;
+    const h = HORARIO[d];
+    if (!h || (i === 0 && minutos >= h[0] * 60)) continue;
+    const quando = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : DIAS[d];
+    return `abre ${quando} às ${h[0]}h`;
+  }
+  return '';
+};
+
+const atualizarStatus = () => {
+  const { dia, minutos } = agoraSP();
+  const h = HORARIO[dia];
+  const aberto = Boolean(h) && minutos >= h[0] * 60 && minutos < h[1] * 60;
+  const faltam = aberto ? h[1] * 60 - minutos : 0;
+  const detalhe = aberto
+    ? (faltam <= 60 ? `fecha em ${faltam} min` : `fecha às ${h[1]}h`)
+    : proximaAbertura(dia, minutos);
+
+  for (const el of $$('[data-status]')) {
+    el.replaceChildren();
+    const dot = document.createElement('span');
+    dot.className = 'status__dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'status__label';
+    label.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    const extra = document.createElement('span');
+    extra.className = 'status__detail';
+    extra.textContent = `· ${detalhe}`;
+    el.append(dot, label, extra);
+    el.classList.toggle('is-open', aberto);
+    el.classList.add('is-ready');
+  }
+
+  for (const row of $$('[data-hours] tr[data-day]')) {
+    const hoje = Number(row.dataset.day) === dia;
+    row.classList.toggle('is-today', hoje);
+    const th = $('th', row);
+    let tag = $('.today-tag', th);
+    if (hoje && !tag) {
+      tag = document.createElement('span');
+      tag.className = 'today-tag';
+      tag.textContent = 'Hoje';
+      th.append(' ', tag);
+    } else if (!hoje && tag) {
+      tag.remove();
+    }
+  }
+};
+
+atualizarStatus();
+setInterval(atualizarStatus, 60_000);
