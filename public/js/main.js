@@ -270,14 +270,27 @@ mapBtn.addEventListener('click', () => {
 }, { once: true });
 
 /* ---------- WhatsApp flutuante: entra quando o hero sai da tela e pulsa 2 vezes, uma vez só ---------- */
+// Sai de cena enquanto a faixa de baixo da tela mostra conteúdo alinhado à direita ou outro botão de agendar
+// ([data-fab-avoid]: linhas da tabela de preços, horários, chamada final), para não cobrir nada.
 const waFloat = $('[data-wa-float]');
 let pulsou = false;
-new IntersectionObserver(([entry]) => {
-  const mostrar = !entry.isIntersecting;
+let heroNaTela = true;
+const cobrindo = new Set();
+const atualizarFlutuante = () => {
+  const mostrar = !heroNaTela && cobrindo.size === 0;
   waFloat.classList.toggle('is-visible', mostrar);
   if (mostrar && !pulsou) {
     pulsou = true;
     waFloat.classList.add('is-pulsing');
     waFloat.addEventListener('animationend', () => waFloat.classList.remove('is-pulsing'), { once: true });
   }
+};
+new IntersectionObserver(([entry]) => {
+  heroNaTela = entry.isIntersecting;
+  atualizarFlutuante();
 }).observe($('[data-hero]'));
+const faixaDoBotao = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) cobrindo[isIntersecting ? 'add' : 'delete'](target);
+  atualizarFlutuante();
+}, { rootMargin: '-82% 0px 0px 0px' });
+for (const el of $$('[data-fab-avoid]')) faixaDoBotao.observe(el);
