@@ -38,7 +38,8 @@ Execuções: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. O último rel
 - Depoimentos marcados como "Exemplo", num carrossel com scroll-snap, botões e teclado, sem autoplay.
 - Horário com indicador **Aberto/Fechado agora** calculado no fuso `America/Sao_Paulo`. Sem JS, aparece só a tabela.
 - Mapa em fachada: o iframe do Google Maps só carrega depois do clique, e nada de terceiros carrega antes disso.
-- Botão flutuante de WhatsApp, que aparece depois do hero.
+- Chamada final antes do rodapé ("Cadeira livre esta semana?"), com o status de aberto/fechado.
+- Botão flutuante de WhatsApp, que aparece depois do hero e sai da frente da tabela de preços e do horário.
 - Todos os links de WhatsApp funcionam sem JS.
 - SEO: title, description, canonical, Open Graph (1200×630), Twitter Card, JSON-LD `HairSalon`, `robots.txt` e `sitemap.xml`.
 - `_headers` com cache longo para ativos versionados, HTML sem cache e cabeçalhos de segurança. 404 própria.
@@ -195,7 +196,8 @@ Runs: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. The latest report is
 - Testimonials labeled "Exemplo" (sample), in a scroll-snap carousel with buttons and keyboard support, no autoplay.
 - Opening hours with a live **Open/Closed now** badge computed in the `America/Sao_Paulo` time zone. Without JS, only the table shows.
 - Map facade: the Google Maps iframe loads only on click, and no third-party requests happen before that.
-- Floating WhatsApp button that appears after the hero.
+- Closing call to action before the footer ("Cadeira livre esta semana?"), with the open/closed status.
+- Floating WhatsApp button that appears after the hero and steps aside over the price board and the hours.
 - Every WhatsApp link works without JS.
 - SEO: title, description, canonical, Open Graph (1200×630), Twitter Card, `HairSalon` JSON-LD, `robots.txt` and `sitemap.xml`.
 - `_headers` with long-lived caching for versioned assets, no-cache HTML and security headers. Custom 404 page.

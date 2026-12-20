@@ -1068,6 +1068,24 @@ main:focus { outline: none; }
    Localização: fachada do mapa (nada de terceiros antes do clique)
    ========================================================================== */
 .location { padding-block: var(--section-y); }
+
+/* ==========================================================================
+   Chamada final: o último momento da página é marcar horário, não o aviso
+   ========================================================================== */
+.closing { padding-block: var(--section-y); }
+.closing__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.closing__accent { display: block; color: var(--cobre); }
+.closing .section-lead { margin-inline: auto; }
+.closing .btn--primary { margin-top: 1.75rem; }
+.closing__status { justify-content: center; margin-top: 1.25rem; min-height: 3.2rem; align-content: start; }
+.closing__status .status__hint { text-align: center; }
+@media (max-width: 29.99em) {
+  .closing .btn--primary { width: 100%; }
+}
 .location__inner { display: grid; gap: 2.5rem; align-items: center; }
 .location__address {
   display: flex;
