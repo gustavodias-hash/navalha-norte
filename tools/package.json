@@ -4,7 +4,9 @@
   "description": "Ferramentas de desenvolvimento (otimização de imagens, capturas). O site em /public não depende disto.",
   "type": "module",
   "scripts": {
-    "images": "node optimize-images.mjs"
+    "images": "node optimize-images.mjs",
+    "stamp": "node stamp.mjs",
+    "icons": "node make-icons.mjs"
   },
   "devDependencies": {
     "sharp": "^0.34.0"
