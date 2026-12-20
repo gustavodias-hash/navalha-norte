@@ -853,6 +853,7 @@ main:focus { outline: none; }
   background: transparent;
   color: var(--creme);
   overflow: hidden;
+  touch-action: pinch-zoom; /* um dedo: o JS trata o deslizar; dois dedos: zoom do navegador */
 }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox::backdrop { background: rgb(14 10 8 / 0.94); }

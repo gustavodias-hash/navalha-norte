@@ -91,7 +91,7 @@ const lbFill = async (i) => {
   const { thumb, src } = lbSource(lbLinks[lbIndex]);
   lbImg.width = Number(thumb.getAttribute('width'));
   lbImg.height = Number(thumb.getAttribute('height'));
-  lbImg.alt = thumb.alt;
+  // A legenda (figcaption, aria-live) descreve a foto e é anunciada ao trocar; o alt vazio evita ler duas vezes
   lbCaption.textContent = `${thumb.alt} (${lbIndex + 1} de ${lbLinks.length})`;
   lbImg.src = src;
   try {
@@ -128,7 +128,31 @@ for (const [i, link] of lbLinks.entries()) {
 $('[data-lightbox-close]').addEventListener('click', () => dialog.close());
 $('[data-lightbox-prev]').addEventListener('click', () => lbFill(lbIndex - 1));
 $('[data-lightbox-next]').addEventListener('click', () => lbFill(lbIndex + 1));
-dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+// Toque: deslizar para o lado troca a foto; deslizar para baixo fecha (o pinch-zoom continua com o navegador)
+let toque = null;
+let deslizou = false;
+dialog.addEventListener('pointerdown', (e) => {
+  deslizou = false;
+  toque = e.pointerType === 'mouse' || e.target.closest('button') ? null : { x: e.clientX, y: e.clientY, id: e.pointerId };
+});
+dialog.addEventListener('pointerup', (e) => {
+  if (!toque || e.pointerId !== toque.id) return;
+  const dx = e.clientX - toque.x;
+  const dy = e.clientY - toque.y;
+  toque = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    deslizou = true;
+    lbFill(lbIndex + (dx < 0 ? 1 : -1));
+  } else if (dy > 80 && dy > Math.abs(dx) * 1.5) {
+    deslizou = true;
+    dialog.close();
+  }
+});
+dialog.addEventListener('pointercancel', () => { toque = null; });
+dialog.addEventListener('click', (e) => {
+  if (deslizou) { deslizou = false; return; }
+  if (e.target === dialog) dialog.close();
+});
 dialog.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') lbFill(lbIndex - 1);
   if (e.key === 'ArrowRight') lbFill(lbIndex + 1);
