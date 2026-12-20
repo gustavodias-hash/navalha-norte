@@ -1142,3 +1142,54 @@ html:not(.js) .menu-toggle { display: none; }
 @media (min-width: 48em) {
   .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
+
+/* ==========================================================================
+   Botão flutuante do WhatsApp
+   ========================================================================== */
+.wa-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--cobre);
+  color: var(--carvao);
+  box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.75), 0 0 0 3px var(--carvao), 0 0 0 4px rgb(211 139 93 / 0.5);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease-out);
+}
+.wa-float .icon { width: 1.75rem; height: 1.75rem; stroke-width: 1.6; }
+.wa-float:active { transform: scale(0.92); }
+.wa-float:focus-visible { outline: 2px solid var(--creme); outline-offset: 6px; }
+/* Anel do pulso (só opacity/transform) */
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cobre);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Com JS: escondido até o hero sair da tela */
+.js .wa-float {
+  opacity: 0;
+  transform: translateY(160%);
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s, visibility 0s 0.5s;
+}
+.js .wa-float.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition: transform 0.55s var(--ease-out), opacity 0.3s, visibility 0s;
+}
+.js .wa-float.is-visible:active { transform: scale(0.92); transition-duration: 0.12s; }
+/* Espaço para o botão flutuante não cobrir o crédito no fim da página */
+.site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }

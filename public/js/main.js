@@ -232,3 +232,16 @@ mapBtn.addEventListener('click', () => {
   map.append(iframe);
   iframe.focus();
 }, { once: true });
+
+/* ---------- WhatsApp flutuante: entra quando o hero sai da tela e pulsa 2 vezes, uma vez só ---------- */
+const waFloat = $('[data-wa-float]');
+let pulsou = false;
+new IntersectionObserver(([entry]) => {
+  const mostrar = !entry.isIntersecting;
+  waFloat.classList.toggle('is-visible', mostrar);
+  if (mostrar && !pulsou) {
+    pulsou = true;
+    waFloat.classList.add('is-pulsing');
+    waFloat.addEventListener('animationend', () => waFloat.classList.remove('is-pulsing'), { once: true });
+  }
+}).observe($('[data-hero]'));
