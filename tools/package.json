@@ -6,7 +6,8 @@
   "scripts": {
     "images": "node optimize-images.mjs",
     "stamp": "node stamp.mjs",
-    "icons": "node make-icons.mjs"
+    "icons": "node make-icons.mjs",
+    "phone": "node set-phone.mjs"
   },
   "devDependencies": {
     "sharp": "^0.34.0"

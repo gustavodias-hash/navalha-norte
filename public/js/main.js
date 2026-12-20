@@ -1,6 +1,6 @@
 // Navalha Norte: melhorias progressivas. A página funciona sem este arquivo.
 
-// Número do WhatsApp (placeholder inválido de propósito). Troque aqui e no JSON-LD do index.html.
+// Número do WhatsApp (placeholder inválido de propósito). Para trocar em todo o site: npm run phone -- 55DDNUMERO
 const WHATSAPP = '5500000000000';
 const MENSAGEM = 'Olá! Vi o site da Navalha Norte e quero agendar';
 

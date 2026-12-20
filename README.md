@@ -76,6 +76,7 @@ cd tools && npm install
 npm run images   # regenera AVIF/WebP/JPG a partir de tools/raw/
 npm run icons    # og.jpg, apple-touch-icon e ícones do manifest
 npm run stamp    # atualiza o ?v=<hash> do CSS/JS no HTML
+npm run phone -- 55DDNUMERO   # troca o número de WhatsApp (veja abaixo)
 ```
 
 ### Publicar
@@ -88,7 +89,14 @@ npm run deploy         # wrangler deploy
 
 O `wrangler.jsonc` publica a pasta `public/` com `not_found_handling: "404-page"`.
 
-**Trocar o número de WhatsApp:** localize e substitua `5500000000000` no projeto. Ele aparece na constante do `main.js`, no JSON-LD e nos `href` do HTML, que são o fallback sem JS.
+### Trocar o número de WhatsApp
+
+```bash
+npm run phone -- 5564999990000   # 55 + DDD + número
+npm run deploy
+```
+
+O script `tools/set-phone.mjs` troca o número em todos os lugares de uma vez: links `wa.me` do `index.html` e do `404.html` (o fallback sem JS), texto do rodapé no formato `(DD) 00000-0000`, `telephone` do JSON-LD e a constante `WHATSAPP` do `main.js`. Se algum desses pontos não for encontrado, nenhum arquivo é alterado. No fim, ele roda o `stamp`, para o cache não servir o JS com o número antigo.
 
 ### Estrutura
 
@@ -221,6 +229,7 @@ cd tools && npm install
 npm run images   # rebuild AVIF/WebP/JPG from tools/raw/
 npm run icons    # og.jpg, apple-touch-icon and manifest icons
 npm run stamp    # refresh the ?v=<hash> on CSS/JS in the HTML
+npm run phone -- 55DDNUMBER   # change the WhatsApp number (see below)
 ```
 
 ### Deploy
@@ -233,7 +242,14 @@ npm run deploy         # wrangler deploy
 
 `wrangler.jsonc` publishes the `public/` folder with `not_found_handling: "404-page"`.
 
-**Changing the WhatsApp number:** find and replace `5500000000000` across the project. It appears in the `main.js` constant, in the JSON-LD, and in the HTML `href`s, which are the no-JS fallback.
+### Changing the WhatsApp number
+
+```bash
+npm run phone -- 5564999990000   # 55 + area code + number
+npm run deploy
+```
+
+`tools/set-phone.mjs` updates the number everywhere at once: the `wa.me` links in `index.html` and `404.html` (the no-JS fallback), the footer text formatted as `(DD) 00000-0000`, the JSON-LD `telephone`, and the `WHATSAPP` constant in `main.js`. If any of those spots is missing, no file is changed. It then runs `stamp`, so caches never serve the JS with the old number.
 
 ### Structure
 
