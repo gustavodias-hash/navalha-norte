@@ -995,3 +995,150 @@ html:not(.js) .menu-toggle { display: none; }
   .hours__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .hours .section-head { margin-bottom: 0; }
 }
+
+/* ==========================================================================
+   Localização: fachada do mapa (nada de terceiros antes do clique)
+   ========================================================================== */
+.location { padding-block: var(--section-y); }
+.location__inner { display: grid; gap: 2.5rem; align-items: center; }
+.location__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.location__address .icon { width: 1.5rem; height: 1.5rem; margin-top: 0.2rem; color: var(--cobre); }
+.location__note { margin-top: 0.9rem; max-width: 42ch; color: var(--creme-2); font-size: 0.95rem; }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 1.1rem;
+  color: var(--cobre-claro);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(230 166 121 / 0.45);
+  text-underline-offset: 0.3em;
+}
+.text-link .icon { transition: transform 0.25s var(--ease-out); }
+.text-link:hover .icon { transform: translateX(3px); }
+
+.map {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--carvao-3);
+  border-radius: var(--radius);
+  background: #241d18;
+}
+.map__art { width: 100%; height: 100%; }
+.map__overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: end center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1rem clamp(1rem, 0.5rem + 2vw, 1.75rem);
+  background: linear-gradient(to top, rgb(21 16 13 / 0.75), rgb(21 16 13 / 0) 60%);
+  text-align: center;
+}
+.map__hint {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius);
+  background: rgb(21 16 13 / 0.75);
+  color: var(--creme-2);
+  font-size: 0.85rem;
+}
+/* Carregamento com listras do poste */
+.map__loading {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.5rem;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.map__loading::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -24px;
+  background: var(--stripes) 0 0 / 24px 24px;
+  animation: stripes-slide 0.6s linear infinite;
+}
+.map.is-loading .map__loading { opacity: 1; }
+.map.is-loading .map__overlay { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.map.is-loaded iframe { opacity: 1; }
+.map.is-loaded .map__overlay { display: none; }
+
+@media (min-width: 60em) {
+  .location__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+.site-footer {
+  padding: clamp(3rem, 2rem + 4vw, 4.5rem) 0 calc(2rem + env(safe-area-inset-bottom));
+  background: var(--carvao-fundo);
+  border-top: 2px solid var(--cobre);
+  color: var(--creme-2);
+  font-size: 0.95rem;
+}
+.site-footer__grid { display: grid; gap: 2rem; }
+.site-footer__brand p { margin-top: 0.75rem; max-width: 30ch; }
+.logo--footer { margin-right: 0; }
+.site-footer__title {
+  margin-bottom: 0.75rem;
+  color: var(--creme);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.site-footer__list { display: grid; gap: 0.35rem; margin: 0; padding: 0; }
+.site-footer__list li { display: flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; }
+.site-footer__list .icon { color: var(--cobre); }
+.site-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  color: var(--creme);
+  text-decoration-color: rgb(242 233 216 / 0.35);
+}
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--carvao-3);
+  font-size: 0.875rem;
+}
+.site-footer__bottom a {
+  display: inline-block;
+  padding-block: 0.7rem;
+  color: var(--cobre-claro);
+  font-weight: 600;
+}
+.site-footer__disclaimer { padding-block: 0.7rem; color: var(--creme-2); }
+@media (min-width: 48em) {
+  .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}

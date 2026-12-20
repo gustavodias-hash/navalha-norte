@@ -213,3 +213,22 @@ const atualizarStatus = () => {
 
 atualizarStatus();
 setInterval(atualizarStatus, 60_000);
+
+/* ---------- Mapa com fachada: o iframe do Google só entra depois do clique ---------- */
+const map = $('[data-map]');
+const mapBtn = $('[data-map-open]');
+mapBtn.hidden = false;
+$('[data-map-hint]').hidden = false;
+mapBtn.addEventListener('click', () => {
+  map.classList.add('is-loading');
+  const iframe = document.createElement('iframe');
+  iframe.src = 'https://www.google.com/maps?q=Centro,+Rio+Verde+-+GO&output=embed';
+  iframe.title = 'Mapa do Centro de Rio Verde (GO) no Google Maps';
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  iframe.allowFullscreen = true;
+  iframe.addEventListener('load', () => {
+    map.classList.replace('is-loading', 'is-loaded');
+  }, { once: true });
+  map.append(iframe);
+  iframe.focus();
+}, { once: true });
