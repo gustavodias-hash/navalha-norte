@@ -50,7 +50,7 @@ Execuções: 99/100/100/100 · 100/100/100/100 · 99/100/100/100. O último rela
 Todas usam só `transform` e `opacity`, e respeitam `prefers-reduced-motion`:
 
 - Entrada do hero em CSS, em até 700 ms e sem atrasar o LCP. Zoom lento na foto só em telas grandes.
-- Listras do poste girando devagar só nos primeiros 5 s; depois, só no hover/foco do hero (WCAG 2.2.2).
+- Listras do poste girando devagar só nos primeiros 5 s; depois, só com o mouse sobre o poste ou a foto (WCAG 2.2.2).
 - Revelação ao rolar com `animation-timeline: view()` dentro de `@supports`, com fallback por IntersectionObserver.
 - Serviços: o item sobe no hover/foco, o pontilhado "acende" e há resposta a `:active`.
 - Zoom da galeria no hover; lightbox com View Transitions.
@@ -209,7 +209,7 @@ Runs: 99/100/100/100 · 100/100/100/100 · 99/100/100/100. The latest report is 
 Everything animates only `transform` and `opacity`, and respects `prefers-reduced-motion`:
 
 - CSS hero entrance of at most 700 ms that does not delay LCP. A slow photo zoom runs on large screens only.
-- Slowly turning barber-pole stripes for the first 5 s only; after that, only on hero hover/focus (WCAG 2.2.2).
+- Slowly turning barber-pole stripes for the first 5 s only; after that, only while the pointer is over the pole or the photo (WCAG 2.2.2).
 - Scroll reveals with `animation-timeline: view()` inside `@supports`, with an IntersectionObserver fallback.
 - Services: items lift on hover/focus, the dotted leader "lights up", and items respond to `:active`.
 - Gallery zoom on hover; View Transitions in the lightbox.

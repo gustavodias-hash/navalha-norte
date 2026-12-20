@@ -42,7 +42,7 @@ document.addEventListener('click', (e) => {
 matchMedia('(min-width: 60em)').addEventListener('change', () => setMenu(false));
 
 /* ---------- Movimento decorativo com fim (WCAG 2.2.2) ---------- */
-// Poste do hero: gira no máximo 5 s depois do carregamento; depois, só no hover/foco do hero (CSS)
+// Poste do hero: gira no máximo 5 s depois do carregamento; depois, só com o mouse sobre o poste ou a foto (CSS)
 const pole = $('[data-pole]');
 if (pole) {
   pole.classList.add('is-running');

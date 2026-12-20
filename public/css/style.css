@@ -514,9 +514,9 @@ main:focus { outline: none; }
   animation: pole-spin 3.2s linear infinite;
   animation-play-state: paused;
 }
-/* Gira até 5 s depois do carregamento (o JS marca is-running) e depois só no hover/foco do hero (WCAG 2.2.2) */
+/* Gira até 5 s depois do carregamento (o JS marca is-running); depois, só com o mouse sobre o poste ou a foto (WCAG 2.2.2) */
 .pole__stripes.is-running,
-.hero:is(:hover, :focus-within) .pole__stripes { animation-play-state: running; }
+.hero__media:hover .pole__stripes { animation-play-state: running; }
 /* Brilho de vidro do poste, fixo por cima das listras */
 .pole::after {
   content: "";
