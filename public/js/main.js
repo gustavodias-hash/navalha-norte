@@ -48,3 +48,68 @@ const poleObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('is-running', isIntersecting);
 });
 for (const pole of $$('[data-pole]')) poleObserver.observe(pole);
+
+/* ---------- Galeria: lightbox com <dialog> + View Transitions (melhoria progressiva) ---------- */
+const dialog = $('[data-lightbox-dialog]');
+const lbImg = $('[data-lightbox-img]');
+const lbCaption = $('[data-lightbox-caption]');
+const lbLinks = $$('[data-lightbox]');
+let lbIndex = 0;
+
+// Mesmo formato que o navegador escolheu na miniatura; 800 ou 1280 px conforme a tela
+const lbSource = (link) => {
+  const thumb = $('img', link);
+  const match = thumb.currentSrc.match(/\.(avif|webp|jpg)$/);
+  const ext = match ? match[1] : 'jpg';
+  const width = innerWidth * devicePixelRatio > 900 ? 1280 : 800;
+  return { thumb, src: link.getAttribute('href').replace(/-1280\.jpg$/, `-${width}.${ext}`) };
+};
+
+const lbFill = async (i) => {
+  lbIndex = (i + lbLinks.length) % lbLinks.length;
+  const { thumb, src } = lbSource(lbLinks[lbIndex]);
+  lbImg.width = Number(thumb.getAttribute('width'));
+  lbImg.height = Number(thumb.getAttribute('height'));
+  lbImg.alt = thumb.alt;
+  lbCaption.textContent = `${thumb.alt} (${lbIndex + 1} de ${lbLinks.length})`;
+  lbImg.src = src;
+  try {
+    await Promise.race([lbImg.decode(), new Promise((resolve) => setTimeout(resolve, 700))]);
+  } catch {
+    // imagem ainda carregando: segue sem esperar
+  }
+};
+
+const lbOpen = async (i) => {
+  const { thumb } = lbSource(lbLinks[i]);
+  if (!document.startViewTransition || reduceMotion.matches) {
+    await lbFill(i);
+    dialog.showModal();
+    return;
+  }
+  thumb.style.viewTransitionName = 'foto';
+  const transition = document.startViewTransition(async () => {
+    thumb.style.viewTransitionName = '';
+    await lbFill(i);
+    lbImg.style.viewTransitionName = 'foto';
+    dialog.showModal();
+  });
+  transition.finished.finally(() => { lbImg.style.viewTransitionName = ''; });
+};
+
+for (const [i, link] of lbLinks.entries()) {
+  link.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    lbOpen(i);
+  });
+}
+$('[data-lightbox-close]').addEventListener('click', () => dialog.close());
+$('[data-lightbox-prev]').addEventListener('click', () => lbFill(lbIndex - 1));
+$('[data-lightbox-next]').addEventListener('click', () => lbFill(lbIndex + 1));
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') lbFill(lbIndex - 1);
+  if (e.key === 'ArrowRight') lbFill(lbIndex + 1);
+});
+dialog.addEventListener('close', () => lbLinks[lbIndex].focus({ preventScroll: true }));
