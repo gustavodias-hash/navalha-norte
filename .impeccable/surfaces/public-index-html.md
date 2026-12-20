@@ -50,4 +50,4 @@ Signature interaction: no cardápio, a linha pontilhada "acende" em cobre e a li
 Motion grammar: entrada escalonada curta no hero (CSS), listras do poste em deslize lento contínuo (pausa fora da tela e com reduced motion), revelação ao rolar via scroll-driven animations com fallback IO.
 
 ## Open decisions (decided by builder, recorded in README)
-Preços plausíveis para Rio Verde; nomes fictícios dos depoimentos; fotos escolhidas do Unsplash.
+Preços plausíveis para Rio Verde; nomes fictícios dos depoimentos; fotos escolhidas do Pexels.
