@@ -127,7 +127,7 @@ Eu escrevi o brief: escopo, direção visual, regras de animação e desempenho,
 
 ### Decisões técnicas
 
-- **Direção visual fixada pelo brief.** O fluxo do Impeccable rodou sem entrevistas (`PRODUCT.md` e o surface brief em `.impeccable/` foram escritos a partir do brief), seguido de `animate`, `audit`, `critique` e `polish`. O `audit` deu 19/20 e o `critique` 27/32; os achados P2 foram corrigidos.
+- **Direção visual fixada pelo brief.** O fluxo do Impeccable rodou sem entrevistas (`PRODUCT.md` e o surface brief em `.impeccable/` foram escritos a partir do brief), seguido de `animate`, `audit`, `critique` e `polish`. O `audit` deu 19/20. O `critique` final rodou com dois subagentes isolados (revisão de design e detector no navegador), deu 24/32 e apontou 1 achado P1 e 9 P2, todos corrigidos: preços no topo, status que respeita o último encaixe, botão flutuante que não cobre conteúdo, tabela em dois grupos, galeria sem letreiros estrangeiros, lightbox com anúncio e gesto de deslizar, e uma chamada final antes do rodapé.
 - **Fotos do Pexels** (licença Pexels), baixadas e servidas localmente, nunca por hotlink, em AVIF, WebP e JPG com 3 larguras cada.
 - **Galeria coerente com a casa:** sem letreiros estrangeiros nem marcas legíveis (uma foto foi recortada) e com uma correção leve para tons quentes e escuros nas fotos que destoavam. Foto alterada ganha nome novo, porque as imagens têm cache `immutable`.
 - **Fontes:** Big Shoulders Display (títulos, lembra letreiro de barbearia) e Schibsted Grotesk (texto), ambas OFL, auto-hospedadas em woff2 com subset latino. Só a fonte do título tem preload.
@@ -286,7 +286,7 @@ I wrote the brief: scope, visual direction, motion and performance rules, and th
 
 ### Technical decisions
 
-- **Visual direction pinned by the brief.** The Impeccable flow ran without interviews (`PRODUCT.md` and the surface brief in `.impeccable/` were written from the brief), followed by `animate`, `audit`, `critique` and `polish`. The audit scored 19/20 and the critique 27/32; the P2 findings were fixed.
+- **Visual direction pinned by the brief.** The Impeccable flow ran without interviews (`PRODUCT.md` and the surface brief in `.impeccable/` were written from the brief), followed by `animate`, `audit`, `critique` and `polish`. The audit scored 19/20. The final critique ran with two isolated sub-agents (design review and in-browser detector), scored 24/32 and raised 1 P1 and 9 P2 findings, all fixed: prices in the hero, a status that respects the last booking slot, a floating button that no longer covers content, a two-group price board, a gallery without foreign signage, an announced and swipeable lightbox, and a closing call before the footer.
 - **Pexels photos** (Pexels license), downloaded and served locally, never hotlinked, as AVIF, WebP and JPG in 3 widths each.
 - **A gallery that fits the shop:** no foreign signage or legible brands (one photo was cropped), plus a light warm, low-key grade on the photos that clashed. A changed photo gets a new file name, because images are cached as `immutable`.
 - **Fonts:** Big Shoulders Display (headings, with a barbershop-sign feel) and Schibsted Grotesk (body), both OFL, self-hosted as Latin-subset woff2. Only the heading font is preloaded.
