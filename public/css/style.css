@@ -486,7 +486,9 @@ main:focus { outline: none; }
   animation: pole-spin 3.2s linear infinite;
   animation-play-state: paused;
 }
-.pole__stripes.is-running { animation-play-state: running; }
+/* Gira até 5 s depois do carregamento (o JS marca is-running) e depois só no hover/foco do hero (WCAG 2.2.2) */
+.pole__stripes.is-running,
+.hero:is(:hover, :focus-within) .pole__stripes { animation-play-state: running; }
 /* Brilho de vidro do poste, fixo por cima das listras */
 .pole::after {
   content: "";
@@ -1259,9 +1261,9 @@ main:focus { outline: none; }
 /* Listras do botão principal giram no hover/foco */
 .btn--primary:is(:hover, :focus-visible) .btn__pole { animation: pole-spin 0.9s linear infinite; }
 
-/* Ponto de "Aberto agora": pulso discreto, pausado fora da tela */
+/* Ponto de "Aberto agora": pulsa 3 vezes quando entra na tela e para (WCAG 2.2.2) */
 .status.is-open .status__dot::after {
-  animation: ring-pulse 2.4s var(--ease-out) infinite;
+  animation: ring-pulse 2.4s var(--ease-out) 3;
   animation-play-state: paused;
 }
 .status.is-open.is-running .status__dot::after { animation-play-state: running; }

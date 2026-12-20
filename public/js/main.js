@@ -41,11 +41,18 @@ document.addEventListener('click', (e) => {
 });
 matchMedia('(min-width: 60em)').addEventListener('change', () => setMenu(false));
 
-/* ---------- Loops decorativos (poste, ponto de "Aberto"): só rodam quando visíveis ---------- */
+/* ---------- Movimento decorativo com fim (WCAG 2.2.2) ---------- */
+// Poste do hero: gira no máximo 5 s depois do carregamento; depois, só no hover/foco do hero (CSS)
+const pole = $('[data-pole]');
+if (pole) {
+  pole.classList.add('is-running');
+  setTimeout(() => pole.classList.remove('is-running'), Math.max(0, 5000 - performance.now()));
+}
+// Ponto de "Aberto agora": os 3 pulsos só correm enquanto o status está na tela
 const loopObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('is-running', isIntersecting);
 });
-for (const el of $$('[data-pole], [data-status]')) loopObserver.observe(el);
+for (const el of $$('[data-status]')) loopObserver.observe(el);
 
 /* ---------- Revelação ao rolar: alternativa via IntersectionObserver ---------- */
 if (!CSS.supports('animation-timeline: view()')) {
@@ -194,19 +201,21 @@ const atualizarStatus = () => {
     : proximaAbertura(dia, minutos);
 
   for (const el of $$('[data-status]')) {
-    el.replaceChildren();
-    const dot = document.createElement('span');
-    dot.className = 'status__dot';
-    dot.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
-    label.className = 'status__label';
-    label.textContent = aberto ? 'Aberto agora' : 'Fechado agora';
-    const extra = document.createElement('span');
-    extra.className = 'status__detail';
-    extra.textContent = `· ${detalhe}`;
-    el.append(dot, label, extra);
+    // Monta uma vez e depois só atualiza o texto: recriar o ponto reiniciaria o pulso a cada minuto
+    if (!el.classList.contains('is-ready')) {
+      const dot = document.createElement('span');
+      dot.className = 'status__dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.className = 'status__label';
+      const extra = document.createElement('span');
+      extra.className = 'status__detail';
+      el.append(dot, label, extra);
+      el.classList.add('is-ready');
+    }
+    $('.status__label', el).textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    $('.status__detail', el).textContent = `· ${detalhe}`;
     el.classList.toggle('is-open', aberto);
-    el.classList.add('is-ready');
   }
 
   for (const row of $$('[data-hours] tr[data-day]')) {

@@ -49,11 +49,11 @@ Execuções: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. O último rel
 Todas usam só `transform` e `opacity`, e respeitam `prefers-reduced-motion`:
 
 - Entrada do hero em CSS, em até 700 ms e sem atrasar o LCP. Zoom lento na foto só em telas grandes.
-- Listras do poste girando devagar, pausadas fora da tela (IntersectionObserver).
+- Listras do poste girando devagar só nos primeiros 5 s; depois, só no hover/foco do hero (WCAG 2.2.2).
 - Revelação ao rolar com `animation-timeline: view()` dentro de `@supports`, com fallback por IntersectionObserver.
 - Serviços: o item sobe no hover/foco, o pontilhado "acende" e há resposta a `:active`.
 - Zoom da galeria no hover; lightbox com View Transitions.
-- Ponto pulsante em "Aberto agora"; o botão flutuante pulsa duas vezes ao entrar.
+- Ponto de "Aberto agora" pulsa 3 vezes quando entra na tela e para; o botão flutuante pulsa duas vezes ao entrar.
 - Microinterações nos botões. Sem cursor customizado, scroll-jacking nem smooth scroll via JS.
 
 ### Stack
@@ -194,11 +194,11 @@ Runs: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. The latest report is
 Everything animates only `transform` and `opacity`, and respects `prefers-reduced-motion`:
 
 - CSS hero entrance of at most 700 ms that does not delay LCP. A slow photo zoom runs on large screens only.
-- Slowly turning barber-pole stripes, paused off-screen (IntersectionObserver).
+- Slowly turning barber-pole stripes for the first 5 s only; after that, only on hero hover/focus (WCAG 2.2.2).
 - Scroll reveals with `animation-timeline: view()` inside `@supports`, with an IntersectionObserver fallback.
 - Services: items lift on hover/focus, the dotted leader "lights up", and items respond to `:active`.
 - Gallery zoom on hover; View Transitions in the lightbox.
-- Pulsing dot on "Aberto agora" (open now); the floating button pulses twice when it appears.
+- The "Aberto agora" (open now) dot pulses 3 times when it scrolls into view, then stops; the floating button pulses twice when it appears.
 - Micro-interactions on all buttons. No custom cursor, scroll-jacking or JS smooth scrolling.
 
 ### Stack
