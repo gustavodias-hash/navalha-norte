@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: __SITE_URL__/sitemap.xml
+Sitemap: https://navalha-norte.gustavoabreudias86.workers.dev/sitemap.xml

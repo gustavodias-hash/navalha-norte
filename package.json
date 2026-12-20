@@ -1,0 +1,13 @@
+{
+  "name": "navalha-norte",
+  "private": true,
+  "description": "Landing page de demonstração (barbearia fictícia). Site estático em /public, sem build.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
