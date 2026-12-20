@@ -10,7 +10,7 @@ const OUT = '../public/img';
 // id do Pexels -> nome local, larguras e recorte opcional (proporção largura/altura)
 const PHOTOS = [
   { id: '2521978', name: 'hero-navalha', widths: [480, 800, 1200], ratio: 4 / 5, focusY: 0.12 },
-  { id: '1319462', name: 'maquina-nuca', widths: [480, 800, 1280] },
+  { id: '3356174', name: 'maquina-degrade', widths: [480, 800, 1280] },
   { id: '12505400', name: 'poltrona-vermelha', widths: [480, 800, 1280] },
   { id: '3654937', name: 'navalha-antiga', widths: [480, 800, 1280] },
   { id: '5584458', name: 'tesoura-pente', widths: [480, 800, 1280] },

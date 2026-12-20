@@ -140,7 +140,7 @@ Fotos (todas do [Pexels](https://www.pexels.com), [licença Pexels](https://www.
 | Arquivo | Foto | Autor |
 |---|---|---|
 | `hero-navalha` | [Barber shaving a mans beard](https://www.pexels.com/photo/2521978/) | Th2city Santana |
-| `maquina-nuca` | [Man Cutting Hair](https://www.pexels.com/photo/1319462/) | Nikolaos Dimou |
+| `maquina-degrade` | [Person Using Hair Razor on Man's Hair](https://www.pexels.com/photo/3356174/) | Engin Akyurt |
 | `poltrona-vermelha` | [Barber Studio Interior](https://www.pexels.com/photo/12505400/) | Jonathan Cooper |
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Foto 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
@@ -293,7 +293,7 @@ Photos (all from [Pexels](https://www.pexels.com), [Pexels license](https://www.
 | File | Photo | Author |
 |---|---|---|
 | `hero-navalha` | [Barber shaving a mans beard](https://www.pexels.com/photo/2521978/) | Th2city Santana |
-| `maquina-nuca` | [Man Cutting Hair](https://www.pexels.com/photo/1319462/) | Nikolaos Dimou |
+| `maquina-degrade` | [Person Using Hair Razor on Man's Hair](https://www.pexels.com/photo/3356174/) | Engin Akyurt |
 | `poltrona-vermelha` | [Barber Studio Interior](https://www.pexels.com/photo/12505400/) | Jonathan Cooper |
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Photo 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
