@@ -304,6 +304,7 @@ main:focus { outline: none; }
   align-items: center;
   gap: 0.45rem;
   min-height: 2.75rem;
+  flex-shrink: 0;
   margin-right: auto;
   color: var(--creme);
   text-decoration: none;
@@ -340,7 +341,6 @@ main:focus { outline: none; }
 }
 .menu-toggle:active { transform: scale(0.95); }
 .menu-toggle .icon { width: 1.4rem; height: 1.4rem; }
-html:not(.js) .menu-toggle { display: none; }
 
 .site-nav__list {
   display: flex;
@@ -363,25 +363,24 @@ html:not(.js) .menu-toggle { display: none; }
 }
 .site-nav a:hover { color: var(--cobre-claro); }
 
+@media (max-width: 24.99em) {
+  .logo__word { font-size: 1.35rem; }
+  .logo__mark { width: 1.35rem; height: 1.35rem; }
+  .header-cta .icon { display: none; }
+  .menu-toggle { padding: 0 0.5rem; }
+}
 @media (max-width: 59.99em) {
   .header-cta { padding: 0 0.85rem; }
   .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  /* Com JS: painel suspenso. Sem JS: fileira rolável abaixo da barra. */
+  /* Painel suspenso (a versão sem JS, uma fileira rolável, vem do <noscript> no HTML) */
   .site-nav {
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 0 var(--gutter);
-    overflow-x: auto;
-    background: rgb(21 16 13 / 0.97);
-  }
-  .js .site-nav {
     top: calc(100% - 0.25rem);
     left: var(--gutter);
     right: var(--gutter);
     padding: 0.5rem;
+    background: rgb(21 16 13 / 0.97);
     border: 1px solid var(--carvao-3);
     border-radius: var(--radius);
     box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.9);
@@ -390,15 +389,15 @@ html:not(.js) .menu-toggle { display: none; }
     transform: translateY(-0.5rem);
     transition: opacity 0.2s, transform 0.25s var(--ease-out), visibility 0s 0.25s;
   }
-  .js .site-nav[data-open] {
+  .site-nav[data-open] {
     visibility: visible;
     opacity: 1;
     transform: none;
     transition: opacity 0.2s, transform 0.25s var(--ease-out);
   }
-  .js .site-nav__list { flex-direction: column; }
-  .js .site-nav a { min-height: 3rem; font-size: 1.0625rem; }
-  .js .site-nav a + a, .js .site-nav li + li { border-top: 1px solid var(--carvao-3); }
+  .site-nav__list { flex-direction: column; }
+  .site-nav a { min-height: 3rem; font-size: 1.0625rem; }
+  .site-nav li + li { border-top: 1px solid var(--carvao-3); }
 }
 
 @media (min-width: 60em) {
@@ -1143,8 +1142,13 @@ html:not(.js) .menu-toggle { display: none; }
   font-weight: 600;
 }
 .site-footer__disclaimer { padding-block: 0.7rem; color: var(--creme-2); }
-@media (min-width: 48em) {
+@media (min-width: 40em) {
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .site-footer__brand { grid-column: 1 / -1; }
+}
+@media (min-width: 60em) {
   .site-footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+  .site-footer__brand { grid-column: auto; }
 }
 
 /* ==========================================================================
@@ -1179,22 +1183,22 @@ html:not(.js) .menu-toggle { display: none; }
   opacity: 0;
   pointer-events: none;
 }
-/* Com JS: escondido até o hero sair da tela */
-.js .wa-float {
+/* Escondido até o hero sair da tela (sem JS, o <noscript> do HTML o mostra) */
+.wa-float {
   opacity: 0;
   transform: translateY(160%);
   pointer-events: none;
   visibility: hidden;
   transition: transform 0.5s var(--ease-out), opacity 0.3s, visibility 0s 0.5s;
 }
-.js .wa-float.is-visible {
+.wa-float.is-visible {
   opacity: 1;
   transform: none;
   pointer-events: auto;
   visibility: visible;
   transition: transform 0.55s var(--ease-out), opacity 0.3s, visibility 0s;
 }
-.js .wa-float.is-visible:active { transform: scale(0.92); transition-duration: 0.12s; }
+.wa-float.is-visible:active { transform: scale(0.92); transition-duration: 0.12s; }
 /* Espaço para o botão flutuante não cobrir o crédito no fim da página */
 .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
@@ -1288,10 +1292,10 @@ html:not(.js) .menu-toggle { display: none; }
       animation-range: entry 0% entry 70%;
     }
   }
-  /* ...e IntersectionObserver como alternativa (só com JS; sem JS nada fica escondido) */
+  /* ...e IntersectionObserver como alternativa: o JS só marca o que ainda está fora da tela; sem JS nada some */
   @supports not (animation-timeline: view()) {
-    .js .reveal { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
-    .js .reveal:not(.is-in) { opacity: 0; transform: translateY(1.5rem); }
+    .reveal { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+    .reveal.is-pending { opacity: 0; transform: translateY(1.5rem); }
   }
 }
 
@@ -1303,10 +1307,16 @@ html:not(.js) .menu-toggle { display: none; }
     animation-delay: 0s !important;
     scroll-behavior: auto !important;
   }
-  .js .wa-float { transform: none; }
+  .wa-float { transform: none; }
   .menu-item:is(:hover, :focus-visible) .menu-item__body,
   .menu-item:is(:hover, :focus-visible)::before,
   .gallery__link:is(:hover, :focus-visible) img,
   .text-link:hover .icon { transform: none; }
-  .js .site-nav { transform: none; }
+  .site-nav { transform: none; }
+}
+
+/* Impressão: nada de revelação pendente nem botão flutuante */
+@media print {
+  .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .wa-float, .site-header, .divider { display: none !important; }
 }

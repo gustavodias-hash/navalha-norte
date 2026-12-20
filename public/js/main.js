@@ -8,8 +8,6 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-document.documentElement.classList.add('js');
-
 /* ---------- Links de WhatsApp: todos montados a partir da constante ---------- */
 const waUrl = (servico) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(servico ? `${MENSAGEM}: ${servico}.` : `${MENSAGEM} um horário.`)}`;
@@ -51,10 +49,14 @@ for (const el of $$('[data-pole], [data-status]')) loopObserver.observe(el);
 
 /* ---------- Revelação ao rolar: alternativa via IntersectionObserver ---------- */
 if (!CSS.supports('animation-timeline: view()')) {
+  // 1ª chamada: esconde só o que está fora da tela; depois revela ao entrar
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-in');
+      if (!entry.isIntersecting) {
+        entry.target.classList.add('is-pending');
+        continue;
+      }
+      entry.target.classList.remove('is-pending');
       revealObserver.unobserve(entry.target);
     }
   }, { rootMargin: '0px 0px -8% 0px' });
