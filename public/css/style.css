@@ -844,3 +844,109 @@ html:not(.js) .menu-toggle { display: none; }
   .lightbox__nav--next { left: auto; right: 1rem; }
   .lightbox__img { max-height: calc(100dvh - 9rem); }
 }
+
+/* ==========================================================================
+   Depoimentos: carrossel com scroll-snap, sem autoplay
+   ========================================================================== */
+.reviews { padding-block: var(--section-y); }
+.section-head--split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.carousel-controls { display: flex; gap: 0.6rem; }
+.carousel-controls[hidden] { display: none; }
+
+.carousel {
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0.5rem var(--gutter) 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--carvao-3) transparent;
+  border-radius: var(--radius);
+}
+.carousel:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .carousel { scroll-behavior: smooth; }
+}
+@media (min-width: 80em) {
+  .carousel { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+}
+.carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85%, 24rem);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.quote { scroll-snap-align: start; }
+.quote figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--carvao-2);
+  border: 1px solid var(--carvao-3);
+  border-radius: var(--radius);
+}
+.quote blockquote { flex: 1; }
+.quote blockquote p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.quote blockquote p::before {
+  content: "“";
+  display: block;
+  height: 2.2rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--cobre);
+}
+.tag {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgb(211 139 93 / 0.6);
+  border-radius: 999px;
+  color: var(--cobre-claro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--carvao-3);
+}
+.quote figcaption strong { display: block; font-weight: 600; }
+.quote figcaption span span { color: var(--creme-2); font-size: 0.9rem; }
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+.reviews__note { font-size: 0.95rem; }

@@ -113,3 +113,34 @@ dialog.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') lbFill(lbIndex + 1);
 });
 dialog.addEventListener('close', () => lbLinks[lbIndex].focus({ preventScroll: true }));
+
+/* ---------- Depoimentos: anterior/próximo e setas do teclado (sem autoplay) ---------- */
+const carousel = $('[data-carousel]');
+const track = $('[data-carousel-track]');
+const prevBtn = $('[data-carousel-prev]');
+const nextBtn = $('[data-carousel-next]');
+const slides = [...track.children];
+
+// A rolagem suave vem do CSS (scroll-behavior), respeitando reduced motion
+const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+const go = (dir) => carousel.scrollBy({ left: dir * step() });
+const updateButtons = () => {
+  const max = carousel.scrollWidth - carousel.clientWidth - 2;
+  prevBtn.disabled = carousel.scrollLeft <= 2;
+  nextBtn.disabled = carousel.scrollLeft >= max;
+};
+let ticking = false;
+carousel.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { updateButtons(); ticking = false; });
+}, { passive: true });
+prevBtn.addEventListener('click', () => go(-1));
+nextBtn.addEventListener('click', () => go(1));
+carousel.addEventListener('keydown', (e) => {
+  if (e.target !== carousel) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+});
+$('[data-carousel-controls]').hidden = false;
+updateButtons();
