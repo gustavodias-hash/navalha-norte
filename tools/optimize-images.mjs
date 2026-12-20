@@ -18,7 +18,7 @@ const PHOTOS = [
   { id: '3654937', name: 'navalha-antiga', widths: [480, 800, 1280] },
   { id: '5584458', name: 'tesoura-pente', widths: [480, 800, 1280] },
   { id: '19287846', name: 'barba-navalha', widths: [480, 800, 1280] },
-  { id: '8552626', name: 'ferramentas-mesa', widths: [480, 800, 1280], crop: { left: 0, top: 0, width: 0.78, height: 1 } },
+  { id: '7697490', name: 'navalha-tesoura', widths: [480, 800, 1280] },
   { id: '7697280', name: 'tesoura-volume', widths: [480, 800, 1280] },
   { id: '3992850', name: 'cadeiras-couro', widths: [480, 800, 1280], grade: 0.93 },
 ];
