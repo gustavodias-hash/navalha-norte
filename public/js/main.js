@@ -43,11 +43,23 @@ document.addEventListener('click', (e) => {
 });
 matchMedia('(min-width: 60em)').addEventListener('change', () => setMenu(false));
 
-/* ---------- Listras do poste: só giram quando visíveis ---------- */
-const poleObserver = new IntersectionObserver((entries) => {
+/* ---------- Loops decorativos (poste, ponto de "Aberto"): só rodam quando visíveis ---------- */
+const loopObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('is-running', isIntersecting);
 });
-for (const pole of $$('[data-pole]')) poleObserver.observe(pole);
+for (const el of $$('[data-pole], [data-status]')) loopObserver.observe(el);
+
+/* ---------- Revelação ao rolar: alternativa via IntersectionObserver ---------- */
+if (!CSS.supports('animation-timeline: view()')) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-in');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const el of $$('.reveal')) revealObserver.observe(el);
+}
 
 /* ---------- Galeria: lightbox com <dialog> + View Transitions (melhoria progressiva) ---------- */
 const dialog = $('[data-lightbox-dialog]');
@@ -143,7 +155,7 @@ carousel.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
 });
 $('[data-carousel-controls]').hidden = false;
-updateButtons();
+requestAnimationFrame(updateButtons);
 
 /* ---------- Horário: "Aberto agora / Fechado agora" no fuso America/Sao_Paulo ---------- */
 // dia da semana (0 = domingo) -> [abre, fecha] em horas; null = fechado

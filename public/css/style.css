@@ -596,7 +596,7 @@ html:not(.js) .menu-toggle { display: none; }
   color: var(--tinta);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.12s var(--ease-out);
 }
 /* Elevação: fundo claro e sombra aparecem só por opacidade */
 .menu-item::before {
@@ -691,7 +691,11 @@ html:not(.js) .menu-toggle { display: none; }
 }
 .menu-item__cta .icon { width: 1.1rem; height: 1.1rem; }
 
-.menu-item:is(:hover, :focus-visible) { transform: translateY(-3px); }
+.menu-item__body { display: block; transition: transform 0.3s var(--ease-out); }
+.menu-item::before { transition: opacity 0.25s, transform 0.3s var(--ease-out); }
+/* O link fica parado; superfície e conteúdo sobem juntos (sem tremer na borda do ponteiro) */
+.menu-item:is(:hover, :focus-visible) .menu-item__body,
+.menu-item:is(:hover, :focus-visible)::before { transform: translateY(-3px); }
 .menu-item:is(:hover, :focus-visible)::before,
 .menu-item:is(:hover, :focus-visible) .menu-item__leader::after { opacity: 1; }
 /* Toque no celular: resposta imediata */
@@ -1193,3 +1197,78 @@ html:not(.js) .menu-toggle { display: none; }
 .js .wa-float.is-visible:active { transform: scale(0.92); transition-duration: 0.12s; }
 /* Espaço para o botão flutuante não cobrir o crédito no fim da página */
 .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+
+/* ==========================================================================
+   Movimento: só transform e opacity. Conteúdo visível por padrão.
+   ========================================================================== */
+@keyframes pole-spin { to { transform: translateY(24px); } }
+@keyframes stripes-slide { to { transform: translateX(24px); } }
+@keyframes rise { from { transform: translateY(0.3em); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(0.9rem); } }
+@keyframes slow-zoom { from { transform: scale(1.07); } }
+@keyframes ring-pulse {
+  0% { opacity: 0.75; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Listras do botão principal giram no hover/foco */
+.btn--primary:is(:hover, :focus-visible) .btn__pole { animation: pole-spin 0.9s linear infinite; }
+
+/* Ponto de "Aberto agora": pulso discreto, pausado fora da tela */
+.status.is-open .status__dot::after {
+  animation: ring-pulse 2.4s var(--ease-out) infinite;
+  animation-play-state: paused;
+}
+.status.is-open.is-running .status__dot::after { animation-play-state: running; }
+
+/* WhatsApp flutuante: pulsa 2 vezes ao entrar e para */
+.wa-float.is-pulsing::after { animation: ring-pulse 1.1s var(--ease-out) 0.45s 2; }
+
+/* Entrada do hero: CSS puro, até 700 ms. O título nunca começa invisível (não atrasa o LCP). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title { animation: rise 0.5s var(--ease-out) both; }
+  .hero__title-accent { animation: rise 0.5s var(--ease-out) 0.08s both; }
+  .hero__lead { animation: fade-up 0.45s var(--ease-out) 0.12s both; }
+  .hero__actions { animation: fade-up 0.45s var(--ease-out) 0.22s both; }
+  .hero__status { animation: fade-up 0.4s var(--ease-out) 0.3s both; }
+
+  @media (min-width: 60em) {
+    .mirror__img { animation: slow-zoom 7s var(--ease-out) both; }
+  }
+}
+
+/* Revelação ao rolar: CSS scroll-driven onde houver suporte... */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+  /* ...e IntersectionObserver como alternativa (só com JS; sem JS nada fica escondido) */
+  @supports not (animation-timeline: view()) {
+    .js .reveal { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+    .js .reveal:not(.is-in) { opacity: 0; transform: translateY(1.5rem); }
+  }
+}
+
+/* Movimento reduzido: sem deslocamento espacial; estados continuam legíveis por cor e opacidade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .js .wa-float { transform: none; }
+  .menu-item:is(:hover, :focus-visible) .menu-item__body,
+  .menu-item:is(:hover, :focus-visible)::before,
+  .gallery__link:is(:hover, :focus-visible) img,
+  .text-link:hover .icon { transform: none; }
+  .js .site-nav { transform: none; }
+}
