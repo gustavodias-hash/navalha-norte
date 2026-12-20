@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="tubo"><rect x="22" y="12" width="20" height="40" rx="10"/></clipPath>
+    <pattern id="listras" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="12" height="12" fill="#efe5d2"/>
+      <rect width="12" height="6" fill="#b8322a"/>
+    </pattern>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1c1612"/>
+  <g clip-path="url(#tubo)"><rect x="22" y="12" width="20" height="40" fill="url(#listras)"/></g>
+  <rect x="22" y="12" width="20" height="40" rx="10" fill="none" stroke="#d38b5d" stroke-width="2.5"/>
+  <rect x="18" y="6" width="28" height="7" rx="3.5" fill="#d38b5d"/>
+  <rect x="18" y="51" width="28" height="7" rx="3.5" fill="#d38b5d"/>
+</svg>

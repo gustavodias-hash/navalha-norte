@@ -1199,6 +1199,44 @@ html:not(.js) .menu-toggle { display: none; }
 .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
 /* ==========================================================================
+   Página 404
+   ========================================================================== */
+.notfound {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.1rem;
+  min-height: 100svh;
+  width: min(100% - 2 * var(--gutter), 46rem);
+  margin-inline: auto;
+  padding-block: 3rem;
+}
+.notfound__pole {
+  width: 4rem;
+  height: 0.75rem;
+  background: var(--stripes) 0 0 / 24px 24px;
+  border-radius: 999px;
+}
+.notfound__code {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(6rem, 3rem + 14vw, 10rem);
+  line-height: 0.8;
+  color: var(--cobre);
+}
+.notfound__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 3.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.notfound__text { max-width: 44ch; color: var(--creme-2); }
+.notfound__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.notfound__disclaimer { margin-top: 2rem; color: var(--creme-3); font-size: 0.875rem; }
+
+/* ==========================================================================
    Movimento: só transform e opacity. Conteúdo visível por padrão.
    ========================================================================== */
 @keyframes pole-spin { to { transform: translateY(24px); } }
