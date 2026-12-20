@@ -48,7 +48,7 @@ if (pole) {
   pole.classList.add('is-running');
   setTimeout(() => pole.classList.remove('is-running'), Math.max(0, 5000 - performance.now()));
 }
-// Ponto de "Aberto agora": os 3 pulsos só correm enquanto o status está na tela
+// Ponto de "Aberto agora": os 2 pulsos só correm enquanto o status está na tela
 const loopObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('is-running', isIntersecting);
 });

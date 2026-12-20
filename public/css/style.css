@@ -1351,9 +1351,9 @@ main:focus { outline: none; }
 /* Listras do botão principal giram no hover/foco */
 .btn--primary:is(:hover, :focus-visible) .btn__pole { animation: pole-spin 0.9s linear infinite; }
 
-/* Ponto de "Aberto agora": pulsa 3 vezes quando entra na tela e para (WCAG 2.2.2) */
+/* Ponto de "Aberto agora": 2 pulsos de 2,4 s (4,8 s no total) quando entra na tela, e para (WCAG 2.2.2) */
 .status.is-open .status__dot::after {
-  animation: ring-pulse 2.4s var(--ease-out) 3;
+  animation: ring-pulse 2.4s var(--ease-out) 2;
   animation-play-state: paused;
 }
 .status.is-open.is-running .status__dot::after { animation-play-state: running; }
