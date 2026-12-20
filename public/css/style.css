@@ -450,6 +450,14 @@ main:focus { outline: none; }
   color: var(--creme-2);
 }
 .hero__price { white-space: nowrap; }
+/* Mesmo selo "Exemplo" dos depoimentos, em linha: os preços são inventados */
+.tag.tag--inline {
+  position: static;
+  align-self: center;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
 .hero__prices b { font-weight: 800; color: var(--cobre); }
 .hero__actions {
   display: flex;
