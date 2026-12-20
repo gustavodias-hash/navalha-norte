@@ -702,10 +702,9 @@ main:focus { outline: none; }
 .menu-item:active::before,
 .menu-item:active .menu-item__leader::after { opacity: 1; transition-duration: 0.05s; }
 
-@media (hover: hover) {
-  .menu-item__cta { opacity: 0; transform: translateX(-0.4rem); }
-  .menu-item:is(:hover, :focus-visible) .menu-item__cta { opacity: 1; transform: none; }
-}
+/* O "Agendar" fica sempre à vista; no hover/foco só a seta avança */
+.menu-item__cta .icon { transition: transform 0.25s var(--ease-out); }
+.menu-item:is(:hover, :focus-visible) .menu-item__cta .icon { transform: translateX(3px); }
 
 .board__foot {
   display: flex;
