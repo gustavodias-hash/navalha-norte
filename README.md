@@ -26,9 +26,9 @@ Três execuções com `npx lighthouse` (perfil mobile padrão), mediana:
 
 | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **100** | **100** | **100** | **100** | 1,5 s | 0 | 20 ms |
+| **99** | **100** | **100** | **100** | 1,6 s | 0 | 100 ms |
 
-Execuções: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. O último relatório está em [`docs/lighthouse/`](docs/lighthouse/) (HTML e JSON).
+Execuções: 99/100/100/100 · 100/100/100/100 · 99/100/100/100. O último relatório está em [`docs/lighthouse/`](docs/lighthouse/) (HTML e JSON).
 
 ### Recursos
 
@@ -185,9 +185,9 @@ Median of three `npx lighthouse` runs (default mobile profile):
 
 | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **100** | **100** | **100** | **100** | 1.5 s | 0 | 20 ms |
+| **99** | **100** | **100** | **100** | 1.6 s | 0 | 100 ms |
 
-Runs: 100/100/100/100 · 100/100/100/100 · 99/100/100/100. The latest report is in [`docs/lighthouse/`](docs/lighthouse/) (HTML and JSON).
+Runs: 99/100/100/100 · 100/100/100/100 · 99/100/100/100. The latest report is in [`docs/lighthouse/`](docs/lighthouse/) (HTML and JSON).
 
 ### Features
 
