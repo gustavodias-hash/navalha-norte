@@ -182,3 +182,356 @@ main:focus { outline: none; }
   border-block: 2px solid var(--cobre);
   opacity: 0.9;
 }
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--creme);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.125rem;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease-out);
+}
+.btn:active { transform: translateY(1px) scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
+
+/* Brilho do hover só com opacidade */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.14);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:hover::after { opacity: 1; }
+
+.btn--primary {
+  --btn-bg: var(--cobre);
+  --btn-fg: var(--carvao);
+  padding-left: 1.9rem;
+  box-shadow: 0 10px 24px -12px rgb(211 139 93 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+/* Detalhe do poste: faixa listrada na borda esquerda do botão principal */
+.btn__pole {
+  position: absolute;
+  top: -24px;
+  bottom: 0;
+  left: 0;
+  width: 0.55rem;
+  background: var(--stripes) 0 0 / 24px 24px;
+  border-right: 1px solid rgb(28 22 18 / 0.35);
+}
+
+.btn--ghost {
+  --btn-fg: var(--creme);
+  box-shadow: inset 0 0 0 1px rgb(242 233 216 / 0.38);
+}
+.btn--ghost::after { background: rgb(242 233 216 / 0.08); }
+
+.btn--light {
+  --btn-bg: var(--creme);
+  --btn-fg: var(--carvao);
+  box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.7);
+}
+
+.btn--small {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  --btn-bg: var(--cobre);
+  --btn-fg: var(--carvao);
+}
+
+/* ==========================================================================
+   Cabeçalho fixo
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+}
+/* Fundo sólido que aparece e "encolhe" ao rolar (só opacity e transform) */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(21 16 13 / 0.97);
+  border-bottom: 1px solid rgb(211 139 93 / 0.35);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.8);
+  opacity: 0;
+  transform-origin: top;
+  transition: opacity 0.3s, transform 0.35s var(--ease-out);
+}
+.site-header.is-scrolled::before { opacity: 1; transform: scaleY(0.8); }
+
+.site-header__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  width: min(100% - 2 * var(--gutter), var(--maxw));
+  margin-inline: auto;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-header.is-scrolled .site-header__bar { transform: translateY(-0.45rem); }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  color: var(--creme);
+  text-decoration: none;
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-header.is-scrolled .logo { transform: scale(0.9); }
+.logo__mark { width: 1.6rem; height: 1.6rem; color: var(--cobre); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.logo__word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.logo__norte { color: var(--cobre); }
+
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s var(--ease-out);
+}
+.menu-toggle:active { transform: scale(0.95); }
+.menu-toggle .icon { width: 1.4rem; height: 1.4rem; }
+html:not(.js) .menu-toggle { display: none; }
+
+.site-nav__list {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: var(--radius);
+  color: var(--creme);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.site-nav a:hover { color: var(--cobre-claro); }
+
+@media (max-width: 59.99em) {
+  .header-cta { padding: 0 0.85rem; }
+  .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Com JS: painel suspenso. Sem JS: fileira rolável abaixo da barra. */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    background: rgb(21 16 13 / 0.97);
+  }
+  .js .site-nav {
+    top: calc(100% - 0.25rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    padding: 0.5rem;
+    border: 1px solid var(--carvao-3);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.9);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s, transform 0.25s var(--ease-out), visibility 0s 0.25s;
+  }
+  .js .site-nav[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s, transform 0.25s var(--ease-out);
+  }
+  .js .site-nav__list { flex-direction: column; }
+  .js .site-nav a { min-height: 3rem; font-size: 1.0625rem; }
+  .js .site-nav a + a, .js .site-nav li + li { border-top: 1px solid var(--carvao-3); }
+}
+
+@media (min-width: 60em) {
+  :root { --header-h: 5rem; }
+  .menu-toggle { display: none; }
+  .site-nav { margin-right: 0.75rem; }
+}
+
+/* ==========================================================================
+   Topo (hero)
+   ========================================================================== */
+.hero {
+  padding: calc(var(--header-h) + clamp(1.5rem, 1rem + 3vw, 3.5rem)) 0 clamp(3.5rem, 2rem + 6vw, 6.5rem);
+}
+.hero__inner {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+  width: min(100% - 2 * var(--gutter), var(--maxw));
+  margin-inline: auto;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-hero);
+  line-height: 0.93;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.hero__title-accent { display: block; color: var(--cobre); }
+.hero__lead {
+  margin-top: 1.4rem;
+  max-width: 36ch;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--creme-2);
+  text-wrap: pretty;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.hero__status { margin-top: 1.5rem; }
+@media (max-width: 29.99em) {
+  .hero__actions .btn { flex: 1 1 100%; }
+}
+
+/* Espelho de topo arqueado com moldura de cobre, ao lado do poste */
+.hero__media {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+.mirror {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem;
+  border-radius: 50% 50% 0.6rem 0.6rem / 40% 40% 0.5rem 0.5rem;
+  background: linear-gradient(155deg, #f0b98d 0%, #a85f35 38%, #e3a274 62%, #7a4024 100%);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+.mirror picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 50% 50% 0.35rem 0.35rem / 40% 40% 0.3rem 0.3rem;
+  background: var(--carvao-2);
+}
+.mirror__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+.pole {
+  position: relative;
+  flex: 0 0 0.9rem;
+  margin-block: 12% 4%;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px var(--cobre), 0 0 0 4px var(--carvao), 0 0 0 5px rgb(211 139 93 / 0.4);
+}
+.pole__stripes {
+  position: absolute;
+  inset: -24px 0 0;
+  background: var(--stripes) 0 0 / 24px 24px;
+  animation: pole-spin 3.2s linear infinite;
+  animation-play-state: paused;
+}
+.pole__stripes.is-running { animation-play-state: running; }
+/* Brilho de vidro do poste, fixo por cima das listras */
+.pole::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.35), rgb(255 255 255 / 0.25) 35%, rgb(0 0 0 / 0.3));
+}
+
+@media (min-width: 60em) {
+  .hero { min-height: min(100svh, 56rem); display: grid; align-items: center; }
+  .hero__inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; }
+  .hero__media { width: min(100%, 32rem); justify-self: end; }
+  .pole { flex-basis: 1.1rem; }
+}
+
+/* ==========================================================================
+   Status aberto/fechado (preenchido por JS; sem JS fica vazio e invisível)
+   ========================================================================== */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  min-height: 1.6em;
+  font-weight: 600;
+  visibility: hidden;
+}
+.status.is-ready { visibility: visible; }
+.status__label { color: var(--creme); }
+.status__detail { color: var(--creme-2); font-weight: 400; }
+.status__dot {
+  position: relative;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--cobre);
+}
+.status.is-open .status__dot { background: var(--verde); }
+.status.is-open .status__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--verde);
+  opacity: 0;
+}
+.status--large { margin-top: 1.25rem; font-size: var(--step-1); }
