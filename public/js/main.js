@@ -191,13 +191,20 @@ const proximaAbertura = (dia, minutos) => {
   return '';
 };
 
+// Último encaixe 40 minutos antes de fechar (o mesmo que a nota da seção de horário diz)
+const ENCAIXE_MIN = 40;
+const hora = (min) => `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+
 const atualizarStatus = () => {
   const { dia, minutos } = agoraSP();
   const h = HORARIO[dia];
-  const aberto = Boolean(h) && minutos >= h[0] * 60 && minutos < h[1] * 60;
-  const faltam = aberto ? h[1] * 60 - minutos : 0;
+  const ultimo = h ? h[1] * 60 - ENCAIXE_MIN : 0;
+  const dentro = Boolean(h) && minutos >= h[0] * 60 && minutos < h[1] * 60;
+  const aberto = dentro && minutos < ultimo;
+  const encerrado = dentro && !aberto;
+  const rotulo = aberto ? 'Aberto agora' : encerrado ? 'Encaixes encerrados' : 'Fechado agora';
   const detalhe = aberto
-    ? (faltam <= 60 ? `fecha em ${faltam} min` : `fecha às ${h[1]}h`)
+    ? (ultimo - minutos <= 60 ? `último encaixe às ${hora(ultimo)}` : `fecha às ${h[1]}h`)
     : proximaAbertura(dia, minutos);
 
   for (const el of $$('[data-status]')) {
@@ -211,9 +218,15 @@ const atualizarStatus = () => {
       const extra = document.createElement('span');
       extra.className = 'status__detail';
       el.append(dot, label, extra);
+      if (el.hasAttribute('data-status-hint')) {
+        const hint = document.createElement('span');
+        hint.className = 'status__hint';
+        hint.textContent = 'Pode mandar mensagem agora: a gente responde assim que abrir.';
+        el.append(hint);
+      }
       el.classList.add('is-ready');
     }
-    $('.status__label', el).textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+    $('.status__label', el).textContent = rotulo;
     $('.status__detail', el).textContent = `· ${detalhe}`;
     el.classList.toggle('is-open', aberto);
   }
