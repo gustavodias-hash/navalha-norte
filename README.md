@@ -129,6 +129,7 @@ Eu escrevi o brief: escopo, direção visual, regras de animação e desempenho,
 
 - **Direção visual fixada pelo brief.** O fluxo do Impeccable rodou sem entrevistas (`PRODUCT.md` e o surface brief em `.impeccable/` foram escritos a partir do brief), seguido de `animate`, `audit`, `critique` e `polish`. O `audit` deu 19/20 e o `critique` 27/32; os achados P2 foram corrigidos.
 - **Fotos do Pexels** (licença Pexels), baixadas e servidas localmente, nunca por hotlink, em AVIF, WebP e JPG com 3 larguras cada.
+- **Galeria coerente com a casa:** sem letreiros estrangeiros nem marcas legíveis (uma foto foi recortada) e com uma correção leve para tons quentes e escuros nas fotos que destoavam. Foto alterada ganha nome novo, porque as imagens têm cache `immutable`.
 - **Fontes:** Big Shoulders Display (títulos, lembra letreiro de barbearia) e Schibsted Grotesk (texto), ambas OFL, auto-hospedadas em woff2 com subset latino. Só a fonte do título tem preload.
 - **Preços** inventados, mas plausíveis para o interior de Goiás (de R$ 15 a R$ 65).
 - **Wrangler como devDependency**, para fixar a versão no projeto.
@@ -146,13 +147,13 @@ Fotos (todas do [Pexels](https://www.pexels.com), [licença Pexels](https://www.
 |---|---|---|
 | `hero-navalha` | [Barber shaving a mans beard](https://www.pexels.com/photo/2521978/) | Th2city Santana |
 | `maquina-degrade` | [Person Using Hair Razor on Man's Hair](https://www.pexels.com/photo/3356174/) | Engin Akyurt |
-| `poltrona-vermelha` | [Barber Studio Interior](https://www.pexels.com/photo/12505400/) | Jonathan Cooper |
+| `cadeira-bancada` | [A Black Leather Barber Chair](https://www.pexels.com/photo/7697709/) | RDNE Stock project |
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Foto 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
 | `tesoura-pente` | [Barber Cutting Hair](https://www.pexels.com/photo/5584458/) | Renan Rezende |
-| `ferramentas` | [Close-Up Shot of Barbershop Tools](https://www.pexels.com/photo/8552626/) | Ej Agumbay |
+| `ferramentas-mesa` | [Close-Up Shot of Barbershop Tools](https://www.pexels.com/photo/8552626/) | Ej Agumbay |
 | `tesoura-volume` | [Foto 7697280](https://www.pexels.com/photo/7697280/) | RDNE Stock project |
-| `cadeira-espelho` | [Vintage Style Barber Chair in Modern Barbershop](https://www.pexels.com/photo/30547746/) | MaGicA Production |
+| `cadeiras-couro` | [Brown and Black Leather Padded Chair](https://www.pexels.com/photo/3992850/) | cottonbro studio |
 
 Fontes: [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) e [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), ambas [SIL Open Font License 1.1](https://openfontlicense.org).
 
@@ -287,6 +288,7 @@ I wrote the brief: scope, visual direction, motion and performance rules, and th
 
 - **Visual direction pinned by the brief.** The Impeccable flow ran without interviews (`PRODUCT.md` and the surface brief in `.impeccable/` were written from the brief), followed by `animate`, `audit`, `critique` and `polish`. The audit scored 19/20 and the critique 27/32; the P2 findings were fixed.
 - **Pexels photos** (Pexels license), downloaded and served locally, never hotlinked, as AVIF, WebP and JPG in 3 widths each.
+- **A gallery that fits the shop:** no foreign signage or legible brands (one photo was cropped), plus a light warm, low-key grade on the photos that clashed. A changed photo gets a new file name, because images are cached as `immutable`.
 - **Fonts:** Big Shoulders Display (headings, with a barbershop-sign feel) and Schibsted Grotesk (body), both OFL, self-hosted as Latin-subset woff2. Only the heading font is preloaded.
 - **Prices** are made up but plausible for inland Goiás (R$ 15 to R$ 65).
 - **Wrangler as a devDependency**, so the project pins its version.
@@ -304,13 +306,13 @@ Photos (all from [Pexels](https://www.pexels.com), [Pexels license](https://www.
 |---|---|---|
 | `hero-navalha` | [Barber shaving a mans beard](https://www.pexels.com/photo/2521978/) | Th2city Santana |
 | `maquina-degrade` | [Person Using Hair Razor on Man's Hair](https://www.pexels.com/photo/3356174/) | Engin Akyurt |
-| `poltrona-vermelha` | [Barber Studio Interior](https://www.pexels.com/photo/12505400/) | Jonathan Cooper |
+| `cadeira-bancada` | [A Black Leather Barber Chair](https://www.pexels.com/photo/7697709/) | RDNE Stock project |
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Photo 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
 | `tesoura-pente` | [Barber Cutting Hair](https://www.pexels.com/photo/5584458/) | Renan Rezende |
-| `ferramentas` | [Close-Up Shot of Barbershop Tools](https://www.pexels.com/photo/8552626/) | Ej Agumbay |
+| `ferramentas-mesa` | [Close-Up Shot of Barbershop Tools](https://www.pexels.com/photo/8552626/) | Ej Agumbay |
 | `tesoura-volume` | [Photo 7697280](https://www.pexels.com/photo/7697280/) | RDNE Stock project |
-| `cadeira-espelho` | [Vintage Style Barber Chair in Modern Barbershop](https://www.pexels.com/photo/30547746/) | MaGicA Production |
+| `cadeiras-couro` | [Brown and Black Leather Padded Chair](https://www.pexels.com/photo/3992850/) | cottonbro studio |
 
 Fonts: [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) and [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), both under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
