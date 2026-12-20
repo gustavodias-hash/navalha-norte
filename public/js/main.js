@@ -245,13 +245,18 @@ const atualizarStatus = () => {
       if (el.hasAttribute('data-status-hint')) {
         const hint = document.createElement('span');
         hint.className = 'status__hint';
-        hint.textContent = 'Pode mandar mensagem agora: a gente responde assim que abrir.';
         el.append(hint);
       }
       el.classList.add('is-ready');
     }
     $('.status__label', el).textContent = rotulo;
     $('.status__detail', el).textContent = `· ${detalhe}`;
+    const hint = $('.status__hint', el);
+    if (hint) {
+      hint.textContent = encerrado
+        ? 'Encaixes de hoje encerrados. Mande mensagem para marcar o próximo horário.'
+        : 'Pode mandar mensagem agora: a gente responde assim que abrir.';
+    }
     el.classList.toggle('is-open', aberto);
   }
 
