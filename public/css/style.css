@@ -1,7 +1,7 @@
-/* Navalha Norte: folha de estilo única, mobile-first. */
+/* Navalha Norte: single stylesheet, mobile-first. */
 
 /* ==========================================================================
-   Fontes (OFL, auto-hospedadas, subset latino, variáveis)
+   Fonts (OFL, self-hosted, Latin subset, variable)
    ========================================================================== */
 @font-face {
   font-family: "Big Shoulders Display";
@@ -24,7 +24,7 @@
    Tokens
    ========================================================================== */
 :root {
-  /* Carvão quente (fundo), creme (texto), cobre (acento), vermelho do poste (detalhe) */
+  /* Warm charcoal (background), cream (text), copper (accent), barber-pole red (detail) */
   --charcoal: #1c1612;
   --charcoal-2: #241d18;
   --charcoal-3: #3a3029;
@@ -61,7 +61,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Ladrilho das listras do poste: 24×24, diagonais a 45°, encaixe perfeito ao deslocar 24px */
+  /* Barber-pole stripe tile: 24×24, 45° diagonals, loops seamlessly when shifted by 24px */
   --stripes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath fill='%23efe5d2' d='M0 0h24v24H0z'/%3E%3Cpath fill='%23b8322a' d='M0 0h12L0 12zM0 24 24 0v12L12 24z'/%3E%3C/svg%3E");
 
   color-scheme: dark;
@@ -156,7 +156,7 @@ main:focus { outline: none; }
   margin-inline: auto;
 }
 
-/* Títulos de seção: letreiro pintado, condensado e em caixa alta */
+/* Section titles: painted sign lettering, condensed and uppercase */
 .section-title {
   font-family: var(--font-display);
   font-weight: 800;
@@ -175,7 +175,7 @@ main:focus { outline: none; }
   text-wrap: pretty;
 }
 
-/* Divisor: faixa de listras do poste entre filetes de cobre */
+/* Divider: band of pole stripes between copper rules */
 .divider {
   height: 0.75rem;
   background: var(--stripes) 0 0 / 24px 24px;
@@ -184,7 +184,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Botões
+   Buttons
    ========================================================================== */
 .btn {
   --btn-bg: transparent;
@@ -215,7 +215,7 @@ main:focus { outline: none; }
 .btn:active { transform: translateY(1px) scale(0.97); }
 .btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 
-/* Brilho do hover só com opacidade */
+/* Hover sheen, opacity only */
 .btn::after {
   content: "";
   position: absolute;
@@ -233,7 +233,7 @@ main:focus { outline: none; }
   padding-left: 1.9rem;
   box-shadow: 0 10px 24px -12px rgb(211 139 93 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
-/* Detalhe do poste: faixa listrada na borda esquerda do botão principal */
+/* Pole detail: striped band on the left edge of the primary button */
 .btn__pole {
   position: absolute;
   top: -24px;
@@ -265,7 +265,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Cabeçalho fixo
+   Sticky header
    ========================================================================== */
 .site-header {
   position: fixed;
@@ -273,7 +273,7 @@ main:focus { outline: none; }
   z-index: 50;
   height: var(--header-h);
 }
-/* Fundo sólido que aparece e "encolhe" ao rolar (só opacity e transform) */
+/* Solid background that fades in and "shrinks" on scroll (opacity and transform only) */
 .site-header::before {
   content: "";
   position: absolute;
@@ -373,7 +373,7 @@ main:focus { outline: none; }
   .header-cta { padding: 0 0.85rem; }
   .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-  /* Painel suspenso (a versão sem JS, uma fileira rolável, vem do <noscript> no HTML) */
+  /* Dropdown panel (the no-JS version, a scrollable row, comes from the <noscript> in the HTML) */
   .site-nav {
     position: absolute;
     top: calc(100% - 0.25rem);
@@ -407,7 +407,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Topo (hero)
+   Hero
    ========================================================================== */
 .hero {
   padding: calc(var(--header-h) + clamp(1.5rem, 1rem + 3vw, 3.5rem)) 0 clamp(3.5rem, 2rem + 6vw, 6.5rem);
@@ -436,7 +436,7 @@ main:focus { outline: none; }
   color: var(--cream-2);
   text-wrap: pretty;
 }
-/* Amostra da tabela logo no topo: o preço aparece antes da primeira rolagem */
+/* Price list sample right at the top: prices show before the first scroll */
 .hero__prices {
   display: flex;
   flex-wrap: wrap;
@@ -450,7 +450,7 @@ main:focus { outline: none; }
   color: var(--cream-2);
 }
 .hero__price { white-space: nowrap; }
-/* Mesmo selo "Exemplo" dos depoimentos, em linha: os preços são inventados */
+/* Same "Exemplo" (sample) tag as the testimonials, inline: the prices are made up */
 .tag.tag--inline {
   position: static;
   align-self: center;
@@ -465,13 +465,13 @@ main:focus { outline: none; }
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
-.hero__status { margin-top: 1.5rem; min-height: 4.4rem; align-content: start; } /* reserva a linha do recado: o JS não empurra o que vem embaixo */
+.hero__status { margin-top: 1.5rem; min-height: 4.4rem; align-content: start; } /* reserves the hint line, so the JS does not push what comes below */
 @media (min-width: 30em) { .hero__status { min-height: 3.2rem; } }
 @media (max-width: 29.99em) {
   .hero__actions .btn { flex: 1 1 100%; }
 }
 
-/* Espelho de topo arqueado com moldura de cobre, ao lado do poste */
+/* Arched-top mirror with a copper frame, next to the pole */
 .hero__media {
   display: flex;
   align-items: stretch;
@@ -494,7 +494,7 @@ main:focus { outline: none; }
   background: var(--charcoal-2);
 }
 .mirror__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-/* No celular o espelho fica quadrado: menos altura antes da tabela e sem o fundo desfocado do alto da foto */
+/* On mobile the mirror is square: less height before the price list, and it hides the blurred top of the photo */
 @media (max-width: 59.99em) {
   .mirror__img { aspect-ratio: 1; object-position: 50% 75%; }
 }
@@ -514,10 +514,10 @@ main:focus { outline: none; }
   animation: pole-spin 3.2s linear infinite;
   animation-play-state: paused;
 }
-/* Gira até 5 s depois do carregamento (o JS marca is-running); depois, só com o mouse sobre o poste ou a foto (WCAG 2.2.2) */
+/* Spins until 5 s after load (the JS sets is-running); after that, only while the pointer is over the pole or the photo (WCAG 2.2.2) */
 .pole__stripes.is-running,
 .hero__media:hover .pole__stripes { animation-play-state: running; }
-/* Brilho de vidro do poste, fixo por cima das listras */
+/* Glass highlight on the pole, fixed on top of the stripes */
 .pole::after {
   content: "";
   position: absolute;
@@ -533,7 +533,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Status aberto/fechado (preenchido por JS; sem JS fica vazio e invisível)
+   Open/closed status (filled in by JS; without JS it stays empty and hidden)
    ========================================================================== */
 .status {
   display: flex;
@@ -553,10 +553,10 @@ main:focus { outline: none; }
   height: 0.6rem;
   border-radius: 50%;
   background: transparent;
-  box-shadow: inset 0 0 0 2px var(--cream-3); /* fechado: anel neutro, sem o cobre das chamadas */
+  box-shadow: inset 0 0 0 2px var(--cream-3); /* closed: neutral ring, without the copper used by the calls to action */
 }
 .status.is-open .status__dot { background: var(--green); box-shadow: none; }
-/* Só no hero, quando fechado: diz que dá para mandar mensagem mesmo assim */
+/* Hint shown when closed: visitors can still send a message */
 .status__hint {
   flex-basis: 100%;
   font-weight: 400;
@@ -575,7 +575,7 @@ main:focus { outline: none; }
 .status--large { margin-top: 1.25rem; font-size: var(--step-1); }
 
 /* ==========================================================================
-   Serviços: tábua de preços de cardápio antigo
+   Services: old-fashioned menu board of prices
    ========================================================================== */
 .services { padding: var(--section-y) var(--gutter); }
 .board {
@@ -589,7 +589,7 @@ main:focus { outline: none; }
   border-radius: 0.25rem;
   box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.95), 0 2px 0 rgb(255 255 255 / 0.35) inset;
 }
-/* Moldura dupla de cardápio impresso */
+/* Double frame of a printed menu */
 .board::before {
   content: "";
   position: absolute;
@@ -621,7 +621,7 @@ main:focus { outline: none; }
   text-wrap: pretty;
 }
 
-/* Dois grupos curtos em vez de 7 linhas iguais: o essencial primeiro, os extras depois */
+/* Two short groups instead of 7 equal rows: core services first, extras after */
 .menu-group { margin-top: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); }
 .menu-group + .menu-group { margin-top: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); }
 .menu-group__title {
@@ -641,7 +641,7 @@ main:focus { outline: none; }
   border-top: 1px solid rgb(36 27 21 / 0.22);
 }
 .menu-list { margin-top: 0.35rem; }
-/* Combo: a escolha da casa ganha um fundo de cobre bem leve e a etiqueta da economia */
+/* Combo: the house pick gets a very light copper background and the savings tag */
 .menu-item--combo { background: rgb(211 139 93 / 0.13); }
 .menu-item__tag {
   display: inline-block;
@@ -670,7 +670,7 @@ main:focus { outline: none; }
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.12s var(--ease-out);
 }
-/* Elevação: fundo claro e sombra aparecem só por opacidade */
+/* Lift: light background and shadow appear through opacity only */
 .menu-item::before {
   content: "";
   position: absolute;
@@ -698,7 +698,7 @@ main:focus { outline: none; }
   text-transform: uppercase;
 }
 .menu-item__aka { font-weight: 600; text-transform: none; color: var(--ink-2); font-size: 0.8em; }
-/* Pontilhado entre serviço e preço; a versão "acesa" em cobre aparece por opacidade */
+/* Dotted leader between service and price; the "lit" copper version appears through opacity */
 .menu-item__leader {
   position: relative;
   flex: 1;
@@ -765,17 +765,17 @@ main:focus { outline: none; }
 
 .menu-item__body { display: block; transition: transform 0.3s var(--ease-out); }
 .menu-item::before { transition: opacity 0.25s, transform 0.3s var(--ease-out); }
-/* O link fica parado; superfície e conteúdo sobem juntos (sem tremer na borda do ponteiro) */
+/* The link stays still; surface and content rise together (no jitter at the pointer edge) */
 .menu-item:is(:hover, :focus-visible) .menu-item__body,
 .menu-item:is(:hover, :focus-visible)::before { transform: translateY(-3px); }
 .menu-item:is(:hover, :focus-visible)::before,
 .menu-item:is(:hover, :focus-visible) .menu-item__leader::after { opacity: 1; }
-/* Toque no celular: resposta imediata */
+/* Touch on mobile: immediate feedback */
 .menu-item:active { transform: scale(0.985); transition-duration: 0.08s; }
 .menu-item:active::before,
 .menu-item:active .menu-item__leader::after { opacity: 1; transition-duration: 0.05s; }
 
-/* O "Agendar" fica sempre à vista; no hover/foco só a seta avança */
+/* "Agendar" (book) is always visible; on hover/focus only the arrow moves */
 .menu-item__cta .icon { transition: transform 0.25s var(--ease-out); }
 .menu-item:is(:hover, :focus-visible) .menu-item__cta .icon { transform: translateX(3px); }
 
@@ -795,7 +795,7 @@ main:focus { outline: none; }
 .board__foot .icon { color: var(--copper-dark); }
 
 /* ==========================================================================
-   Galeria
+   Gallery
    ========================================================================== */
 .gallery { padding-bottom: var(--section-y); }
 .gallery__grid {
@@ -825,7 +825,7 @@ main:focus { outline: none; }
   object-fit: cover;
   transition: transform 0.7s var(--ease-out);
 }
-/* Véu e filete de cobre no hover/foco, só por opacidade */
+/* Veil and copper rule on hover/focus, opacity only */
 .gallery__link::after {
   content: "";
   position: absolute;
@@ -849,7 +849,7 @@ main:focus { outline: none; }
   .gallery__item--wide { aspect-ratio: auto; }
 }
 
-/* Lightbox: <dialog> nativo */
+/* Lightbox: native <dialog> */
 .lightbox {
   width: 100%;
   max-width: 100%;
@@ -861,7 +861,7 @@ main:focus { outline: none; }
   background: transparent;
   color: var(--cream);
   overflow: hidden;
-  touch-action: pinch-zoom; /* um dedo: o JS trata o deslizar; dois dedos: zoom do navegador */
+  touch-action: pinch-zoom; /* one finger: the JS handles the swipe; two fingers: browser zoom */
 }
 .lightbox[open] { display: grid; place-items: center; }
 .lightbox::backdrop { background: rgb(14 10 8 / 0.94); }
@@ -922,7 +922,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Depoimentos: carrossel com scroll-snap, sem autoplay
+   Testimonials: scroll-snap carousel, no autoplay
    ========================================================================== */
 .reviews { padding-block: var(--section-y); }
 .section-head--split {
@@ -1028,7 +1028,7 @@ main:focus { outline: none; }
 .reviews__note { font-size: 0.95rem; }
 
 /* ==========================================================================
-   Horário
+   Opening hours
    ========================================================================== */
 .hours { padding-bottom: var(--section-y); }
 .hours__inner { display: grid; gap: 1rem 4rem; align-items: start; }
@@ -1073,12 +1073,12 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Localização: fachada do mapa (nada de terceiros antes do clique)
+   Location: map facade (no third-party requests before the click)
    ========================================================================== */
 .location { padding-block: var(--section-y); }
 
 /* ==========================================================================
-   Chamada final: o último momento da página é marcar horário, não o aviso
+   Closing call: the page ends on booking, not on the disclaimer
    ========================================================================== */
 .closing { padding-block: var(--section-y); }
 .closing__inner {
@@ -1149,7 +1149,7 @@ main:focus { outline: none; }
   color: var(--cream-2);
   font-size: 0.85rem;
 }
-/* Carregamento com listras do poste */
+/* Loading bar made of pole stripes */
 .map__loading {
   position: absolute;
   inset: auto 0 0;
@@ -1184,7 +1184,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Rodapé
+   Footer
    ========================================================================== */
 .site-footer {
   padding: clamp(3rem, 2rem + 4vw, 4.5rem) 0 calc(2rem + env(safe-area-inset-bottom));
@@ -1243,7 +1243,7 @@ main:focus { outline: none; }
 }
 
 /* ==========================================================================
-   Botão flutuante do WhatsApp
+   Floating WhatsApp button
    ========================================================================== */
 .wa-float {
   position: fixed;
@@ -1264,7 +1264,7 @@ main:focus { outline: none; }
 .wa-float .icon { width: 1.75rem; height: 1.75rem; stroke-width: 1.6; }
 .wa-float:active { transform: scale(0.92); }
 .wa-float:focus-visible { outline: 2px solid var(--cream); outline-offset: 6px; }
-/* Anel do pulso (só opacity/transform) */
+/* Pulse ring (opacity/transform only) */
 .wa-float::after {
   content: "";
   position: absolute;
@@ -1274,7 +1274,7 @@ main:focus { outline: none; }
   opacity: 0;
   pointer-events: none;
 }
-/* Escondido até o hero sair da tela (sem JS, o <noscript> do HTML o mostra) */
+/* Hidden until the hero leaves the viewport (without JS, the <noscript> in the HTML shows it) */
 .wa-float {
   opacity: 0;
   transform: translateY(160%);
@@ -1290,11 +1290,11 @@ main:focus { outline: none; }
   transition: transform 0.55s var(--ease-out), opacity 0.3s, visibility 0s;
 }
 .wa-float.is-visible:active { transform: scale(0.92); transition-duration: 0.12s; }
-/* Espaço para o botão flutuante não cobrir o crédito no fim da página */
+/* Room so the floating button does not cover the credit at the end of the page */
 .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 
 /* ==========================================================================
-   Página 404
+   404 page
    ========================================================================== */
 .notfound {
   display: grid;
@@ -1332,7 +1332,7 @@ main:focus { outline: none; }
 .notfound__disclaimer { margin-top: 2rem; color: var(--cream-3); font-size: 0.875rem; }
 
 /* ==========================================================================
-   Movimento: só transform e opacity. Conteúdo visível por padrão.
+   Motion: transform and opacity only. Content is visible by default.
    ========================================================================== */
 @keyframes pole-spin { to { transform: translateY(24px); } }
 @keyframes stripes-slide { to { transform: translateX(24px); } }
@@ -1348,20 +1348,20 @@ main:focus { outline: none; }
   to { opacity: 1; transform: none; }
 }
 
-/* Listras do botão principal giram no hover/foco */
+/* Primary button stripes spin on hover/focus */
 .btn--primary:is(:hover, :focus-visible) .btn__pole { animation: pole-spin 0.9s linear infinite; }
 
-/* Ponto de "Aberto agora": 2 pulsos de 2,4 s (4,8 s no total) quando entra na tela, e para (WCAG 2.2.2) */
+/* "Aberto agora" (open now) dot: 2 pulses of 2.4 s (4.8 s in total) when it enters the viewport, then stops (WCAG 2.2.2) */
 .status.is-open .status__dot::after {
   animation: ring-pulse 2.4s var(--ease-out) 2;
   animation-play-state: paused;
 }
 .status.is-open.is-running .status__dot::after { animation-play-state: running; }
 
-/* WhatsApp flutuante: pulsa 2 vezes ao entrar e para */
+/* Floating WhatsApp button: pulses twice when it appears, then stops */
 .wa-float.is-pulsing::after { animation: ring-pulse 1.1s var(--ease-out) 0.45s 2; }
 
-/* Entrada do hero: CSS puro, até 700 ms. O título nunca começa invisível (não atrasa o LCP). */
+/* Hero entrance: CSS only, up to 700 ms. The title never starts invisible (it does not delay LCP). */
 @media (prefers-reduced-motion: no-preference) {
   .hero__title { animation: rise 0.5s var(--ease-out) both; }
   .hero__title-accent { animation: rise 0.5s var(--ease-out) 0.08s both; }
@@ -1375,7 +1375,7 @@ main:focus { outline: none; }
   }
 }
 
-/* Revelação ao rolar: CSS scroll-driven onde houver suporte... */
+/* Scroll reveal: scroll-driven CSS where supported... */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
@@ -1384,14 +1384,14 @@ main:focus { outline: none; }
       animation-range: entry 0% entry 70%;
     }
   }
-  /* ...e IntersectionObserver como alternativa: o JS só marca o que ainda está fora da tela; sem JS nada some */
+  /* ...and IntersectionObserver as the fallback: the JS only marks what is still off screen; without JS nothing is hidden */
   @supports not (animation-timeline: view()) {
     .reveal { transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
     .reveal.is-pending { opacity: 0; transform: translateY(1.5rem); }
   }
 }
 
-/* Movimento reduzido: sem deslocamento espacial; estados continuam legíveis por cor e opacidade */
+/* Reduced motion: no spatial movement; states stay readable through color and opacity */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1407,7 +1407,7 @@ main:focus { outline: none; }
   .site-nav { transform: none; }
 }
 
-/* Impressão: nada de revelação pendente nem botão flutuante */
+/* Print: no pending reveals and no floating button */
 @media print {
   .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
   .wa-float, .site-header, .divider { display: none !important; }
