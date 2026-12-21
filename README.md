@@ -73,13 +73,13 @@ Plain HTML, CSS and JavaScript, with no framework, CDN or required build step. T
 
 ## Quality
 
-Lighthouse on the live site (mobile), median of three `npx lighthouse` runs with the default mobile profile, measured on 2026-12-20:
+Lighthouse on the live site (mobile), median of three `npx lighthouse` runs with the default mobile profile, measured on 2026-12-21:
 
 | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **99** | **100** | **100** | **100** | 1.6 s | 0 | 100 ms |
+| **99** | **100** | **100** | **100** | 1.2 s | 0 | 140 ms |
 
-Runs: 100/100/100/100 · 99/100/100/100 · 99/100/100/100. The latest report is in [`docs/lighthouse/`](docs/lighthouse/) (HTML and JSON).
+Runs: 100/100/100/100 · 98/100/100/100 · 99/100/100/100. The latest report is in [`docs/lighthouse/`](docs/lighthouse/) (HTML and JSON).
 
 ## Getting started
 

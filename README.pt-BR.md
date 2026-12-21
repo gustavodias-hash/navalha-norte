@@ -73,13 +73,13 @@ HTML, CSS e JavaScript puros, sem framework, CDN ou etapa de build obrigatória.
 
 ## Qualidade
 
-Lighthouse no site publicado (mobile), mediana de três execuções com `npx lighthouse` no perfil mobile padrão, medida em 20/12/2026:
+Lighthouse no site publicado (mobile), mediana de três execuções com `npx lighthouse` no perfil mobile padrão, medida em 21/12/2026:
 
 | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **99** | **100** | **100** | **100** | 1,6 s | 0 | 100 ms |
+| **99** | **100** | **100** | **100** | 1,2 s | 0 | 140 ms |
 
-Execuções: 100/100/100/100 · 99/100/100/100 · 99/100/100/100. O último relatório está em [`docs/lighthouse/`](docs/lighthouse/) (HTML e JSON).
+Execuções: 100/100/100/100 · 98/100/100/100 · 99/100/100/100. O último relatório está em [`docs/lighthouse/`](docs/lighthouse/) (HTML e JSON).
 
 ## Como rodar
 
