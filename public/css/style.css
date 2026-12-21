@@ -1233,6 +1233,8 @@ main:focus { outline: none; }
   font-weight: 600;
 }
 .site-footer__disclaimer { padding-block: 0.7rem; color: var(--cream-2); }
+/* Author credit and source link: side by side, or stacked when they do not fit */
+.site-footer__credit { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 @media (min-width: 40em) {
   .site-footer__grid { grid-template-columns: 1fr 1fr; }
   .site-footer__brand { grid-column: 1 / -1; }
