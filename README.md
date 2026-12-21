@@ -2,7 +2,7 @@
 
 **[Português](#português) | [English](#english)**
 
-![Navalha Norte, hero no desktop (1440 px)](docs/desktop-1440-hero.webp)
+![Navalha Norte, hero no desktop (1440 px)](docs/screenshots/hero-desktop-dark.webp)
 
 ---
 
@@ -18,7 +18,7 @@ Landing page de uma barbearia **fictícia** em Rio Verde (GO), feita como peça 
 
 | Celular (390 px) | | Desktop (1440 px) |
 |---|---|---|
-| <img src="docs/mobile-390-hero.webp" width="240" alt="Hero no celular"> | <img src="docs/mobile-390-servicos.webp" width="240" alt="Tabela de preços no celular"> | <img src="docs/desktop-1440-galeria.webp" width="420" alt="Galeria no desktop"> |
+| <img src="docs/screenshots/hero-mobile-dark.webp" width="240" alt="Hero no celular"> | <img src="docs/screenshots/services-mobile-dark.webp" width="240" alt="Tabela de preços no celular"> | <img src="docs/screenshots/gallery-desktop-dark.webp" width="420" alt="Galeria no desktop"> |
 
 ### Lighthouse (mobile, site publicado)
 
@@ -177,7 +177,7 @@ Landing page for a **fictional** barbershop in Rio Verde, Goiás (Brazil), built
 
 | Mobile (390 px) | | Desktop (1440 px) |
 |---|---|---|
-| <img src="docs/mobile-390-hero.webp" width="240" alt="Mobile hero"> | <img src="docs/mobile-390-servicos.webp" width="240" alt="Mobile price list"> | <img src="docs/desktop-1440-galeria.webp" width="420" alt="Desktop gallery"> |
+| <img src="docs/screenshots/hero-mobile-dark.webp" width="240" alt="Mobile hero"> | <img src="docs/screenshots/services-mobile-dark.webp" width="240" alt="Mobile price list"> | <img src="docs/screenshots/gallery-desktop-dark.webp" width="420" alt="Desktop gallery"> |
 
 ### Lighthouse (mobile, production site)
 
