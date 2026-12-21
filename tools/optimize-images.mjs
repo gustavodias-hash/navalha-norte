@@ -1,5 +1,5 @@
-// Gera AVIF, WebP e JPEG (fallback) em 3 larguras a partir das fotos brutas em tools/raw/.
-// Uso: cd tools && npm install && npm run images
+// Builds AVIF, WebP and JPEG (fallback) in 3 widths from the raw photos in tools/raw/.
+// Usage: cd tools && npm install && npm run images
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -7,10 +7,10 @@ import path from 'node:path';
 const RAW = 'raw';
 const OUT = '../public/img';
 
-// id do Pexels -> nome local, larguras e recorte opcional (proporção largura/altura)
-// crop: recorte em frações da foto ({ left, top, width, height }), para tirar marcas e letreiros
-// grade: correção leve para a paleta da casa (mais escura e quente), com o brilho informado
-// Foto alterada ganha nome novo: /img/* é servido com cache immutable de um ano.
+// Pexels id -> local name, widths and optional crop (width/height ratio)
+// crop: crop box in fractions of the photo ({ left, top, width, height }), to remove brands and signage
+// grade: light grade towards the house palette (darker and warmer), with the given brightness
+// A changed photo gets a new name: /img/* is served with a one-year immutable cache.
 const PHOTOS = [
   { id: '2521978', name: 'hero-navalha', widths: [480, 800, 1200], ratio: 4 / 5, focusY: 0.12 },
   { id: '3356174', name: 'maquina-degrade', widths: [480, 800, 1280], grade: 0.84 },
@@ -41,7 +41,7 @@ for (const p of PHOTOS) {
     ({ width, height } = box);
   }
   if (p.grade) {
-    // menos azul, um toque a mais de vermelho e brilho contido: as fotos conversam com o carvão e o cobre
+    // less blue, a touch more red and restrained brightness, so the photos sit well with the charcoal and copper
     base = base.modulate({ brightness: p.grade, saturation: 0.92 }).linear([1.03, 1, 0.9], [0, 0, 0]);
   }
   if (p.ratio) {

@@ -1,8 +1,8 @@
-// Troca o número de WhatsApp em todos os lugares do site, de uma vez.
-// Uso (dentro de tools/):  npm run phone -- 5564999990000
-//   formato: 55 + DDD (2 dígitos) + número (8 ou 9 dígitos); espaços, +, () e - são ignorados.
-// Atualiza: links wa.me do index.html e do 404.html, texto visível do rodapé "(DD) 00000-0000",
-// "telephone" do JSON-LD e a constante WHATSAPP do main.js. Depois roda o stamp (o JS muda de hash).
+// Changes the WhatsApp number everywhere on the site, at once.
+// Usage (from the project root or tools/):  npm run phone -- 5564999990000
+//   format: 55 + area code (2 digits) + number (8 or 9 digits); spaces, +, () and - are ignored.
+// Updates: the wa.me links in index.html and 404.html, the visible footer text "(DD) 00000-0000",
+// the JSON-LD "telephone" and the WHATSAPP constant in main.js. Then runs stamp (the JS hash changes).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,72 +17,72 @@ const files = {
 };
 
 const fail = (msg) => {
-  console.error(`Erro: ${msg}`);
+  console.error(`Error: ${msg}`);
   process.exit(1);
 };
 
-const novo = (process.argv[2] ?? '').replace(/[\s+()\-.]/g, '');
-if (!/^55\d{10,11}$/.test(novo)) {
-  fail('informe 55 + DDD + número, por exemplo: npm run phone -- 5564999990000');
+const next = (process.argv[2] ?? '').replace(/[\s+()\-.]/g, '');
+if (!/^55\d{10,11}$/.test(next)) {
+  fail('pass 55 + area code + number, for example: npm run phone -- 5564999990000');
 }
 
 const js = readFileSync(files.js, 'utf8');
-const atual = js.match(/const WHATSAPP = '(\d+)';/)?.[1];
-if (!atual) fail('constante WHATSAPP não encontrada em public/js/main.js');
-if (atual === novo) {
-  console.log(`Nada a fazer: o número já é ${novo}.`);
+const current = js.match(/const WHATSAPP = '(\d+)';/)?.[1];
+if (!current) fail('WHATSAPP constant not found in public/js/main.js');
+if (current === next) {
+  console.log(`Nothing to do: the number is already ${next}.`);
   process.exit(0);
 }
 
-// (DD) 00000-0000 para celular (9 dígitos) ou (DD) 0000-0000 para fixo (8 dígitos)
-const formatar = (n) => {
-  const ddd = n.slice(2, 4);
-  const resto = n.slice(4);
-  const corte = resto.length - 4;
-  return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
+// (DD) 00000-0000 for mobile (9 digits) or (DD) 0000-0000 for landline (8 digits)
+const formatPhone = (n) => {
+  const areaCode = n.slice(2, 4);
+  const rest = n.slice(4);
+  const cut = rest.length - 4;
+  return `(${areaCode}) ${rest.slice(0, cut)}-${rest.slice(cut)}`;
 };
 
-// Cada troca precisa acontecer pelo menos uma vez; se algo faltar, nenhum arquivo é gravado.
-const trocar = (texto, de, para, onde) => {
-  const partes = texto.split(de);
-  if (partes.length < 2) fail(`"${de}" não encontrado em ${onde}`);
-  return { texto: partes.join(para), vezes: partes.length - 1 };
+// Every replacement must happen at least once; if anything is missing, no file is written.
+const replaceAll = (text, from, to, where) => {
+  const parts = text.split(from);
+  if (parts.length < 2) fail(`"${from}" not found in ${where}`);
+  return { text: parts.join(to), count: parts.length - 1 };
 };
 
-const relatorio = [];
-const saida = {};
+const report = [];
+const output = {};
 
 {
-  const r = trocar(js, `const WHATSAPP = '${atual}';`, `const WHATSAPP = '${novo}';`, 'main.js');
-  saida.js = r.texto;
-  relatorio.push(`main.js: constante WHATSAPP`);
+  const r = replaceAll(js, `const WHATSAPP = '${current}';`, `const WHATSAPP = '${next}';`, 'main.js');
+  output.js = r.text;
+  report.push('main.js: WHATSAPP constant');
 }
 
 {
   let html = readFileSync(files.index, 'utf8');
-  let r = trocar(html, `https://wa.me/${atual}?`, `https://wa.me/${novo}?`, 'index.html');
-  html = r.texto;
-  relatorio.push(`index.html: ${r.vezes} links wa.me`);
-  r = trocar(html, `"telephone": "+${atual}"`, `"telephone": "+${novo}"`, 'index.html (JSON-LD)');
-  html = r.texto;
-  relatorio.push('index.html: telephone do JSON-LD');
-  r = trocar(html, `WhatsApp ${formatar(atual)}<`, `WhatsApp ${formatar(novo)}<`, 'index.html (rodapé)');
-  html = r.texto;
-  relatorio.push(`index.html: rodapé "WhatsApp ${formatar(novo)}"`);
-  saida.index = html;
+  let r = replaceAll(html, `https://wa.me/${current}?`, `https://wa.me/${next}?`, 'index.html');
+  html = r.text;
+  report.push(`index.html: ${r.count} wa.me links`);
+  r = replaceAll(html, `"telephone": "+${current}"`, `"telephone": "+${next}"`, 'index.html (JSON-LD)');
+  html = r.text;
+  report.push('index.html: JSON-LD telephone');
+  r = replaceAll(html, `WhatsApp ${formatPhone(current)}<`, `WhatsApp ${formatPhone(next)}<`, 'index.html (footer)');
+  html = r.text;
+  report.push(`index.html: footer "WhatsApp ${formatPhone(next)}"`);
+  output.index = html;
 }
 
 {
-  const r = trocar(readFileSync(files.notFound, 'utf8'), `https://wa.me/${atual}?`, `https://wa.me/${novo}?`, '404.html');
-  saida.notFound = r.texto;
-  relatorio.push(`404.html: ${r.vezes} link wa.me`);
+  const r = replaceAll(readFileSync(files.notFound, 'utf8'), `https://wa.me/${current}?`, `https://wa.me/${next}?`, '404.html');
+  output.notFound = r.text;
+  report.push(`404.html: ${r.count} wa.me link${r.count === 1 ? '' : 's'}`);
 }
 
-for (const [chave, texto] of Object.entries(saida)) writeFileSync(files[chave], texto);
+for (const [key, text] of Object.entries(output)) writeFileSync(files[key], text);
 
-console.log(`WhatsApp: ${atual} -> ${novo}`);
-for (const linha of relatorio) console.log(`  - ${linha}`);
+console.log(`WhatsApp: ${current} -> ${next}`);
+for (const line of report) console.log(`  - ${line}`);
 
-// O main.js mudou: atualiza o ?v=<hash> para o cache longo não servir o número antigo.
+// main.js changed: refresh the ?v=<hash> so the long cache never serves the old number.
 execFileSync(process.execPath, ['stamp.mjs'], { cwd: tools, stdio: 'inherit' });
-console.log('Pronto. Publique com: npm run deploy (na raiz do projeto).');
+console.log('Done. Deploy with: npm run deploy (from the project root).');

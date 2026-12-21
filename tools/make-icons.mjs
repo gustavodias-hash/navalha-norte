@@ -1,4 +1,4 @@
-// Gera og.jpg (a partir da captura de og.html) e os ícones PNG a partir do favicon.svg.
+// Builds og.jpg (from the og.html capture) and the PNG icons from favicon.svg.
 import sharp from 'sharp';
 await sharp('og-source.png').resize(1200, 630).jpeg({ quality: 82, mozjpeg: true }).toFile('../public/og.jpg');
 const svg = await import('node:fs').then((fs) => fs.readFileSync('../public/favicon.svg'));

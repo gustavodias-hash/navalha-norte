@@ -1,5 +1,5 @@
-// Versiona CSS e JS por hash de conteúdo (?v=...) no index.html e no 404.html,
-// para que o cache longo do _headers nunca sirva arquivo velho. Rode após editar CSS/JS.
+// Versions CSS and JS by content hash (?v=...) in index.html and 404.html,
+// so the long cache in _headers never serves a stale file. Run it after editing CSS/JS.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
