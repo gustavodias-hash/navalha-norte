@@ -5,49 +5,49 @@ primary_target: "public/index.html"
 related_targets: []
 ---
 
-# Surface brief: landing Navalha Norte (public/index.html)
+# Surface brief: Navalha Norte landing page (public/index.html)
 
 Mode: Persuade. Fidelity: production, single page + 404. Build path: code-first (no image generation available; not saved).
 
 ## Job and audience
-Homem de 18–45 anos em Rio Verde, no celular, decidindo em segundos se vale marcar. Precisa saber: quanto custa, quanto demora, se está aberto agora, onde fica. Ação: abrir o WhatsApp com a mensagem pronta.
+A man aged 18–45 in Rio Verde, on his phone, deciding in seconds whether booking is worth it. He needs to know: how much it costs, how long it takes, whether it is open now, where it is. Action: open WhatsApp with the message ready.
 
 ## Outcome and proof
-Clique em "Agendar pelo WhatsApp" (geral ou por serviço). Prova honesta: cardápio de preços completo com duração, status aberto/fechado ao vivo, fotos do ofício. Depoimentos e dados são inventados e rotulados ("Exemplo").
+A click on "Agendar pelo WhatsApp" (general or per service). Honest proof: a full price list with durations, a live open/closed status, photos of the craft. Testimonials and business data are made up and labeled ("Exemplo").
 
 ## Structure (order fixed by brief)
-1. Header fixo: logotipo tipográfico, âncoras (menu compacto no celular), botão Agendar.
-2. Hero: h1 curto, proposta (hora marcada, sem fila), CTA WhatsApp + "Ver serviços", status aberto/fechado, foto num quadro de espelho.
-3. Serviços: cardápio antigo, nome · pontilhado · preço, duração; cada linha é link WhatsApp com o serviço.
-4. Galeria: 8 fotos, grade irregular, lightbox <dialog> + View Transitions.
-5. Depoimentos: carrossel scroll-snap, 4 itens, iniciais, selo "Exemplo", nota de ficção.
-6. Horário: tabela + indicador vivo, dia de hoje destacado.
-7. Localização: fachada ilustrada (SVG) + "Abrir mapa" (injeta iframe) + link externo.
-8. Rodapé: contato, horário resumido, aviso de ficção, crédito com link do repositório.
-9. WhatsApp flutuante após o hero.
+1. Sticky header: typographic logo, anchors (compact menu on mobile), Agendar button.
+2. Hero: short h1, value proposition (booked time, no line), WhatsApp CTA + "Ver serviços", open/closed status, photo inside a mirror frame.
+3. Services: old-fashioned menu, name · dotted leader · price, duration; each row is a WhatsApp link with the service.
+4. Gallery: 8 photos, irregular grid, <dialog> lightbox + View Transitions.
+5. Testimonials: scroll-snap carousel, 4 items, initials, "Exemplo" tag, fiction note.
+6. Opening hours: table + live indicator, today highlighted.
+7. Location: illustrated facade (SVG) + "Abrir mapa" (injects the iframe) + external link.
+8. Footer: contact, short hours, fiction disclaimer, credit linked to the GitHub profile and a source code link.
+9. Floating WhatsApp button after the hero.
 
 ## States and ranges
-Aberto / fechado / fecha em breve (<60 min) / abre amanhã ou terça. Sem JS: só a tabela. Mapa: fachada → carregando (listras) → iframe. Lightbox: aberto/fechado, anterior/próximo, Esc.
+Open / closed / closing soon (<60 min) / opens tomorrow or on Tuesday. Without JS: only the table. Map: facade → loading (stripes) → iframe. Lightbox: open/closed, previous/next, Esc.
 
 ## Constraints
-JS < 15 KB, sem terceiros antes do clique no mapa, só transform/opacity, reduced-motion, AA, alvos de 44 px, 360–1440 px sem rolagem horizontal.
+JS < 15 KB, no third parties before the click on the map, transform/opacity only, reduced motion, AA, 44 px targets, 360–1440 px without horizontal scrolling.
 
 ## Direction contract
 
-THESIS: A página é a tábua de preços pendurada ao lado do poste de barbeiro: o cardápio de serviços é o protagonista e cada linha agenda. Recusa o padrão da categoria: foto escura de tela cheia com "Estilo e tradição" centralizado sobre uma fileira de cards com ícone.
+THESIS: The page is the price board hanging next to the barber pole: the service menu is the lead and every row books. It rejects the category default: a dark full-screen photo with a centered "Estilo e tradição" above a row of icon cards.
 
-OWN-WORLD: Carvão quente (marrom-tingido, nunca preto puro), creme de toalha, cobre polido como único metal, vermelho do poste só nas listras. Títulos em grotesca condensada de letreiro pintado (Big Shoulders Display), corpo em grotesca legível (Schibsted Grotesk). Filetes de cobre, pontilhados de cardápio, listras diagonais vermelho/creme como divisor, borda do botão principal e carregamento do mapa. Foto dentro de um espelho de topo arqueado com moldura de cobre.
+OWN-WORLD: Warm charcoal (tinted brown, never pure black), towel cream, polished copper as the only metal, pole red only in the stripes. Headings in a condensed painted-sign grotesque (Big Shoulders Display), body in a readable grotesque (Schibsted Grotesk). Copper rules, menu dotted leaders, red/cream diagonal stripes as divider, primary button edge and map loading bar. Photo inside an arched-top mirror with a copper frame.
 
-STORY: O visitante vê que é barbearia de hora marcada, vê se está aberta agora, confere o preço do corte dele e toca na linha para abrir o WhatsApp com o serviço escrito.
+STORY: The visitor sees that this is a by-appointment barbershop, sees whether it is open now, checks the price of his cut and taps the row to open WhatsApp with the service already written.
 
-FIRST VIEWPORT: Celular: header compacto com Agendar; h1 condensado enorme em 2–3 linhas; subtítulo; CTA cobre com listra; "Ver serviços"; linha de status aberto/fechado; topo do espelho com a foto aparecendo na dobra. Desktop: coluna de texto à esquerda sobre o carvão, espelho arqueado alto à direita com uma faixa vertical de poste listrado colada nele, status logo abaixo dos CTAs.
+FIRST VIEWPORT: Mobile: compact header with Agendar; huge condensed h1 in 2–3 lines; subtitle; copper CTA with stripe; "Ver serviços"; open/closed status line; top of the mirror with the photo peeking above the fold. Desktop: text column on the left over the charcoal, tall arched mirror on the right with a vertical striped pole band attached to it, status right below the CTAs.
 
-FORM: Sinalização de barbearia (letreiro pintado + tábua de preços + espelho), seed: none (pinned) — "barbearia clássica com acabamento contemporâneo", "listras diagonais do poste de barbeiro como motivo recorrente", "tabela de preços no estilo de cardápio antigo, com linha pontilhada entre serviço e preço".
+FORM: Barbershop signage (painted sign + price board + mirror), seed: none (pinned) — "classic barbershop with a contemporary finish", "diagonal barber-pole stripes as a recurring motif", "price list styled as an old menu, with a dotted line between service and price".
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-Signature interaction: no cardápio, a linha pontilhada "acende" em cobre e a linha inteira sobe levemente no hover/foco/toque, revelando "Agendar →".
-Motion grammar: entrada escalonada curta no hero (CSS), listras do poste em deslize lento contínuo (pausa fora da tela e com reduced motion), revelação ao rolar via scroll-driven animations com fallback IO.
+Signature interaction: on the price list, the dotted leader "lights up" in copper and the whole row rises slightly on hover/focus/touch, revealing "Agendar →".
+Motion grammar: short staggered hero entrance (CSS), slow continuous slide of the pole stripes (paused off screen and with reduced motion), scroll reveals through scroll-driven animations with an IO fallback.
 
 ## Open decisions (decided by builder, recorded in README)
-Preços plausíveis para Rio Verde; nomes fictícios dos depoimentos; fotos escolhidas do Pexels.
+Plausible prices for Rio Verde; fictional names in the testimonials; photos picked from Pexels.
