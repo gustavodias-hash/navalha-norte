@@ -83,7 +83,8 @@ const pages = readdirSync(pub, { recursive: true }).map(String).filter((file) =>
 if (!pages.length) errors.push('no HTML files found in public/');
 
 for (const page of pages) {
-  const html = read(page).replace(/<!--[\s\S]*?-->/g, '');
+  // Comments are checked too: browsers also end them at <!--> and --!>, so skipping them could hide live code
+  const html = read(page);
 
   for (const [, attrs] of html.matchAll(/<script\b([^>]*)>/gi)) {
     const type = (attribute(attrs, 'type') ?? '').trim().toLowerCase();
