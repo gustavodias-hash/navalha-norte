@@ -54,7 +54,7 @@ for (const p of PHOTOS) {
   manifest[p.name] = { w: width, h: height, widths: p.widths };
   for (const w of p.widths) {
     const r = sharp(buf).resize({ width: w });
-    await r.clone().avif({ quality: 50, effort: 6 }).toFile(`${OUT}/${p.name}-${w}.avif`);
+    await r.clone().avif({ quality: 50, effort: 6, tune: 'ssim' }).toFile(`${OUT}/${p.name}-${w}.avif`);
     await r.clone().webp({ quality: 72, effort: 6 }).toFile(`${OUT}/${p.name}-${w}.webp`);
     await r.clone().jpeg({ quality: 74, mozjpeg: true, progressive: true }).toFile(`${OUT}/${p.name}-${w}.jpg`);
   }
