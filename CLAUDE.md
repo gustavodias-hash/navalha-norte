@@ -21,11 +21,12 @@ From `tools/` (run `npm install` there once; it uses `sharp`):
 
 ```bash
 npm run stamp    # refresh ?v=<hash> on CSS/JS in index.html and 404.html
+npm run check    # security headers, inline code and the CSP <style> hash (also runs in CI)
 npm run images   # rebuild public/img/ from tools/raw/ (raw photos are not versioned)
 npm run icons    # og.jpg, apple-touch-icon and manifest icons
 ```
 
-There are no automated tests. Check changes in the browser at 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
+The only automated check is `tools/check-headers.mjs`. Check changes in the browser at 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
 
 ## Structure
 
@@ -37,6 +38,8 @@ public/            everything that gets deployed
   img/, fonts/     photos (AVIF/WebP/JPG, 3 widths each) and woff2 fonts
   _headers         caching and security headers
 tools/             dev scripts and the HTML layouts for og.jpg and the social preview
+SECURITY.md        how to report a vulnerability
+.github/           CI and Dependabot
 docs/              screenshots/, lighthouse/ (latest report), social-preview.png
 wrangler.jsonc     Worker name and assets config
 ```
@@ -46,6 +49,7 @@ wrangler.jsonc     Worker name and assets config
 - **Stamp after changing CSS or JS.** Run `npm run stamp` in `tools/` before deploying: `/css/*` and `/js/*` are cached as `immutable` for a year, so the `?v=<hash>` must change.
 - **A changed image gets a new file name.** `/img/*` is `immutable` too and has no version query. Update every reference to it.
 - **Decorative animation lasts 5 s at most** (WCAG 2.2.2). The pole spins for the first 5 s after load, then only on hover; the open-now dot pulses twice. Animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
+- **No inline script, event handlers or `style` attributes:** the CSP in `public/_headers` blocks them. After editing the `<noscript><style>`, put the new hash in `style-src` (`npm run check` prints it).
 - **No third-party requests before the click on the map.** No CDN, web fonts, analytics or cookies.
 - **Lighthouse mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and update "Quality" in both READMEs and `docs/lighthouse/`.
 - The page works without JS. WhatsApp links are real `href`s in the HTML; the JS only rebuilds them. Change the number only with `npm run phone`.
