@@ -9,7 +9,7 @@ const assets = ['/css/style.css', '/js/main.js'];
 for (const page of ['../public/index.html', '../public/404.html']) {
   let html = readFileSync(page, 'utf8');
   for (const asset of assets) {
-    const re = new RegExp(`${asset.replace(/[.]/g, '\\.')}(\\?v=[a-f0-9]+)?"`, 'g');
+    const re = new RegExp(`${asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\?v=[a-f0-9]+)?"`, 'g');
     html = html.replace(re, `${asset}?v=${hash(asset)}"`);
   }
   writeFileSync(page, html);
