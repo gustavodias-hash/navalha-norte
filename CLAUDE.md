@@ -1,0 +1,67 @@
+# Navalha Norte
+
+Landing page for a **fictional** barbershop in Rio Verde, Brazil. Portfolio project by Gustavo Abreu Dias.
+Plain HTML, CSS and JavaScript in `public/`, no framework and no build step, deployed to Cloudflare Workers Static Assets.
+
+- Live site: https://navalha-norte.gustavoabreudias86.workers.dev
+- Product and design context: `PRODUCT.md` and `.impeccable/surfaces/public-index-html.md`
+
+## Commands
+
+From the project root:
+
+```bash
+npm install                      # Wrangler
+npm run dev                      # wrangler dev → http://localhost:8787
+npm run deploy                   # wrangler deploy (publishes public/)
+npm run phone -- 55DDNUMBER      # change the WhatsApp number everywhere, then stamp
+```
+
+From `tools/` (run `npm install` there once; it uses `sharp`):
+
+```bash
+npm run stamp    # refresh ?v=<hash> on CSS/JS in index.html and 404.html
+npm run images   # rebuild public/img/ from tools/raw/ (raw photos are not versioned)
+npm run icons    # og.jpg, apple-touch-icon and manifest icons
+```
+
+There are no automated tests. Check changes in the browser at 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
+
+## Structure
+
+```
+public/            everything that gets deployed
+  index.html       the page; 404.html is the not-found page
+  css/style.css    single stylesheet, mobile-first, tokens in :root
+  js/main.js       single module, progressive enhancement only
+  img/, fonts/     photos (AVIF/WebP/JPG, 3 widths each) and woff2 fonts
+  _headers         caching and security headers
+tools/             dev scripts and the HTML layouts for og.jpg and the social preview
+docs/              screenshots/, lighthouse/ (latest report), social-preview.png
+wrangler.jsonc     Worker name and assets config
+```
+
+## Project rules
+
+- **Stamp after changing CSS or JS.** Run `npm run stamp` in `tools/` before deploying: `/css/*` and `/js/*` are cached as `immutable` for a year, so the `?v=<hash>` must change.
+- **A changed image gets a new file name.** `/img/*` is `immutable` too and has no version query. Update every reference to it.
+- **Decorative animation lasts 5 s at most** (WCAG 2.2.2). The pole spins for the first 5 s after load, then only on hover; the open-now dot pulses twice. Animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
+- **No third-party requests before the click on the map.** No CDN, web fonts, analytics or cookies.
+- **Lighthouse mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and update "Quality" in both READMEs and `docs/lighthouse/`.
+- The page works without JS. WhatsApp links are real `href`s in the HTML; the JS only rebuilds them. Change the number only with `npm run phone`.
+- Everything made up (business, prices, testimonials) stays labeled as sample or fictional.
+- Text contrast meets WCAG AA; touch targets are at least 44 px.
+
+## Conventions
+
+Summary of the standard shared by all of the author's public repositories:
+
+- **Language:** code, comments, internal messages, technical docs, commits, tags, releases and the GitHub About are in English. Interface text, anchors (`#servicos`) and file names in `/img/` stay in Brazilian Portuguese.
+- **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order. Update both together.
+- **Never rename** published resources (the Worker name `navalha-norte`), secrets, bindings or stored values.
+- **Commits:** Conventional Commits, imperative mood, using the GitHub noreply email. Do not rewrite history.
+- **Releases:** SemVer tags `vX.Y.Z`, titled `vX.Y.Z · <short summary>`, with notes in English (Highlights, Quality, How it was built).
+- **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp`, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each.
+- **Social preview:** `docs/social-preview.png` (1280×640), captured from `tools/social-preview.html`.
+- **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository).
+- **License:** MIT, Gustavo Abreu Dias.
