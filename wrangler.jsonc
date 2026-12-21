@@ -1,4 +1,4 @@
-// Cloudflare Workers com Static Assets: sem código de Worker, só a pasta pública.
+// Cloudflare Workers with Static Assets: no Worker code, only the public folder.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "navalha-norte",

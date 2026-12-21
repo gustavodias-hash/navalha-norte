@@ -1,20 +1,20 @@
-# Brief privado (não versionar)
+# Private brief (do not commit)
 BRIEF.md
 
-# Dependências e artefatos locais
+# Dependencies and local artifacts
 node_modules/
 .wrangler/
 .dev.vars
 *.log
 
-# Fontes de imagem brutas (as otimizadas ficam em public/img)
+# Raw source images (the optimized ones are in public/img)
 tools/raw/
 
-# Impeccable: estados de runtime
+# Impeccable: runtime state
 .impeccable/review/
 .impeccable/config.local.json
 
-# SO / editores
+# OS / editors
 .DS_Store
 Thumbs.db
 .vscode/

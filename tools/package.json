@@ -1,7 +1,7 @@
 {
   "name": "navalha-norte-tools",
   "private": true,
-  "description": "Ferramentas de desenvolvimento (otimização de imagens, capturas). O site em /public não depende disto.",
+  "description": "Development tools (image optimization, captures). The site in /public does not depend on them.",
   "type": "module",
   "scripts": {
     "images": "node optimize-images.mjs",
