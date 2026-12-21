@@ -188,7 +188,8 @@ carousel.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
 });
 $('[data-carousel-controls]').hidden = false;
-requestAnimationFrame(updateButtons);
+// Runs right after layout, on load and on resize, so reading the sizes does not force a reflow
+new ResizeObserver(updateButtons).observe(carousel);
 
 /* ---------- Opening hours: "Aberto agora / Fechado agora" in the America/Sao_Paulo time zone ---------- */
 // day of the week (0 = Sunday) -> [opens, closes] in hours; null = closed
