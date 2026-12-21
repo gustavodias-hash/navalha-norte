@@ -151,7 +151,7 @@ Fotos (todas do [Pexels](https://www.pexels.com), [licença Pexels](https://www.
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Foto 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
 | `tesoura-pente` | [Barber Cutting Hair](https://www.pexels.com/photo/5584458/) | Renan Rezende |
-| `navalha-tesoura` | [Straight razor, scissors and comb on black cloth](https://www.pexels.com/photo/7697490/) | RDNE Stock project |
+| `navalha-tesoura` | [Barber Tools on a Black Cloth](https://www.pexels.com/photo/7697490/) | RDNE Stock project |
 | `tesoura-volume` | [Foto 7697280](https://www.pexels.com/photo/7697280/) | RDNE Stock project |
 | `cadeiras-couro` | [Brown and Black Leather Padded Chair](https://www.pexels.com/photo/3992850/) | cottonbro studio |
 
@@ -310,7 +310,7 @@ Photos (all from [Pexels](https://www.pexels.com), [Pexels license](https://www.
 | `navalha-antiga` | [Brown and Silver Steel Tool](https://www.pexels.com/photo/3654937/) | Gonzalo Guzman |
 | `barba-navalha` | [Photo 19287846](https://www.pexels.com/photo/19287846/) | Cláudio Emanuel |
 | `tesoura-pente` | [Barber Cutting Hair](https://www.pexels.com/photo/5584458/) | Renan Rezende |
-| `navalha-tesoura` | [Straight razor, scissors and comb on black cloth](https://www.pexels.com/photo/7697490/) | RDNE Stock project |
+| `navalha-tesoura` | [Barber Tools on a Black Cloth](https://www.pexels.com/photo/7697490/) | RDNE Stock project |
 | `tesoura-volume` | [Photo 7697280](https://www.pexels.com/photo/7697280/) | RDNE Stock project |
 | `cadeiras-couro` | [Brown and Black Leather Padded Chair](https://www.pexels.com/photo/3992850/) | cottonbro studio |
 
