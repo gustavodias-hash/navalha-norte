@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-> Escrito sem entrevista, a partir do `BRIEF.md` do autor (execução autônoma pedida no brief). Itens marcados com *(inferido)* foram deduzidos, não confirmados.
+> Written without an interview, from the author's `BRIEF.md` (the brief asked for an autonomous run). Items marked *(inferred)* were deduced, not confirmed.
 
 ## Platform
 
@@ -10,57 +10,57 @@ web
 
 ## Stack
 
-HTML, CSS e JavaScript puros, sem framework, sem biblioteca de animação, sem CDN de terceiros e sem build obrigatório. Ferramentas de desenvolvimento via `npx` (otimização de imagens, Lighthouse, servidor local). Hospedagem: Cloudflare Workers com Static Assets (`wrangler.jsonc`, nome `navalha-norte`).
+Plain HTML, CSS and JavaScript, with no framework, no animation library, no third-party CDN and no required build step. Development tools run through `npx` (image optimization, Lighthouse, local server). Hosting: Cloudflare Workers with Static Assets (`wrangler.jsonc`, name `navalha-norte`).
 
 ## Users
 
-Homens de 18 a 45 anos de Rio Verde (GO) que querem marcar um corte rápido pelo celular, muitas vezes no intervalo do trabalho ou à noite, sem ligar e sem esperar em fila. Chegam pelo Google ou por link compartilhado *(inferido)*, comparam preço e horário e decidem em segundos.
+Men aged 18 to 45 in Rio Verde (GO) who want to book a quick haircut on their phone, often during a work break or at night, without calling and without waiting in line. They arrive from Google or a shared link *(inferred)*, compare price and opening hours, and decide in seconds.
 
-Público secundário: recrutadores e clientes de freelance que avaliam o portfólio do autor (Gustavo Abreu Dias) *(inferido do caráter de demo)*.
+Secondary audience: recruiters and freelance clients reviewing the author's portfolio (Gustavo Abreu Dias) *(inferred from the demo nature of the project)*.
 
 ## Product Purpose
 
-Landing page de demonstração de portfólio para uma barbearia **fictícia**, a Navalha Norte. Ela mostra serviços, preços, fotos, horário e localização, e leva à conversão: clique em **"Agendar pelo WhatsApp"**.
+Portfolio demo landing page for a **fictional** barbershop, Navalha Norte. It shows services, prices, photos, opening hours and location, and leads to the conversion: a click on **"Agendar pelo WhatsApp"** (book through WhatsApp).
 
-Sucesso: o visitante entende em segundos o que é, quanto custa e se está aberto agora, e abre o WhatsApp com a mensagem pronta. Como peça de portfólio, também precisa provar Lighthouse mobile ≥ 90 nas quatro categorias.
+Success: visitors understand in seconds what it is, how much it costs and whether it is open now, and open WhatsApp with the message ready. As a portfolio piece, it also has to prove Lighthouse mobile ≥ 90 in all four categories.
 
 ## Positioning
 
-Corte na hora marcada, sem fila: o agendamento é pelo WhatsApp, com a mensagem já preenchida com o serviço escolhido. Barbearia clássica com acabamento contemporâneo, no interior de Goiás.
+A haircut at the booked time, no line: booking happens on WhatsApp, with the message already filled in with the chosen service. A classic barbershop with a contemporary finish, in the interior of Goiás.
 
 ## Operating Context
 
-- Uso principal no celular, em rede móvel, em qualquer luz (rua, trabalho, casa à noite) *(inferido)*.
-- O WhatsApp é o canal real de agendamento; a página nunca agenda sozinha.
-- O número é um placeholder inválido de propósito (`5500000000000`), numa constante única em `main.js`, repetido no JSON-LD.
+- Mostly used on a phone, on a mobile network, in any light (street, work, home at night) *(inferred)*.
+- WhatsApp is the real booking channel; the page never books anything by itself.
+- The number is an invalid placeholder on purpose (`5500000000000`), kept in a single constant in `main.js` and repeated in the JSON-LD.
 
 ## Capabilities and Constraints
 
-- Seções, nesta ordem: cabeçalho fixo, hero, serviços com preços, galeria (6–8 fotos com lightbox), depoimentos (3–4), horário com indicador "Aberto agora / Fechado agora", localização com mapa em fachada, rodapé e botão flutuante de WhatsApp.
-- Horário: ter. a sex. 9h–20h, sáb. 8h–18h, dom. e seg. fechado (fuso America/Sao_Paulo).
-- Endereço fictício: "Rua Exemplo, 100 – Centro, Rio Verde – GO". O mapa aponta para "Centro, Rio Verde - GO".
-- Links de WhatsApp funcionam sem JS; o JS só personaliza.
-- Sem analytics, cookies, rastreadores ou recursos de terceiros antes do clique no mapa.
-- JS total abaixo de ~15 KB minificado. Animações só em `transform`/`opacity`, sem layout shift, respeitando `prefers-reduced-motion`.
-- Proibido: cursor customizado, scroll-jacking, smooth scroll via JS, WebGL, loops chamativos.
+- Sections, in this order: sticky header, hero, services with prices, gallery (6–8 photos with lightbox), testimonials (3–4), opening hours with an "Aberto agora / Fechado agora" (open/closed now) indicator, location with a map facade, footer and floating WhatsApp button.
+- Opening hours: Tue to Fri 9 am–8 pm, Sat 8 am–6 pm, closed on Sun and Mon (America/Sao_Paulo time zone).
+- Fictional address: "Rua Exemplo, 100 – Centro, Rio Verde – GO". The map points to "Centro, Rio Verde - GO".
+- WhatsApp links work without JS; the JS only personalizes them.
+- No analytics, cookies, trackers or third-party resources before the click on the map.
+- Total JS under ~15 KB minified. Animations use only `transform`/`opacity`, cause no layout shift and respect `prefers-reduced-motion`.
+- Forbidden: custom cursor, scroll-jacking, JS smooth scrolling, WebGL, flashy loops.
 
 ## Brand Commitments
 
-- Nome: Navalha Norte. Idioma pt-BR, texto natural, curto, sem frases genéricas ("Bem-vindo ao nosso site" é proibido).
-- Diretrizes visuais fixadas pelo autor no brief: barbearia clássica com acabamento contemporâneo; carvão quente, creme, um acento metálico (cobre ou latão), vermelho do poste só como detalhe; listras diagonais do poste como motivo recorrente; tabela de preços em estilo de cardápio antigo com linha pontilhada; no máximo 2 famílias OFL auto-hospedadas; ícones SVG próprios.
-- Crédito obrigatório no rodapé: "Desenvolvido por Gustavo Abreu Dias", com link para o repositório.
+- Name: Navalha Norte. Language: pt-BR, natural and short copy, no generic phrases ("Bem-vindo ao nosso site" is forbidden).
+- Visual guidelines set by the author in the brief: classic barbershop with a contemporary finish; warm charcoal, cream, one metallic accent (copper or brass), barber-pole red only as a detail; the pole's diagonal stripes as a recurring motif; a price list styled as an old menu with dotted leaders; at most 2 self-hosted OFL font families; own SVG icons.
+- Required footer credit: "Desenvolvido por Gustavo Abreu Dias", linked to the GitHub profile, plus a "Código-fonte" link to the repository.
 
 ## Evidence on Hand
 
-Nenhuma prova real. Nome, endereço, telefone, preços e depoimentos são **inventados** e precisam estar rotulados como tal: aviso no rodapé ("Projeto fictício de portfólio: empresa, dados e depoimentos inventados"), nota junto aos depoimentos e selo "Exemplo" em cada depoimento. Fotos: banco de imagens com licença livre (Unsplash/Pexels), servidas localmente e creditadas no README. Nada de foto de pessoa real como cliente nos depoimentos.
+No real proof. The name, address, phone number, prices and testimonials are **made up** and must be labeled as such: a footer disclaimer ("Projeto fictício de portfólio: empresa, dados e depoimentos inventados"), a note next to the testimonials and an "Exemplo" (sample) tag on each testimonial. Photos: free-license stock (Unsplash/Pexels), served locally and credited in the README. No photo of a real person posing as a customer in the testimonials.
 
 ## Product Principles
 
-1. Agendar é um toque: todo caminho termina no WhatsApp com mensagem pronta.
-2. Honestidade de demo: tudo que é inventado aparece rotulado.
-3. Rápido no celular antes de bonito no desktop.
-4. Funciona sem JS; o JS só melhora.
+1. Booking is one tap: every path ends on WhatsApp with the message ready.
+2. Demo honesty: everything made up is labeled.
+3. Fast on mobile before pretty on desktop.
+4. Works without JS; the JS only improves it.
 
 ## Accessibility & Inclusion
 
-WCAG AA de contraste, navegação completa por teclado, foco visível, alvos de toque ≥ 44 px, `prefers-reduced-motion` respeitado, HTML semântico com um único `h1` e landmarks.
+WCAG AA contrast, full keyboard navigation, visible focus, touch targets ≥ 44 px, `prefers-reduced-motion` respected, semantic HTML with a single `h1` and landmarks.
