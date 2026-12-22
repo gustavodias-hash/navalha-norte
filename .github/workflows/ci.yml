@@ -28,6 +28,8 @@ jobs:
 
       - name: Check security headers and inline code
         run: node tools/check-headers.mjs
+      - name: Check that both languages have the same page
+        run: node tools/check-languages.mjs
 
       - name: Audit dependencies (root)
         run: npm audit --audit-level high

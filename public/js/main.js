@@ -2,15 +2,55 @@
 
 // WhatsApp number (invalid placeholder on purpose). To change it across the whole site: npm run phone -- 55DDNUMBER
 const WHATSAPP = '5500000000000';
-const MESSAGE = 'Olá! Vi o site da Navalha Norte e quero agendar';
+
+// Everything this file writes on the page, in the language of the page. The rest of the text is in the HTML.
+const hours12 = (min) => `${Math.floor(min / 60) % 12 || 12}${min % 60 ? `:${String(min % 60).padStart(2, '0')}` : ''} ${min < 720 ? 'am' : 'pm'}`;
+const hours24 = (min) => `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+const TEXTS = {
+  'pt-BR': {
+    message: (service) => `Olá! Vi o site da Navalha Norte e quero agendar${service ? `: ${service}.` : ' um horário.'}`,
+    photo: (alt, i, total) => `${alt} (${i} de ${total})`,
+    days: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+    today: 'hoje',
+    tomorrow: 'amanhã',
+    opens: (when, min) => `abre ${when} às ${hours24(min)}`,
+    closes: (min) => `fecha às ${hours24(min)}`,
+    lastSlot: (min) => `último encaixe às ${hours24(min)}`,
+    open: 'Aberto agora',
+    closed: 'Fechado agora',
+    slotsOver: 'Encaixes encerrados',
+    hint: 'Pode mandar mensagem agora: a gente responde assim que abrir.',
+    slotsOverHint: 'Encaixes de hoje encerrados. Mande mensagem para marcar o próximo horário.',
+    todayTag: 'Hoje',
+    map: 'Mapa do Centro de Rio Verde (GO) no Google Maps',
+  },
+  en: {
+    message: (service) => `Hi! I saw the Navalha Norte website and I'd like to book${service ? `: ${service}.` : ' a time.'}`,
+    photo: (alt, i, total) => `${alt} (${i} of ${total})`,
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    today: 'today',
+    tomorrow: 'tomorrow',
+    opens: (when, min) => `opens ${when} at ${hours12(min)}`,
+    closes: (min) => `closes at ${hours12(min)}`,
+    lastSlot: (min) => `last booking at ${hours12(min)}`,
+    open: 'Open now',
+    closed: 'Closed now',
+    slotsOver: 'No more bookings today',
+    hint: 'You can text us now. We’ll reply as soon as we open.',
+    slotsOverHint: 'Today’s bookings are over. Text us to get the next open time.',
+    todayTag: 'Today',
+    map: 'Map of downtown Rio Verde, Brazil, on Google Maps',
+  },
+};
+const lang = document.documentElement.lang;
+const text = TEXTS[lang];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- WhatsApp links: all built from the constant ---------- */
-const waUrl = (service) =>
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(service ? `${MESSAGE}: ${service}.` : `${MESSAGE} um horário.`)}`;
+const waUrl = (service) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text.message(service))}`;
 
 for (const link of $$('[data-wa]')) link.href = waUrl(link.dataset.wa);
 
@@ -26,7 +66,7 @@ new IntersectionObserver(([entry]) => {
 
 /* ---------- Compact menu on mobile ---------- */
 const toggle = $('[data-menu-toggle]');
-const nav = $('#menu-principal');
+const nav = $('[data-nav]');
 const setMenu = (open) => {
   toggle.setAttribute('aria-expanded', String(open));
   nav.toggleAttribute('data-open', open);
@@ -41,6 +81,16 @@ document.addEventListener('click', (e) => {
 });
 matchMedia('(min-width: 60em)').addEventListener('change', () => setMenu(false));
 
+/* ---------- Language switch: a plain link that also keeps the section on screen ---------- */
+// Every section carries the id it has in the other language (data-alt-id)
+for (const link of $$('[data-lang-link]')) {
+  const page = link.getAttribute('href');
+  link.addEventListener('click', () => {
+    const current = $$('[data-alt-id]').findLast((section) => section.getBoundingClientRect().top <= innerHeight / 2);
+    link.href = !current || current.hasAttribute('data-hero') ? page : `${page}#${current.dataset.altId}`;
+  });
+}
+
 /* ---------- Decorative motion that ends (WCAG 2.2.2) ---------- */
 // Hero pole: spins for at most 5 s after load; after that, only while the pointer is over the pole or the photo (CSS)
 const pole = $('[data-pole]');
@@ -48,7 +98,7 @@ if (pole) {
   pole.classList.add('is-running');
   setTimeout(() => pole.classList.remove('is-running'), Math.max(0, 5000 - performance.now()));
 }
-// "Aberto agora" (open now) dot: the 2 pulses only run while the status is on screen
+// Open-now dot: the 2 pulses only run while the status is on screen
 const loopObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('is-running', isIntersecting);
 });
@@ -92,7 +142,7 @@ const lbFill = async (i) => {
   lbImg.width = Number(thumb.getAttribute('width'));
   lbImg.height = Number(thumb.getAttribute('height'));
   // The caption (figcaption, aria-live) describes the photo and is announced on change; the empty alt avoids reading it twice
-  lbCaption.textContent = `${thumb.alt} (${lbIndex + 1} de ${lbLinks.length})`;
+  lbCaption.textContent = text.photo(thumb.alt, lbIndex + 1, lbLinks.length);
   lbImg.src = src;
   try {
     await Promise.race([lbImg.decode(), new Promise((resolve) => setTimeout(resolve, 700))]);
@@ -191,10 +241,9 @@ $('[data-carousel-controls]').hidden = false;
 // Runs right after layout, on load and on resize, so reading the sizes does not force a reflow
 new ResizeObserver(updateButtons).observe(carousel);
 
-/* ---------- Opening hours: "Aberto agora / Fechado agora" in the America/Sao_Paulo time zone ---------- */
+/* ---------- Opening hours: open or closed now, in the America/Sao_Paulo time zone ---------- */
 // day of the week (0 = Sunday) -> [opens, closes] in hours; null = closed
 const HOURS = { 0: null, 1: null, 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [8, 18] };
-const DAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const WEEKDAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 const saoPauloClock = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
@@ -210,15 +259,13 @@ const nextOpening = (day, minutes) => {
     const d = (day + i) % 7;
     const h = HOURS[d];
     if (!h || (i === 0 && minutes >= h[0] * 60)) continue;
-    const when = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : DAY_NAMES[d];
-    return `abre ${when} às ${h[0]}h`;
+    return text.opens(i === 0 ? text.today : i === 1 ? text.tomorrow : text.days[d], h[0] * 60);
   }
   return '';
 };
 
 // Last booking slot 40 minutes before closing (same as the note in the hours section)
 const LAST_SLOT_MIN = 40;
-const formatTime = (min) => `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
 
 const updateStatus = () => {
   const { day, minutes } = nowInSaoPaulo();
@@ -227,9 +274,9 @@ const updateStatus = () => {
   const withinHours = Boolean(h) && minutes >= h[0] * 60 && minutes < h[1] * 60;
   const isOpen = withinHours && minutes < lastSlot;
   const slotsOver = withinHours && !isOpen;
-  const labelText = isOpen ? 'Aberto agora' : slotsOver ? 'Encaixes encerrados' : 'Fechado agora';
+  const labelText = isOpen ? text.open : slotsOver ? text.slotsOver : text.closed;
   const detailText = isOpen
-    ? (lastSlot - minutes <= 60 ? `último encaixe às ${formatTime(lastSlot)}` : `fecha às ${h[1]}h`)
+    ? (lastSlot - minutes <= 60 ? text.lastSlot(lastSlot) : text.closes(h[1] * 60))
     : nextOpening(day, minutes);
 
   for (const el of $$('[data-status]')) {
@@ -254,9 +301,7 @@ const updateStatus = () => {
     $('.status__detail', el).textContent = `· ${detailText}`;
     const hint = $('.status__hint', el);
     if (hint) {
-      hint.textContent = slotsOver
-        ? 'Encaixes de hoje encerrados. Mande mensagem para marcar o próximo horário.'
-        : 'Pode mandar mensagem agora: a gente responde assim que abrir.';
+      hint.textContent = slotsOver ? text.slotsOverHint : text.hint;
     }
     el.classList.toggle('is-open', isOpen);
   }
@@ -269,7 +314,7 @@ const updateStatus = () => {
     if (isToday && !tag) {
       tag = document.createElement('span');
       tag.className = 'today-tag';
-      tag.textContent = 'Hoje';
+      tag.textContent = text.todayTag;
       th.append(' ', tag);
     } else if (!isToday && tag) {
       tag.remove();
@@ -288,8 +333,8 @@ $('[data-map-hint]').hidden = false;
 mapBtn.addEventListener('click', () => {
   map.classList.add('is-loading');
   const iframe = document.createElement('iframe');
-  iframe.src = 'https://www.google.com/maps?q=Centro,+Rio+Verde+-+GO&output=embed';
-  iframe.title = 'Mapa do Centro de Rio Verde (GO) no Google Maps';
+  iframe.src = `https://www.google.com/maps?q=Centro,+Rio+Verde+-+GO&hl=${lang}&output=embed`;
+  iframe.title = text.map;
   iframe.referrerPolicy = 'no-referrer-when-downgrade';
   iframe.allowFullscreen = true;
   iframe.addEventListener('load', () => {

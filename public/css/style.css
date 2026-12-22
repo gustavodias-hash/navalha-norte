@@ -364,15 +364,47 @@ main:focus { outline: none; }
 }
 .site-nav a:hover { color: var(--copper-light); }
 
-@media (max-width: 24.99em) {
+/* Language switch: the page in use and a link to the other one */
+.lang { display: flex; align-items: center; margin-right: 0.25rem; }
+.lang__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  color: var(--cream-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.lang__item + .lang__item { margin-left: -0.5rem; }
+a.lang__item { transition: color 0.2s; }
+a.lang__item:hover { color: var(--copper-light); }
+.lang__item[aria-current] { color: var(--copper); text-decoration: underline 2px; text-underline-offset: 0.4em; }
+.site-nav__lang { display: none; }
+
+@media (max-width: 29.99em) {
+  .site-header__bar { gap: 0.25rem; }
   .logo__word { font-size: 1.35rem; }
   .logo__mark { width: 1.35rem; height: 1.35rem; }
   .header-cta .icon { display: none; }
   .menu-toggle { padding: 0 0.5rem; }
+  .lang { margin-left: -0.25rem; }
+}
+@media (max-width: 24.36em) {
+  .logo { gap: 0.35rem; }
+  .logo__word { font-size: 1.15rem; }
+  .logo__mark { width: 1.15rem; height: 1.15rem; }
 }
 @media (max-width: 59.99em) {
-  .header-cta { padding: 0 0.85rem; }
+  .header-cta { flex-shrink: 0; padding: 0 0.75rem; }
   .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* Narrow header: only the link to the other language */
+  .lang { margin-right: 0; }
+  .lang__item[aria-current] { display: none; }
+  .lang__item + .lang__item { margin-left: 0; }
 
   /* Dropdown panel (the no-JS version, a scrollable row, comes from the <noscript> in the HTML) */
   .site-nav {
@@ -400,6 +432,12 @@ main:focus { outline: none; }
   .site-nav__list { flex-direction: column; }
   .site-nav a { min-height: 3rem; font-size: 1.0625rem; }
   .site-nav li + li { border-top: 1px solid var(--charcoal-3); }
+}
+
+/* Too narrow for the link in the header: it goes to the end of the menu */
+@media (max-width: 22.49em) {
+  .lang { display: none; }
+  .site-nav__lang { display: block; }
 }
 
 @media (min-width: 60em) {

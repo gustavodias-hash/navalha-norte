@@ -6,7 +6,7 @@
   "scripts": {
     "images": "node optimize-images.mjs",
     "stamp": "node stamp.mjs",
-    "check": "node check-headers.mjs",
+    "check": "node check-headers.mjs && node check-languages.mjs",
     "icons": "node make-icons.mjs",
     "phone": "node set-phone.mjs"
   },

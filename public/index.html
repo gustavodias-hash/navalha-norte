@@ -6,11 +6,15 @@
   <title>Navalha Norte · Barbearia com hora marcada em Rio Verde</title>
   <meta name="description" content="Corte, barba na navalha e acabamento no Centro de Rio Verde (GO). Agende pelo WhatsApp e sente na hora marcada, sem fila. Projeto fictício de portfólio.">
   <link rel="canonical" href="https://navalha-norte.gustavoabreudias86.workers.dev/">
+  <link rel="alternate" hreflang="pt-BR" href="https://navalha-norte.gustavoabreudias86.workers.dev/">
+  <link rel="alternate" hreflang="en" href="https://navalha-norte.gustavoabreudias86.workers.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://navalha-norte.gustavoabreudias86.workers.dev/en/">
   <meta name="theme-color" content="#1c1612">
   <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Navalha Norte">
   <meta property="og:title" content="Navalha Norte · Barbearia com hora marcada em Rio Verde">
   <meta property="og:description" content="Corte, barba na navalha e acabamento no Centro de Rio Verde (GO). Agende pelo WhatsApp, sem fila.">
@@ -29,7 +33,7 @@
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=a7651ba2c2">
+  <link rel="stylesheet" href="/css/style.css?v=4568109331">
   <noscript>
     <style>
       .menu-toggle { display: none; }
@@ -42,7 +46,7 @@
       .wa-float { visibility: visible; opacity: 1; transform: none; pointer-events: auto; }
     </style>
   </noscript>
-  <script type="module" src="/js/main.js?v=4d68f64e1e"></script>
+  <script type="module" src="/js/main.js?v=cdb2d79e29"></script>
 
   <script type="application/ld+json">
   {
@@ -106,15 +110,20 @@
         <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         <span class="menu-toggle__label">Menu</span>
       </button>
-      <nav class="site-nav" id="menu-principal" aria-label="Principal">
+      <nav class="site-nav" id="menu-principal" aria-label="Principal" data-nav>
         <ul class="site-nav__list">
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#galeria">Galeria</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#horario">Horário</a></li>
           <li><a href="#localizacao">Localização</a></li>
+          <li class="site-nav__lang"><a href="/en/" lang="en" hreflang="en" data-lang-link>English</a></li>
         </ul>
       </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-lang-switch>
+        <a class="lang__item" href="/en/" lang="en" hreflang="en" data-lang-link>EN<span class="sr-only">, English version</span></a>
+        <span class="lang__item" aria-current="true">PT<span class="sr-only">, português, idioma atual</span></span>
+      </div>
       <a class="btn btn--small header-cta" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Navalha%20Norte%20e%20quero%20agendar%20um%20hor%C3%A1rio." data-wa>
         <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
         Agendar
@@ -123,7 +132,7 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="hero" id="topo" aria-labelledby="hero-titulo" data-hero>
+    <section class="hero" id="topo" data-alt-id="top" aria-labelledby="hero-titulo" data-hero>
       <div class="hero__inner">
         <div class="hero__copy">
           <h1 class="hero__title" id="hero-titulo">Hora marcada, <span class="hero__title-accent">cadeira pronta.</span></h1>
@@ -154,7 +163,7 @@
 
     <div class="divider" aria-hidden="true"></div>
 
-    <section class="services" id="servicos" aria-labelledby="servicos-titulo">
+    <section class="services" id="servicos" data-alt-id="services" aria-labelledby="servicos-titulo">
       <div class="board">
         <header class="board__head reveal">
           <h2 class="section-title" id="servicos-titulo">Tabela da casa</h2>
@@ -216,7 +225,7 @@
       </div>
     </section>
 
-    <section class="gallery" id="galeria" aria-labelledby="galeria-titulo">
+    <section class="gallery" id="galeria" data-alt-id="gallery" aria-labelledby="galeria-titulo">
       <div class="container">
         <header class="section-head reveal">
           <h2 class="section-title" id="galeria-titulo">Na cadeira</h2>
@@ -309,7 +318,7 @@
 
     <div class="divider" aria-hidden="true"></div>
 
-    <section class="reviews" id="depoimentos" aria-labelledby="depoimentos-titulo">
+    <section class="reviews" id="depoimentos" data-alt-id="reviews" aria-labelledby="depoimentos-titulo">
       <div class="container">
         <header class="section-head section-head--split reveal">
           <div>
@@ -362,7 +371,7 @@
       </div>
     </section>
 
-    <section class="hours" id="horario" aria-labelledby="horario-titulo">
+    <section class="hours" id="horario" data-alt-id="hours" aria-labelledby="horario-titulo">
       <div class="container hours__inner">
         <header class="section-head reveal">
           <h2 class="section-title" id="horario-titulo">Horário</h2>
@@ -387,7 +396,7 @@
 
     <div class="divider" aria-hidden="true"></div>
 
-    <section class="location" id="localizacao" aria-labelledby="localizacao-titulo">
+    <section class="location" id="localizacao" data-alt-id="location" aria-labelledby="localizacao-titulo">
       <div class="container location__inner">
         <div class="location__info reveal">
           <h2 class="section-title" id="localizacao-titulo">Onde fica</h2>
