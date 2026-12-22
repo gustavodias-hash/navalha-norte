@@ -64,11 +64,12 @@ Tudo o que é publicado está em `public/`: uma página para cada idioma, uma fo
 
 ## Qualidade
 
-PageSpeed Insights na página em português, no teste para celular, mediana de três execuções em 22/12/2026:
+PageSpeed Insights no site publicado, no teste para celular, mediana de três execuções de cada página em 22/12/2026:
 
-| Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **100** | **100** | **100** | **100** | 0,9 s | 0 | 0 ms |
+| Página | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Português | **100** | **100** | **100** | **100** | 0,9 s | 0,005 | 0 ms |
+| Inglês | **100** | **100** | **100** | **100** | 1,4 s | 0 | 0 ms |
 
 Você pode [rodar o teste de novo](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile). A cada push, o CI confere os cabeçalhos de segurança, procura código dentro da página, compara os dois idiomas e verifica as dependências. O site não tem analytics nem cookies.
 
