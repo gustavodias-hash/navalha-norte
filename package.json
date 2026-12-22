@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "phone": "node tools/set-phone.mjs"
+    "phone": "node tools/set-phone.mjs",
+    "test": "playwright test"
   },
   "license": "MIT",
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "wrangler": "^4.176.0"
   }
 }

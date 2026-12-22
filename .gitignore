@@ -6,6 +6,8 @@ node_modules/
 .wrangler/
 .dev.vars
 *.log
+test-results/
+playwright-report/
 
 # Raw source images (the optimized ones are in public/img)
 tools/raw/
