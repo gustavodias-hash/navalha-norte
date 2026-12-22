@@ -49,5 +49,5 @@ FINISH: "unreviewed and undocumented is unfinished; this build ends with the fin
 Signature interaction: on the price list, the dotted leader "lights up" in copper and the whole row rises slightly on hover/focus/touch, revealing "Agendar →".
 Motion grammar: short staggered hero entrance (CSS), slow continuous slide of the pole stripes (paused off screen and with reduced motion), scroll reveals through scroll-driven animations with an IO fallback.
 
-## Open decisions (decided by builder, recorded in README)
+## Open decisions (decided by builder, recorded in `docs/DEVELOPMENT.md`)
 Plausible prices for Rio Verde; fictional names in the testimonials; photos picked from Pexels.

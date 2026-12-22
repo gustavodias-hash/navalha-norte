@@ -52,7 +52,7 @@ A haircut at the booked time, no line: booking happens on WhatsApp, with the mes
 
 ## Evidence on Hand
 
-No real proof. The name, address, phone number, prices and testimonials are **made up** and must be labeled as such: a footer disclaimer ("Projeto fictício de portfólio: empresa, dados e depoimentos inventados"), a note next to the testimonials and an "Exemplo" (sample) tag on each testimonial. Photos: free-license stock (Unsplash/Pexels), served locally and credited in the README. No photo of a real person posing as a customer in the testimonials.
+No real proof. The name, address, phone number, prices and testimonials are **made up** and must be labeled as such: a footer disclaimer ("Projeto fictício de portfólio: empresa, dados e depoimentos inventados"), a note next to the testimonials and an "Exemplo" (sample) tag on each testimonial. Photos: free-license stock (Unsplash/Pexels), served locally and credited in `docs/CREDITS.md`. No photo of a real person posing as a customer in the testimonials.
 
 ## Product Principles
 

@@ -40,7 +40,7 @@ public/            everything that gets deployed
 tools/             dev scripts and the HTML layouts for og.jpg and the social preview
 SECURITY.md        how to report a vulnerability
 .github/           CI and Dependabot
-docs/              screenshots/, lighthouse/ (latest report), social-preview.png
+docs/              DEVELOPMENT.md, CREDITS.md, screenshots/ and social-preview.png
 wrangler.jsonc     Worker name and assets config
 ```
 
@@ -51,7 +51,7 @@ wrangler.jsonc     Worker name and assets config
 - **Decorative animation lasts 5 s at most** (WCAG 2.2.2). The pole spins for the first 5 s after load, then only on hover; the open-now dot pulses twice. Animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
 - **No inline script, event handlers or `style` attributes:** the CSP in `public/_headers` blocks them. After editing the `<noscript><style>`, put the new hash in `style-src` (`npm run check` prints it).
 - **No third-party requests before the click on the map.** No CDN, web fonts, analytics or cookies.
-- **Lighthouse mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and update "Quality" in both READMEs and `docs/lighthouse/`.
+- **PageSpeed Insights mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and write the medians and the date in "Quality", in both READMEs.
 - The page works without JS. WhatsApp links are real `href`s in the HTML; the JS only rebuilds them. Change the number only with `npm run phone`.
 - Everything made up (business, prices, testimonials) stays labeled as sample or fictional.
 - Text contrast meets WCAG AA; touch targets are at least 44 px.
@@ -61,11 +61,11 @@ wrangler.jsonc     Worker name and assets config
 Summary of the standard shared by all of the author's public repositories:
 
 - **Language:** code, comments, internal messages, technical docs, commits, tags, releases and the GitHub About are in English. Interface text, anchors (`#servicos`) and file names in `/img/` stay in Brazilian Portuguese.
-- **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order. Update both together.
+- **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order: Try it, Features, Screenshots, How it works, Technical decisions, Quality, Development, How it was built, Credits, License. Update both together. They present the project; the tools, the structure, the deployment and the design choices are in `docs/DEVELOPMENT.md`, and the author of each photo is in `docs/CREDITS.md`. Each measurement has its date.
 - **Never rename** published resources (the Worker name `navalha-norte`), secrets, bindings or stored values.
 - **Commits:** Conventional Commits, imperative mood, using the GitHub noreply email. Do not rewrite history.
 - **Releases:** SemVer tags `vX.Y.Z`, titled `vX.Y.Z · <short summary>`, with notes in English (Highlights, Quality, How it was built).
-- **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp`, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each.
+- **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp`, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each, without scrollbars.
 - **Social preview:** `docs/social-preview.png` (1280×640), captured from `tools/social-preview.html`.
 - **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository).
 - **License:** MIT, Gustavo Abreu Dias.
