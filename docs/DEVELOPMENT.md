@@ -25,6 +25,7 @@ public/          everything that is published
   img/           photos in AVIF, WebP and JPG, in three widths
   fonts/         Latin subset of the two fonts
   _headers       security and cache headers
+tests/           smoke tests that open both pages in a browser
 tools/           scripts for development and the layouts of the preview images
 docs/            this file, credits, screenshots and social preview
 PRODUCT.md       product and design context
@@ -39,12 +40,15 @@ The tools have their own dependencies, and the site does not need them. Run `npm
 | Command | Folder | What it does |
 |---|---|---|
 | `npm run check` | `tools/` | Checks the security headers, looks for inline code, compares the hash of the `<noscript>` style with the policy and compares the two languages |
+| `npm test` | root | Opens both pages in a headless browser and checks the layout, the console, the photos and the language link |
 | `npm run stamp` | `tools/` | Updates the `?v=<hash>` of the stylesheet and of the script |
 | `npm run images` | `tools/` | Rebuilds `public/img/` from `tools/raw/`, which is not in the repository |
 | `npm run icons` | `tools/` | Rebuilds `og.jpg`, `og-en.jpg` and the icons |
 | `npm run phone -- 5564999990000` | root | Changes the WhatsApp number everywhere |
 
-CI runs `check` and audits the dependencies on each push. The rest is checked by hand in the browser: at 390 px and 1440 px, with a clean console, with reduced motion and with JavaScript disabled, in both languages.
+Before the first `npm test`, run `npx playwright install --only-shell chromium` once. The tests start their own server at port 8788. To test a published site instead, put its address in the `SITE_URL` environment variable.
+
+On each push, CI runs `check`, opens both pages in a browser with `npm test` and audits the dependencies. If a test fails, the report is kept as an artifact of the run. The rest is checked by hand in the browser: at 390 px and 1440 px, with a clean console, with reduced motion and with JavaScript disabled, in both languages.
 
 ### After changing a file
 

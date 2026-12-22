@@ -11,8 +11,10 @@ Plain HTML, CSS and JavaScript in `public/`, no framework and no build step, dep
 From the project root:
 
 ```bash
-npm install                      # Wrangler
+npm install                      # Wrangler and Playwright
+npx playwright install --only-shell chromium   # the headless browser of the tests, once
 npm run dev                      # wrangler dev → http://localhost:8787
+npm test                         # smoke tests in a headless browser, on wrangler dev at port 8788 (also run in CI)
 npm run deploy                   # wrangler deploy (publishes public/)
 npm run phone -- 55DDNUMBER      # change the WhatsApp number everywhere, then stamp
 ```
@@ -26,7 +28,7 @@ npm run images   # rebuild public/img/ from tools/raw/ (raw photos are not versi
 npm run icons    # og.jpg, og-en.jpg, apple-touch-icon and manifest icons
 ```
 
-The automated checks are `tools/check-headers.mjs` and `tools/check-languages.mjs`. Check changes in the browser in both languages, at 360 px, 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
+The automated checks are `tools/check-headers.mjs`, `tools/check-languages.mjs` and `tests/site.spec.mjs`, which opens both pages in a browser. With `SITE_URL`, `npm test` runs against a published address and starts no local server. Check changes in the browser in both languages, at 360 px, 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
 
 ## Structure
 
@@ -38,6 +40,7 @@ public/            everything that gets deployed
   js/main.js       single module, progressive enhancement only; its texts are in TEXTS, in both languages
   img/, fonts/     photos (AVIF/WebP/JPG, 3 widths each) and woff2 fonts
   _headers         caching and security headers
+tests/             smoke tests in a browser (Playwright), set up in playwright.config.mjs
 tools/             dev scripts and the HTML layouts for og.jpg, og-en.jpg and the social preview
 SECURITY.md        how to report a vulnerability
 .github/           CI and Dependabot

@@ -71,7 +71,7 @@ PageSpeed Insights on the live site, in the mobile test, median of three runs of
 | English | **100** | **100** | **100** | **100** | 1.4 s | 0 | 0 ms |
 | Portuguese | **100** | **100** | **100** | **100** | 0.9 s | 0.005 | 0 ms |
 
-You can [run the test again](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2Fen%2F&form_factor=mobile). On each push, CI checks the security headers, looks for inline code, compares the two languages and audits the dependencies. The site has no analytics and no cookies.
+You can [run the test again](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2Fen%2F&form_factor=mobile). On each push, CI checks the security headers, looks for inline code, compares the two languages, opens both pages in a browser and audits the dependencies. The site has no analytics and no cookies.
 
 ## Development
 
