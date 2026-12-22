@@ -17,14 +17,15 @@ Wrangler serves `public/` at `http://localhost:8787` with the same headers as in
 
 ```text
 public/          everything that is published
-  index.html     the page
+  index.html     the page in Portuguese
   404.html       the page for an address that does not exist
+  en/            the same two pages in English, and their manifest
   css/style.css  the only stylesheet, with the tokens in :root
-  js/main.js     the only script
+  js/main.js     the only script, with its texts in both languages
   img/           photos in AVIF, WebP and JPG, in three widths
   fonts/         Latin subset of the two fonts
   _headers       security and cache headers
-tools/           scripts for development and the layouts of og.jpg and of the social preview
+tools/           scripts for development and the layouts of the preview images
 docs/            this file, credits, screenshots and social preview
 PRODUCT.md       product and design context
 .impeccable/     design brief of the page
@@ -37,23 +38,34 @@ The tools have their own dependencies, and the site does not need them. Run `npm
 
 | Command | Folder | What it does |
 |---|---|---|
-| `npm run check` | `tools/` | Checks the security headers, looks for inline code and compares the hash of the `<noscript>` style with the policy |
+| `npm run check` | `tools/` | Checks the security headers, looks for inline code, compares the hash of the `<noscript>` style with the policy and compares the two languages |
 | `npm run stamp` | `tools/` | Updates the `?v=<hash>` of the stylesheet and of the script |
 | `npm run images` | `tools/` | Rebuilds `public/img/` from `tools/raw/`, which is not in the repository |
-| `npm run icons` | `tools/` | Rebuilds `og.jpg` and the icons |
+| `npm run icons` | `tools/` | Rebuilds `og.jpg`, `og-en.jpg` and the icons |
 | `npm run phone -- 5564999990000` | root | Changes the WhatsApp number everywhere |
 
-CI runs `check` and audits the dependencies on each push. The rest is checked by hand in the browser: at 390 px and 1440 px, with a clean console, with reduced motion and with JavaScript disabled.
+CI runs `check` and audits the dependencies on each push. The rest is checked by hand in the browser: at 390 px and 1440 px, with a clean console, with reduced motion and with JavaScript disabled, in both languages.
 
 ### After changing a file
 
+- **Page:** make the same change in the other language and run `npm run check`.
 - **Stylesheet or script:** run `npm run stamp`. They stay in the cache for a year, so the hash must change.
 - **Photo:** give it a new name and update the references. The photos also stay in the cache for a year.
 - **Style of the `<noscript>` block:** run `npm run check`, which prints the new hash, and put it in `style-src`, in `public/_headers`.
 
 ### WhatsApp number
 
-`npm run phone` takes 55, the area code and the number. It changes the links of both pages, the number in the footer, the structured data and the constant of the script, and then runs `stamp`. If one of these places is missing, no file is changed.
+`npm run phone` takes 55, the area code and the number. It changes the links of the four pages, the number in the footer, the structured data and the constant of the script, and then runs `stamp`. If one of these places is missing, no file is changed.
+
+## Languages
+
+The Portuguese page is at `/` and the English one at `/en/`. Both are complete HTML files, so there is no build step and each version works without JavaScript.
+
+- The button in the header is a link to the other page. The script only adds the section on screen to it: each section has the id it uses in the other language in `data-alt-id`.
+- Nothing is saved, and nobody is redirected because of the language of the browser. The `hreflang` links tell search engines about both versions, with English as the default.
+- `main.js` chooses its texts by the `lang` of the page. A new text goes into both lists of `TEXTS`.
+- `tools/check-languages.mjs` runs in CI. It fails when the two pages have different elements, photos, prices or durations, when a link points to an id that does not exist, or when a word with a Portuguese accent is left in the English page. The names that keep their accents are in `NAMES`.
+- The English is written for the reader, not translated word by word. Prices stay in reais, and hours use am and pm.
 
 ## Deployment
 
@@ -62,7 +74,7 @@ npx wrangler login   # once
 npm run deploy
 ```
 
-After a deployment that changes the page, run [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile) three times and write the medians and the date in "Quality", in both READMEs. The goal is at least 90 in the four categories.
+After a deployment that changes the page, run [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile) three times on the page of each language and write the medians and the date in "Quality", in both READMEs. The goal is at least 90 in the four categories.
 
 ## Design
 

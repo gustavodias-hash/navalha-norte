@@ -9,11 +9,11 @@ Uma landing page de uma barbearia fictícia, feita para quem marca o corte pelo 
 
 **[Abrir o site](https://navalha-norte.gustavoabreudias86.workers.dev)**
 
-![Topo da página no computador, com o título, três preços, o botão de agendar e a situação do horário](docs/screenshots/hero-desktop-dark.webp)
+![Topo da página no computador, com o título, três preços, o botão de agendar e a situação do horário](docs/screenshots/hero-desktop-dark-pt.webp)
 
 > A barbearia, o endereço, os preços e os depoimentos são fictícios.
 
-A página tem um só objetivo, que é o agendamento pelo WhatsApp. O visitante vê os preços e se a barbearia está aberta agora, toca em um serviço e o WhatsApp abre com a mensagem já escrita. Ela carrega rápido no celular, funciona sem JavaScript e não acessa nenhuma outra empresa até alguém abrir o mapa, que é do Google Maps. Os textos são em português do Brasil.
+A página tem um só objetivo, que é o agendamento pelo WhatsApp. O visitante vê os preços e se a barbearia está aberta agora, toca em um serviço e o WhatsApp abre com a mensagem já escrita. Ela carrega rápido no celular, funciona sem JavaScript e não acessa nenhuma outra empresa até alguém abrir o mapa, que é do Google Maps. O site tem versões em português do Brasil e em inglês.
 
 **Stack:** HTML, CSS, JavaScript e Cloudflare Workers (arquivos estáticos).
 
@@ -23,6 +23,7 @@ Abra o [site](https://navalha-norte.gustavoabreudias86.workers.dev), de preferê
 
 - toque em um preço, e o WhatsApp abre com aquele serviço na mensagem (o número é só um marcador, então ninguém recebe);
 - abra uma foto e passe para as outras com o dedo ou com as setas do teclado;
+- troque para o inglês no botão do topo, e a página abre na mesma seção;
 - desligue o JavaScript e recarregue: o menu, os preços, o horário e os links de agendamento continuam funcionando.
 
 ## Recursos
@@ -32,6 +33,7 @@ Abra o [site](https://navalha-norte.gustavoabreudias86.workers.dev), de preferê
 - Galeria de fotos que funciona por toque, teclado e leitor de tela
 - Depoimentos em um carrossel que nunca se move sozinho
 - Mapa que só carrega depois de um clique
+- Versões em português e em inglês, cada uma com o próprio endereço, e um botão no topo para trocar
 - Animações que respeitam a opção de movimento reduzido do aparelho
 - Dados estruturados, imagem de prévia para links compartilhados e página 404 própria
 
@@ -39,36 +41,36 @@ Abra o [site](https://navalha-norte.gustavoabreudias86.workers.dev), de preferê
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/services-desktop-dark.webp" alt="Tabela de preços no computador"><br><sub>Tabela de preços</sub></td>
-    <td width="50%"><img src="docs/screenshots/gallery-desktop-dark.webp" alt="Galeria de fotos no computador"><br><sub>Galeria</sub></td>
+    <td width="50%"><img src="docs/screenshots/services-desktop-dark-pt.webp" alt="Tabela de preços no computador"><br><sub>Tabela de preços</sub></td>
+    <td width="50%"><img src="docs/screenshots/gallery-desktop-dark-pt.webp" alt="Galeria de fotos no computador"><br><sub>Galeria</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/hero-mobile-dark.webp" width="190" alt="Topo da página no celular"><br><sub>Topo da página no celular</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/services-mobile-dark.webp" width="190" alt="Tabela de preços no celular"><br><sub>Tabela de preços no celular</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/hero-mobile-dark-pt.webp" width="190" alt="Topo da página no celular"><br><sub>Topo da página no celular</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/services-mobile-dark-pt.webp" width="190" alt="Tabela de preços no celular"><br><sub>Tabela de preços no celular</sub></td>
   </tr>
 </table>
 
 ## Como funciona
 
-Tudo o que é publicado está em `public/`: uma página, uma folha de estilo e um script, sem etapa de build. A Cloudflare serve esses arquivos diretamente e acrescenta os cabeçalhos de segurança e de cache escritos em `public/_headers`. O HTML já traz todo o conteúdo e os links, e o script acrescenta a situação do horário, o visualizador da galeria, os botões do carrossel e o mapa.
+Tudo o que é publicado está em `public/`: uma página para cada idioma, uma folha de estilo e um script, sem etapa de build. A Cloudflare serve esses arquivos diretamente e acrescenta os cabeçalhos de segurança e de cache escritos em `public/_headers`. O HTML já traz todo o conteúdo e os links, e o script acrescenta a situação do horário, o visualizador da galeria, os botões do carrossel e o mapa.
 
 ## Decisões técnicas
 
-- **Sem framework.** Uma página só, com pouco estado, não precisa de um. O script tem 14 KB antes da compressão.
+- **Sem framework.** Uma página só, com pouco estado, não precisa de um. O script tem 16 KB antes da compressão.
+- **Uma página por idioma.** Cada versão tem o próprio endereço, então funciona sem JavaScript, os buscadores encontram as duas e o site não precisa guardar a escolha no navegador. O inglês foi escrito para a página, não traduzido palavra por palavra. Os dois arquivos são editados à mão, e o CI falha quando um elemento, um preço ou uma duração está em só um deles.
 - **Alternativa escrita para o caso raro.** A folha de estilo descreve a página com JavaScript, e um bloco `<noscript>` a adapta para os navegadores sem ele. Na ordem contrária, o menu mudava no primeiro desenho da tela e deslocava a página (um layout shift de 0,21).
 - **Arquivos que podem ficar um ano no cache.** O endereço da folha de estilo e do script leva um hash do conteúdo, e uma foto alterada ganha um nome novo, então uma versão nova nunca encontra um arquivo antigo.
-- **Fotos em três formatos e três larguras.** O navegador escolhe AVIF, WebP ou JPG no tamanho de que precisa, sempre do próprio site.
 - **Content Security Policy restrita.** Ela não aceita script nem estilo dentro da página, a não ser o bloco `<noscript>`, liberado pelo hash. O CI falha quando o hash e a página não batem.
 
 ## Qualidade
 
-PageSpeed Insights no site publicado, no teste para celular, mediana de três execuções em 22/12/2026:
+PageSpeed Insights na página em português, no teste para celular, mediana de três execuções em 22/12/2026:
 
 | Desempenho | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **100** | **100** | **100** | **100** | 0,9 s | 0 | 0 ms |
 
-Você pode [rodar o teste de novo](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile). A cada push, o CI confere os cabeçalhos de segurança, procura código dentro da página e verifica as dependências. O site não tem analytics nem cookies.
+Você pode [rodar o teste de novo](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile). A cada push, o CI confere os cabeçalhos de segurança, procura código dentro da página, compara os dois idiomas e verifica as dependências. O site não tem analytics nem cookies.
 
 ## Desenvolvimento
 
@@ -81,7 +83,7 @@ npm install
 npm run dev
 ```
 
-O site abre em `http://localhost:8787`. As ferramentas de imagens, cache e número de WhatsApp, a estrutura e a publicação estão em [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), em inglês.
+O site abre em `http://localhost:8787`. A página em inglês fica em `/en/`. As ferramentas de imagens, cache e número de WhatsApp, a estrutura e a publicação estão em [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), em inglês.
 
 ## Como foi feito
 

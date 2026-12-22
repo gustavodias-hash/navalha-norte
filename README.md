@@ -7,22 +7,23 @@ A landing page for a fictional barbershop, made for people booking a haircut on 
 [![CI](https://github.com/gustavodias-hash/navalha-norte/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gustavodias-hash/navalha-norte/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[Open the live site](https://navalha-norte.gustavoabreudias86.workers.dev)**
+**[Open the live site](https://navalha-norte.gustavoabreudias86.workers.dev/en/)**
 
 ![Top of the page on a computer, with the headline, three prices, the booking button and the opening status](docs/screenshots/hero-desktop-dark.webp)
 
 > The barbershop, its address, prices and testimonials are fictional.
 
-The page has a single goal, a booking through WhatsApp. Visitors see the prices and whether the shop is open now, then tap a service and WhatsApp opens with the message already written. It loads fast on a phone, works without JavaScript and contacts no other company until someone opens the map, which comes from Google Maps. The text is in Brazilian Portuguese.
+The page has a single goal, a booking through WhatsApp. Visitors see the prices and whether the shop is open now, then tap a service and WhatsApp opens with the message already written. It loads fast on a phone, works without JavaScript and contacts no other company until someone opens the map, which comes from Google Maps. The site is in English and Brazilian Portuguese.
 
 **Stack:** HTML, CSS, JavaScript and Cloudflare Workers (static files).
 
 ## Try it
 
-Open the [live site](https://navalha-norte.gustavoabreudias86.workers.dev), on a phone if you can, and:
+Open the [live site](https://navalha-norte.gustavoabreudias86.workers.dev/en/), on a phone if you can, and:
 
 - tap a price, and WhatsApp opens with that service in the message (the number is a placeholder, so nobody receives it);
 - open a photo and move with a swipe or with the arrow keys;
+- switch to Portuguese with the button at the top, and the page opens in the same section;
 - turn JavaScript off and reload: the menu, the prices, the hours and the booking links still work.
 
 ## Features
@@ -32,6 +33,7 @@ Open the [live site](https://navalha-norte.gustavoabreudias86.workers.dev), on a
 - Photo gallery that works by touch, keyboard and screen reader
 - Testimonials in a carousel that never moves by itself
 - Map that loads only after a click
+- English and Portuguese versions, each with its own address, and a button at the top to switch
 - Animations that respect the reduced motion setting of the device
 - Structured data, a preview image for shared links and a custom 404 page
 
@@ -50,25 +52,25 @@ Open the [live site](https://navalha-norte.gustavoabreudias86.workers.dev), on a
 
 ## How it works
 
-Everything published is in `public/`: one page, one stylesheet and one script, with no build step. Cloudflare serves these files directly and adds the security and cache headers written in `public/_headers`. The HTML already has all the content and the links, and the script adds the opening status, the gallery viewer, the carousel buttons and the map.
+Everything published is in `public/`: a page for each language, one stylesheet and one script, with no build step. Cloudflare serves these files directly and adds the security and cache headers written in `public/_headers`. The HTML already has all the content and the links, and the script adds the opening status, the gallery viewer, the carousel buttons and the map.
 
 ## Technical decisions
 
-- **No framework.** A single page with little state does not need one. The script has 14 KB before compression.
+- **No framework.** A single page with little state does not need one. The script has 16 KB before compression.
+- **One page per language.** Each version has its own address, so it works without JavaScript, search engines find both, and the site does not have to store the choice in the browser. The English text was written for the page, not translated word by word. Both files are edited by hand, and CI fails when an element, a price or a duration is in only one of them.
 - **Fallback written for the rare case.** The stylesheet describes the page with JavaScript, and a `<noscript>` block adapts it for the browsers without it. With the opposite order, the menu changed on the first paint and moved the page (a layout shift of 0.21).
 - **Files that can stay in the cache for a year.** The address of the stylesheet and of the script carries a hash of the content, and a changed photo gets a new name, so a new version never meets an old file.
-- **Photos in three formats and three widths.** The browser picks AVIF, WebP or JPG in the size it needs, always from the site itself.
 - **Strict Content Security Policy.** It allows no inline script or style, except for the `<noscript>` block, which is accepted by its hash. CI fails when the hash and the page do not match.
 
 ## Quality
 
-PageSpeed Insights on the live site, in the mobile test, median of three runs on 2026-12-22:
+PageSpeed Insights on the Portuguese page, in the mobile test, median of three runs on 2026-12-22:
 
 | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **100** | **100** | **100** | **100** | 0.9 s | 0 | 0 ms |
 
-You can [run the test again](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile). On each push, CI checks the security headers, looks for inline code and audits the dependencies. The site has no analytics and no cookies.
+You can [run the test again](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile). On each push, CI checks the security headers, looks for inline code, compares the two languages and audits the dependencies. The site has no analytics and no cookies.
 
 ## Development
 
@@ -81,7 +83,7 @@ npm install
 npm run dev
 ```
 
-The site opens at `http://localhost:8787`. The tools for images, cache and WhatsApp number, the structure and the deployment are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+The site opens at `http://localhost:8787`. The English page is at `/en/`. The tools for images, cache and WhatsApp number, the structure and the deployment are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## How it was built
 

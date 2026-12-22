@@ -20,24 +20,25 @@ npm run phone -- 55DDNUMBER      # change the WhatsApp number everywhere, then s
 From `tools/` (run `npm install` there once; it uses `sharp`):
 
 ```bash
-npm run stamp    # refresh ?v=<hash> on CSS/JS in index.html and 404.html
-npm run check    # security headers, inline code and the CSP <style> hash (also runs in CI)
+npm run stamp    # refresh ?v=<hash> on CSS/JS in every page
+npm run check    # security headers, inline code, the CSP <style> hash and the two languages (also runs in CI)
 npm run images   # rebuild public/img/ from tools/raw/ (raw photos are not versioned)
-npm run icons    # og.jpg, apple-touch-icon and manifest icons
+npm run icons    # og.jpg, og-en.jpg, apple-touch-icon and manifest icons
 ```
 
-The only automated check is `tools/check-headers.mjs`. Check changes in the browser at 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
+The automated checks are `tools/check-headers.mjs` and `tools/check-languages.mjs`. Check changes in the browser in both languages, at 360 px, 390 px and 1440 px, with a clean console, with reduced motion, and with JS disabled.
 
 ## Structure
 
 ```
 public/            everything that gets deployed
-  index.html       the page; 404.html is the not-found page
+  index.html       the page in Portuguese; 404.html is the not-found page
+  en/              the same two pages in English, and their manifest
   css/style.css    single stylesheet, mobile-first, tokens in :root
-  js/main.js       single module, progressive enhancement only
+  js/main.js       single module, progressive enhancement only; its texts are in TEXTS, in both languages
   img/, fonts/     photos (AVIF/WebP/JPG, 3 widths each) and woff2 fonts
   _headers         caching and security headers
-tools/             dev scripts and the HTML layouts for og.jpg and the social preview
+tools/             dev scripts and the HTML layouts for og.jpg, og-en.jpg and the social preview
 SECURITY.md        how to report a vulnerability
 .github/           CI and Dependabot
 docs/              DEVELOPMENT.md, CREDITS.md, screenshots/ and social-preview.png
@@ -46,6 +47,8 @@ wrangler.jsonc     Worker name and assets config
 
 ## Project rules
 
+- **Both languages change together.** `public/index.html` and `public/en/index.html` have the same elements, photos, prices and durations; `npm run check` compares them. Write the English for the reader, never word by word: US spelling, short sentences, am and pm, prices in reais.
+- **The language is in the address.** `/` is Portuguese and `/en/` is English. No redirect by browser language and no stored choice. The button in the header is a link that also works without JS, and every section has the id of the other language in `data-alt-id`.
 - **Stamp after changing CSS or JS.** Run `npm run stamp` in `tools/` before deploying: `/css/*` and `/js/*` are cached as `immutable` for a year, so the `?v=<hash>` must change.
 - **A changed image gets a new file name.** `/img/*` is `immutable` too and has no version query. Update every reference to it.
 - **Decorative animation lasts 5 s at most** (WCAG 2.2.2). The pole spins for the first 5 s after load, then only on hover; the open-now dot pulses twice. Animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
@@ -60,12 +63,12 @@ wrangler.jsonc     Worker name and assets config
 
 Summary of the standard shared by all of the author's public repositories:
 
-- **Language:** code, comments, internal messages, technical docs, commits, tags, releases and the GitHub About are in English. Interface text, anchors (`#servicos`) and file names in `/img/` stay in Brazilian Portuguese.
+- **Language:** code, comments, internal messages, technical docs, commits, tags, releases and the GitHub About are in English. The interface is in Brazilian Portuguese and in US English, each with its own anchors (`#servicos` and `#services`). File names in `/img/` stay in Portuguese.
 - **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order: Try it, Features, Screenshots, How it works, Technical decisions, Quality, Development, How it was built, Credits, License. Update both together. They present the project; the tools, the structure, the deployment and the design choices are in `docs/DEVELOPMENT.md`, and the author of each photo is in `docs/CREDITS.md`. Each measurement has its date.
 - **Never rename** published resources (the Worker name `navalha-norte`), secrets, bindings or stored values.
 - **Commits:** Conventional Commits, imperative mood, using the GitHub noreply email. Do not rewrite history.
 - **Releases:** SemVer tags `vX.Y.Z`, titled `vX.Y.Z · <short summary>`, with notes in English (Highlights, Quality, How it was built).
-- **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp`, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each, without scrollbars.
+- **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp` in English and the same name with `-pt` in Portuguese, each used by the README of that language, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each, without scrollbars.
 - **Social preview:** `docs/social-preview.png` (1280×640), captured from `tools/social-preview.html`.
-- **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository).
+- **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository), "Built by" and "Source code" in English.
 - **License:** MIT, Gustavo Abreu Dias.

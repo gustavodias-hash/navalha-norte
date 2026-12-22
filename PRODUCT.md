@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript, with no framework, no animation library, no thir
 
 Men aged 18 to 45 in Rio Verde (GO) who want to book a quick haircut on their phone, often during a work break or at night, without calling and without waiting in line. They arrive from Google or a shared link *(inferred)*, compare price and opening hours, and decide in seconds.
 
-Secondary audience: recruiters and freelance clients reviewing the author's portfolio (Gustavo Abreu Dias) *(inferred from the demo nature of the project)*.
+Secondary audience: recruiters and freelance clients reviewing the author's portfolio (Gustavo Abreu Dias) *(inferred from the demo nature of the project)*. Many of them read English, so the whole page has an English version at `/en/`.
 
 ## Product Purpose
 
@@ -36,19 +36,20 @@ A haircut at the booked time, no line: booking happens on WhatsApp, with the mes
 
 ## Capabilities and Constraints
 
-- Sections, in this order: sticky header, hero, services with prices, gallery (6–8 photos with lightbox), testimonials (3–4), opening hours with an "Aberto agora / Fechado agora" (open/closed now) indicator, location with a map facade, footer and floating WhatsApp button.
+- Sections, in this order: sticky header, hero, services with prices, gallery (6–8 photos with lightbox), testimonials (3–4), opening hours with an "Aberto agora / Fechado agora" (open/closed now) indicator, location with a map facade, footer and floating WhatsApp button. The header has a button that switches between Portuguese and English.
 - Opening hours: Tue to Fri 9 am–8 pm, Sat 8 am–6 pm, closed on Sun and Mon (America/Sao_Paulo time zone).
 - Fictional address: "Rua Exemplo, 100 – Centro, Rio Verde – GO". The map points to "Centro, Rio Verde - GO".
 - WhatsApp links work without JS; the JS only personalizes them.
+- One HTML file per language (`/` and `/en/`), with the same structure. The choice is in the address and nothing is stored.
 - No analytics, cookies, trackers or third-party resources before the click on the map.
 - Total JS under ~15 KB minified. Animations use only `transform`/`opacity`, cause no layout shift and respect `prefers-reduced-motion`.
 - Forbidden: custom cursor, scroll-jacking, JS smooth scrolling, WebGL, flashy loops.
 
 ## Brand Commitments
 
-- Name: Navalha Norte. Language: pt-BR, natural and short copy, no generic phrases ("Bem-vindo ao nosso site" is forbidden).
+- Name: Navalha Norte. Languages: pt-BR and en-US, both natural and short, no generic phrases ("Bem-vindo ao nosso site" and "Welcome to our website" are forbidden). The English is written for the reader, not translated word by word.
 - Visual guidelines set by the author in the brief: classic barbershop with a contemporary finish; warm charcoal, cream, one metallic accent (copper or brass), barber-pole red only as a detail; the pole's diagonal stripes as a recurring motif; a price list styled as an old menu with dotted leaders; at most 2 self-hosted OFL font families; own SVG icons.
-- Required footer credit: "Desenvolvido por Gustavo Abreu Dias", linked to the GitHub profile, plus a "Código-fonte" link to the repository.
+- Required footer credit: "Desenvolvido por Gustavo Abreu Dias", linked to the GitHub profile, plus a "Código-fonte" link to the repository ("Built by" and "Source code" in English).
 
 ## Evidence on Hand
 
