@@ -143,6 +143,7 @@ const lbFill = async (i) => {
   lbImg.height = Number(thumb.getAttribute('height'));
   // The caption (figcaption, aria-live) describes the photo and is announced on change; the empty alt avoids reading it twice
   lbCaption.textContent = text.photo(thumb.alt, lbIndex + 1, lbLinks.length);
+  lbImg.loading = 'eager'; // a lazy image does not load until its dialog opens once, so decode() would wait for the limit
   lbImg.src = src;
   try {
     await Promise.race([lbImg.decode(), new Promise((resolve) => setTimeout(resolve, 700))]);
