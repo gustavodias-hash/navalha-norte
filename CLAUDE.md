@@ -72,3 +72,16 @@ Summary of the standard shared by all of the author's public repositories:
 - **Social preview:** `docs/social-preview.png` (1280×640), captured from `tools/social-preview.html`.
 - **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository), "Built by" and "Source code" in English.
 - **License:** MIT, Gustavo Abreu Dias.
+
+### Shared standards
+
+- The rules live outside this repository, in Portuguese. `../PADRAO-REPOSITORIOS.md` covers the repository itself. Before a change, read the matching file, and finish with its self-review:
+  - `../DIRETRIZES-INTERFACE.md`: a screen, a style or an interface text.
+  - `../DIRETRIZES-SEGURANCA.md`: code, configuration or infrastructure.
+  - `../DIRETRIZES-BANCO-DADOS.md`: a schema, a migration or a query.
+  - `../DIRETRIZES-ARQUITETURA.md`: a module, an API, an integration or error handling.
+  - `../DIRETRIZES-TESTES.md`: any new behavior, any bug fix and the test suite.
+  - `../DIRETRIZES-OPERACAO.md`: only if the next item says that operations are on.
+- Interface: **Site + Mobile**, level **1**. Security: **Static site**, level **1**. Database: none. Architecture: **Site**, level **1**. Tests: **Static site**, level **1**. Operations: **off**.
+- Open an `../INTERFACE-*.md`, `../SEGURANCA-*.md`, `../BANCO-*.md`, `../ARQUITETURA-*.md`, `../TESTES-*.md` or `../OPERACAO-*.md` file only when a routing table asks for it. They are a repertoire to decide from, not a checklist.
+- The published look, structure and contracts of this project win. Any other exception goes in "Exceptions to the standard", with a reason, an owner and a review date.
