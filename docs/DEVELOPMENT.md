@@ -44,7 +44,7 @@ The tools have their own dependencies, and the site does not need them. Run `npm
 | `npm run stamp` | `tools/` | Updates the `?v=<hash>` of the stylesheet and of the script |
 | `npm run images` | `tools/` | Rebuilds `public/img/` from `tools/raw/`, which is not in the repository |
 | `npm run icons` | `tools/` | Rebuilds `og.jpg`, `og-en.jpg` and the icons |
-| `npm run phone -- 5564999990000` | root | Changes the WhatsApp number everywhere |
+| `npm run phone -- 5564999990000` | root | Changes the WhatsApp number of one language on all its pages |
 
 Before the first `npm test`, run `npx playwright install --only-shell chromium` once. The tests start their own server at port 8788. To test a published site instead, put its address in the `SITE_URL` environment variable.
 
@@ -59,7 +59,7 @@ On each push, CI runs `check`, opens both pages in a browser with `npm test` and
 
 ### WhatsApp number
 
-`npm run phone` takes 55, the area code and the number. It changes the links of the four pages, the number in the footer, the structured data and the constant of the script, and then runs `stamp`. If one of these places is missing, no file is changed.
+Each language has its own number. `npm run phone` takes 55, the area code and the number for the Portuguese pages, or 1, the area code and the number for the English ones. It changes the links, the number in the footer, the structured data and the number in the script, and then runs `stamp`. If one of these places is missing, no file is changed.
 
 ## Languages
 
@@ -68,8 +68,8 @@ The Portuguese page is at `/` and the English one at `/en/`. Both are complete H
 - The button in the header is a link to the other page. The script only adds the section on screen to it: each section has the id it uses in the other language in `data-alt-id`.
 - Nothing is saved, and nobody is redirected because of the language of the browser. The `hreflang` links tell search engines about both versions, with English as the default.
 - `main.js` chooses its texts by the `lang` of the page. A new text goes into both lists of `TEXTS`.
-- `tools/check-languages.mjs` runs in CI. It fails when the two pages have different elements, photos, prices or durations, when a link points to an id that does not exist, or when a word with a Portuguese accent is left in the English page. The names that keep their accents are in `NAMES`.
-- The English is written for the reader, not translated word by word. Prices stay in reais, and hours use am and pm.
+- `tools/check-languages.mjs` runs in CI. It fails when the two pages have different elements, photos or durations, when a price is not the same on the board and in the structured data, when a page uses the currency of the other one, when a link points to an id that does not exist, or when a word with a Portuguese accent is left in the English page. The names that keep their accents are in `NAMES`.
+- The English is written for the reader, not translated word by word. The English page shows the shop in Austin, Texas, with prices in US dollars, Central Time and hours with am and pm. The Portuguese one shows it in Rio Verde, Brazil, with prices in reais. The number, the time zone and the map of each one are in `TEXTS`, in `main.js`.
 
 ## Deployment
 
@@ -86,8 +86,8 @@ The brief is in `PRODUCT.md` and `.impeccable/surfaces/public-index-html.md`. Th
 
 - **Look:** the painted sign, the price board and the mirror of a classic barbershop, with the stripes of the pole as the recurring motif.
 - **Fonts:** Big Shoulders Display for the headings, because it recalls a shop sign, and Schibsted Grotesk for the text. Only the first one is preloaded.
-- **Photos:** no foreign signs and no readable brands, with a light adjustment to warm and dark tones where one did not match the others.
-- **Prices:** invented, but plausible for the interior of Goiás, from R$ 15 to R$ 65.
+- **Photos:** all from the same session, in one barbershop and with the same barber, so the page looks like a real place. No readable brands, and a light adjustment to warm and dark tones.
+- **Prices:** invented, but plausible for each city: from R$ 15 to R$ 65 in Rio Verde and from $12 to $55 in Austin.
 
 ### Motion
 

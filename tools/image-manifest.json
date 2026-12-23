@@ -1,50 +1,5 @@
 {
-  "hero-navalha": {
-    "w": 2000,
-    "h": 2500,
-    "widths": [
-      480,
-      800,
-      1200
-    ]
-  },
-  "maquina-degrade": {
-    "w": 2000,
-    "h": 1333,
-    "widths": [
-      480,
-      800,
-      1280
-    ]
-  },
   "cadeira-bancada": {
-    "w": 2000,
-    "h": 3000,
-    "widths": [
-      480,
-      800,
-      1280
-    ]
-  },
-  "navalha-antiga": {
-    "w": 2000,
-    "h": 1600,
-    "widths": [
-      480,
-      800,
-      1280
-    ]
-  },
-  "tesoura-pente": {
-    "w": 2000,
-    "h": 1333,
-    "widths": [
-      480,
-      800,
-      1280
-    ]
-  },
-  "barba-navalha": {
     "w": 2000,
     "h": 3000,
     "widths": [
@@ -71,9 +26,54 @@
       1280
     ]
   },
-  "cadeiras-couro": {
-    "w": 2000,
-    "h": 3000,
+  "hero-barbeiro": {
+    "w": 1374,
+    "h": 1717,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "maquina-espelho": {
+    "w": 1958,
+    "h": 1717,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "tesoura-barba": {
+    "w": 2576,
+    "h": 1717,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "navalha-lateral": {
+    "w": 1855,
+    "h": 1717,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "pente-perfil": {
+    "w": 1932,
+    "h": 1717,
+    "widths": [
+      480,
+      800,
+      1280
+    ]
+  },
+  "barbeiro-salao": {
+    "w": 1958,
+    "h": 1717,
     "widths": [
       480,
       800,

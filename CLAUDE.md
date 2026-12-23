@@ -1,6 +1,6 @@
 # Navalha Norte
 
-Landing page for a **fictional** barbershop in Rio Verde, Brazil. Portfolio project by Gustavo Abreu Dias.
+Landing page for a **fictional** barbershop: in Rio Verde, Brazil, on the Portuguese page and in Austin, Texas, on the English one. Portfolio project by Gustavo Abreu Dias.
 Plain HTML, CSS and JavaScript in `public/`, no framework and no build step, deployed to Cloudflare Workers Static Assets.
 
 - Live site: https://navalha-norte.gustavoabreudias86.workers.dev
@@ -50,7 +50,7 @@ wrangler.jsonc     Worker name and assets config
 
 ## Project rules
 
-- **Both languages change together.** `public/index.html` and `public/en/index.html` have the same elements, photos, prices and durations; `npm run check` compares them. Write the English for the reader, never word by word: US spelling, short sentences, am and pm, prices in reais.
+- **Both languages change together.** `public/index.html` and `public/en/index.html` have the same elements, photos and durations; `npm run check` compares them. Write the English for the reader, never word by word: US spelling, short sentences, am and pm. The city, the prices, the currency, the time zone, the phone number and the map belong to each language: reais in Portuguese, US dollars in English.
 - **The language is in the address.** `/` is Portuguese and `/en/` is English. No redirect by browser language and no stored choice. The button in the header is a link that also works without JS, and every section has the id of the other language in `data-alt-id`.
 - **Stamp after changing CSS or JS.** Run `npm run stamp` in `tools/` before deploying: `/css/*` and `/js/*` are cached as `immutable` for a year, so the `?v=<hash>` must change.
 - **A changed image gets a new file name.** `/img/*` is `immutable` too and has no version query. Update every reference to it.

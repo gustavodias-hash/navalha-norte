@@ -29,11 +29,11 @@ Open the [live site](https://navalha-norte.gustavoabreudias86.workers.dev/en/), 
 ## Features
 
 - Price board in the style of an old barbershop menu, with a booking link for each service
-- Opening status in Brasília time, which also knows when the last booking of the day has passed
+- Opening status in the time zone of the shop, which also knows when the last booking of the day has passed
 - Photo gallery that works by touch, keyboard and screen reader
 - Testimonials in a carousel that never moves by itself
 - Map that loads only after a click
-- English and Portuguese versions, each with its own address, and a button at the top to switch
+- English and Portuguese versions, each with its own address, city and currency, and a button at the top to switch
 - Animations that respect the reduced motion setting of the device
 - Structured data, a preview image for shared links and a custom 404 page
 
@@ -57,7 +57,7 @@ Everything published is in `public/`: a page for each language, one stylesheet a
 ## Technical decisions
 
 - **No framework.** A single page with little state does not need one. The script has 16 KB before compression.
-- **One page per language.** Each version has its own address, so it works without JavaScript, search engines find both, and the site does not have to store the choice in the browser. The English text was written for the page, not translated word by word. Both files are edited by hand, and CI fails when an element, a price or a duration is in only one of them.
+- **One page per language.** Each version has its own address, so it works without JavaScript, search engines find both, and the site does not have to store the choice in the browser. The English text was written for the page, not translated word by word. Each page also has its own city, prices, currency and time zone. Both files are edited by hand, and CI fails when an element or a duration is in only one of them, or when a page shows the currency of the other.
 - **Fallback written for the rare case.** The stylesheet describes the page with JavaScript, and a `<noscript>` block adapts it for the browsers without it. With the opposite order, the menu changed on the first paint and moved the page (a layout shift of 0.21).
 - **Files that can stay in the cache for a year.** The address of the stylesheet and of the script carries a hash of the content, and a changed photo gets a new name, so a new version never meets an old file.
 - **Strict Content Security Policy.** It allows no inline script or style, except for the `<noscript>` block, which is accepted by its hash. CI fails when the hash and the page do not match.
@@ -92,7 +92,7 @@ I wrote the brief: scope, visual direction, motion and performance rules, and th
 
 ## Credits
 
-The photos come from [Pexels](https://www.pexels.com), and [docs/CREDITS.md](docs/CREDITS.md) names each author. The fonts are [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) and [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), under the SIL Open Font License 1.1.
+The photos are by [RDNE Stock project](https://www.pexels.com/@rdne/), from [Pexels](https://www.pexels.com), all from the same session, and [docs/CREDITS.md](docs/CREDITS.md) links to each one. The fonts are [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) and [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), under the SIL Open Font License 1.1.
 
 ## License
 

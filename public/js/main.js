@@ -1,13 +1,16 @@
 // Navalha Norte: progressive enhancement. The page works without this file.
 
-// WhatsApp number (invalid placeholder on purpose). To change it across the whole site: npm run phone -- 55DDNUMBER
-const WHATSAPP = '5500000000000';
 
 // Everything this file writes on the page, in the language of the page. The rest of the text is in the HTML.
 const hours12 = (min) => `${Math.floor(min / 60) % 12 || 12}${min % 60 ? `:${String(min % 60).padStart(2, '0')}` : ''} ${min < 720 ? 'am' : 'pm'}`;
 const hours24 = (min) => `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+// Each language shows the same shop in another city, with its own number, time zone and map.
+// The numbers are placeholders on purpose. To change one across its pages: npm run phone -- NUMBER
 const TEXTS = {
   'pt-BR': {
+    whatsapp: '5500000000000',
+    timeZone: 'America/Sao_Paulo',
+    mapQuery: 'Centro, Rio Verde - GO',
     message: (service) => `Olá! Vi o site da Navalha Norte e quero agendar${service ? `: ${service}.` : ' um horário.'}`,
     photo: (alt, i, total) => `${alt} (${i} de ${total})`,
     days: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
@@ -25,6 +28,9 @@ const TEXTS = {
     map: 'Mapa do Centro de Rio Verde (GO) no Google Maps',
   },
   en: {
+    whatsapp: '15125550100',
+    timeZone: 'America/Chicago',
+    mapQuery: 'Downtown, Austin, TX',
     message: (service) => `Hi! I saw the Navalha Norte website and I'd like to book${service ? `: ${service}.` : ' a time.'}`,
     photo: (alt, i, total) => `${alt} (${i} of ${total})`,
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -39,7 +45,7 @@ const TEXTS = {
     hint: 'You can text us now. We’ll reply as soon as we open.',
     slotsOverHint: 'Today’s bookings are over. Text us to get the next open time.',
     todayTag: 'Today',
-    map: 'Map of downtown Rio Verde, Brazil, on Google Maps',
+    map: 'Map of downtown Austin, Texas, on Google Maps',
   },
 };
 const lang = document.documentElement.lang;
@@ -49,8 +55,8 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- WhatsApp links: all built from the constant ---------- */
-const waUrl = (service) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text.message(service))}`;
+/* ---------- WhatsApp links: all built from the number of the page ---------- */
+const waUrl = (service) => `https://wa.me/${text.whatsapp}?text=${encodeURIComponent(text.message(service))}`;
 
 for (const link of $$('[data-wa]')) link.href = waUrl(link.dataset.wa);
 
@@ -242,16 +248,16 @@ $('[data-carousel-controls]').hidden = false;
 // Runs right after layout, on load and on resize, so reading the sizes does not force a reflow
 new ResizeObserver(updateButtons).observe(carousel);
 
-/* ---------- Opening hours: open or closed now, in the America/Sao_Paulo time zone ---------- */
+/* ---------- Opening hours: open or closed now, in the time zone of the shop ---------- */
 // day of the week (0 = Sunday) -> [opens, closes] in hours; null = closed
 const HOURS = { 0: null, 1: null, 2: [9, 20], 3: [9, 20], 4: [9, 20], 5: [9, 20], 6: [8, 18] };
 const WEEKDAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-const saoPauloClock = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+const shopClock = new Intl.DateTimeFormat('en-US', {
+  timeZone: text.timeZone, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
 });
 
-const nowInSaoPaulo = () => {
-  const p = Object.fromEntries(saoPauloClock.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+const nowAtTheShop = () => {
+  const p = Object.fromEntries(shopClock.formatToParts(new Date()).map(({ type, value }) => [type, value]));
   return { day: WEEKDAY[p.weekday], minutes: Number(p.hour) * 60 + Number(p.minute) };
 };
 
@@ -269,7 +275,7 @@ const nextOpening = (day, minutes) => {
 const LAST_SLOT_MIN = 40;
 
 const updateStatus = () => {
-  const { day, minutes } = nowInSaoPaulo();
+  const { day, minutes } = nowAtTheShop();
   const h = HOURS[day];
   const lastSlot = h ? h[1] * 60 - LAST_SLOT_MIN : 0;
   const withinHours = Boolean(h) && minutes >= h[0] * 60 && minutes < h[1] * 60;
@@ -334,7 +340,7 @@ $('[data-map-hint]').hidden = false;
 mapBtn.addEventListener('click', () => {
   map.classList.add('is-loading');
   const iframe = document.createElement('iframe');
-  iframe.src = `https://www.google.com/maps?q=Centro,+Rio+Verde+-+GO&hl=${lang}&output=embed`;
+  iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(text.mapQuery)}&hl=${lang}&output=embed`;
   iframe.title = text.map;
   iframe.referrerPolicy = 'no-referrer-when-downgrade';
   iframe.allowFullscreen = true;

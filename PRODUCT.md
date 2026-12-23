@@ -38,7 +38,7 @@ A haircut at the booked time, no line: booking happens on WhatsApp, with the mes
 
 - Sections, in this order: sticky header, hero, services with prices, gallery (6–8 photos with lightbox), testimonials (3–4), opening hours with an "Aberto agora / Fechado agora" (open/closed now) indicator, location with a map facade, footer and floating WhatsApp button. The header has a button that switches between Portuguese and English.
 - Opening hours: Tue to Fri 9 am–8 pm, Sat 8 am–6 pm, closed on Sun and Mon (America/Sao_Paulo time zone).
-- Fictional address: "Rua Exemplo, 100 – Centro, Rio Verde – GO". The map points to "Centro, Rio Verde - GO".
+- Fictional address: "Rua Exemplo, 100 – Centro, Rio Verde – GO". The map points to "Centro, Rio Verde - GO". The English page shows the same shop in Austin, Texas ("100 Example Street"), with US dollars, Central Time and its own placeholder number.
 - WhatsApp links work without JS; the JS only personalizes them.
 - One HTML file per language (`/` and `/en/`), with the same structure. The choice is in the address and nothing is stored.
 - No analytics, cookies, trackers or third-party resources before the click on the map.

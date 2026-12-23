@@ -8,26 +8,34 @@ const RAW = 'raw';
 const OUT = '../public/img';
 
 // Pexels id -> local name, widths and optional crop (width/height ratio)
-// crop: crop box in fractions of the photo ({ left, top, width, height }), to remove brands and signage
+// All the photos are from the same session, in one barbershop, so the page looks like a real place.
+// crop: crop box in fractions of the photo ({ left, top, width, height }), to frame it or to leave someone out
 // grade: light grade towards the house palette (darker and warmer), with the given brightness
 // A changed photo gets a new name: /img/* is served with a one-year immutable cache.
+// Photos that are not in raw/ are skipped, so one photo can be rebuilt alone.
 const PHOTOS = [
-  { id: '2521978', name: 'hero-navalha', widths: [480, 800, 1200], ratio: 4 / 5, focusY: 0.12 },
-  { id: '3356174', name: 'maquina-degrade', widths: [480, 800, 1280], grade: 0.84 },
+  { id: '7697481', name: 'hero-barbeiro', widths: [480, 800, 1200], crop: { left: 0.285, top: 0, width: 0.5333, height: 1 }, grade: 0.88 },
+  { id: '7697644', name: 'maquina-espelho', widths: [480, 800, 1280], crop: { left: 0.195, top: 0, width: 0.76, height: 1 }, grade: 0.9 },
   { id: '7697709', name: 'cadeira-bancada', widths: [480, 800, 1280], grade: 0.95 },
-  { id: '3654937', name: 'navalha-antiga', widths: [480, 800, 1280] },
-  { id: '5584458', name: 'tesoura-pente', widths: [480, 800, 1280] },
-  { id: '19287846', name: 'barba-navalha', widths: [480, 800, 1280] },
+  { id: '7697679', name: 'tesoura-barba', widths: [480, 800, 1280], grade: 0.95 },
+  { id: '7697441', name: 'navalha-lateral', widths: [480, 800, 1280], crop: { left: 0.16, top: 0, width: 0.72, height: 1 }, grade: 0.86 },
+  { id: '7697661', name: 'pente-perfil', widths: [480, 800, 1280], crop: { left: 0.1, top: 0, width: 0.75, height: 1 }, grade: 0.86 },
   { id: '7697490', name: 'navalha-tesoura', widths: [480, 800, 1280] },
   { id: '7697280', name: 'tesoura-volume', widths: [480, 800, 1280] },
-  { id: '3992850', name: 'cadeiras-couro', widths: [480, 800, 1280], grade: 0.93 },
+  { id: '7697443', name: 'barbeiro-salao', widths: [480, 800, 1280], crop: { left: 0.05, top: 0, width: 0.76, height: 1 }, grade: 0.88 },
 ];
 
 await fs.mkdir(OUT, { recursive: true });
-const manifest = {};
+const manifest = JSON.parse(await fs.readFile('image-manifest.json', 'utf8'));
+for (const name of Object.keys(manifest)) if (!PHOTOS.some((p) => p.name === name)) delete manifest[name];
 
 for (const p of PHOTOS) {
-  let base = sharp(path.join(RAW, `${p.id}.jpg`)).rotate();
+  const raw = path.join(RAW, `${p.id}.jpg`);
+  if (!(await fs.stat(raw).catch(() => null))) {
+    console.log(`${p.name}: raw/${p.id}.jpg not found, skipped`);
+    continue;
+  }
+  let base = sharp(raw).rotate();
   const meta = await base.metadata();
   let { width, height } = meta;
   if (p.crop) {

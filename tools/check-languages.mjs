@@ -1,5 +1,6 @@
 // Checks that the Portuguese and the English pages stay the same page: same elements in the same order,
-// same photos, prices and durations, links to each other and nothing left untranslated.
+// same photos and durations, links to each other and nothing left untranslated. Each page has its own currency:
+// every price on the board must also be in the structured data, and no price can use the currency of the other page.
 // Usage: node tools/check-languages.mjs (from any folder; no dependencies)
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +8,7 @@ import { PAGES, PUBLIC } from './pages.mjs';
 
 const SITE = 'https://navalha-norte.gustavoabreudias86.workers.dev/';
 // Names that keep their accents in the English page
-const NAMES = /Brasília|Goiás|Português|, versão em português/g;
+const NAMES = /Português|, versão em português/g;
 const errors = [];
 const read = (file) => readFileSync(join(PUBLIC, file), 'utf8').replace(/\r\n?/g, '\n');
 const attribute = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
@@ -40,9 +41,16 @@ for (const { pt: ptFile, en: enFile } of PAGES) {
   if (!en.includes('<html lang="en">')) errors.push(`${enFile}: lang must be en`);
 
   compare('element', skeleton(pt), skeleton(en), enFile);
-  // Prices on the page ("R$ 40", with or without a tag in between) and in the structured data ("price": "40")
-  const price = /(?:R\$(?:<[^>]+>|&nbsp;|\s)*|"price": ")(\d+)/g;
-  compare('price', matches(pt, price), matches(en, price), enFile);
+  // Prices on the board ("R$ 40" or "$35") and in the structured data ("price": "40.00", "priceCurrency": "BRL")
+  for (const [file, html, board, currency, foreign] of [
+    [ptFile, pt, /<span class="sr-only">R\$ (\d+)<\/span>/g, 'BRL', /US\$|USD|[^R]\$\d/],
+    [enFile, en, /<span class="sr-only">\$(\d+)<\/span>/g, 'USD', /R\$|BRL/],
+  ]) {
+    const prices = matches(html, board);
+    const offers = matches(html, new RegExp(`"price": "(\\d+)\\.00", "priceCurrency": "${currency}"`, 'g'));
+    if (prices.join() !== offers.join()) errors.push(`${file}: prices on the board (${prices}) and in the structured data (${offers}) differ`);
+    if (foreign.test(html)) errors.push(`${file}: "${html.match(foreign)[0]}" is the currency of the other page`);
+  }
   compare('duration', matches(pt, /(\d+) minutos/g), matches(en, /(\d+) minutes/g), enFile);
   compare('id', matches(pt, /data-alt-id="([^"]+)"/g), matches(en, /<section[^>]*\sid="([^"]+)" data-alt-id/g), enFile);
   compare('id', matches(pt, /<section[^>]*\sid="([^"]+)" data-alt-id/g), matches(en, /data-alt-id="([^"]+)"/g), enFile);

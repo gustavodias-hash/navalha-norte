@@ -29,11 +29,11 @@ Abra o [site](https://navalha-norte.gustavoabreudias86.workers.dev), de preferê
 ## Recursos
 
 - Tabela de preços no estilo de um cardápio antigo de barbearia, com um link de agendamento por serviço
-- Situação do horário no fuso de Brasília, que também sabe quando o último encaixe do dia já passou
+- Situação do horário no fuso da barbearia, que também sabe quando o último encaixe do dia já passou
 - Galeria de fotos que funciona por toque, teclado e leitor de tela
 - Depoimentos em um carrossel que nunca se move sozinho
 - Mapa que só carrega depois de um clique
-- Versões em português e em inglês, cada uma com o próprio endereço, e um botão no topo para trocar
+- Versões em português e em inglês, cada uma com o próprio endereço, a própria cidade e a própria moeda, e um botão no topo para trocar
 - Animações que respeitam a opção de movimento reduzido do aparelho
 - Dados estruturados, imagem de prévia para links compartilhados e página 404 própria
 
@@ -57,7 +57,7 @@ Tudo o que é publicado está em `public/`: uma página para cada idioma, uma fo
 ## Decisões técnicas
 
 - **Sem framework.** Uma página só, com pouco estado, não precisa de um. O script tem 16 KB antes da compressão.
-- **Uma página por idioma.** Cada versão tem o próprio endereço, então funciona sem JavaScript, os buscadores encontram as duas e o site não precisa guardar a escolha no navegador. O inglês foi escrito para a página, não traduzido palavra por palavra. Os dois arquivos são editados à mão, e o CI falha quando um elemento, um preço ou uma duração está em só um deles.
+- **Uma página por idioma.** Cada versão tem o próprio endereço, então funciona sem JavaScript, os buscadores encontram as duas e o site não precisa guardar a escolha no navegador. O inglês foi escrito para a página, não traduzido palavra por palavra. Cada página também tem a própria cidade, os próprios preços, a moeda e o fuso horário. Os dois arquivos são editados à mão, e o CI falha quando um elemento ou uma duração está em só um deles, ou quando uma página mostra a moeda da outra.
 - **Alternativa escrita para o caso raro.** A folha de estilo descreve a página com JavaScript, e um bloco `<noscript>` a adapta para os navegadores sem ele. Na ordem contrária, o menu mudava no primeiro desenho da tela e deslocava a página (um layout shift de 0,21).
 - **Arquivos que podem ficar um ano no cache.** O endereço da folha de estilo e do script leva um hash do conteúdo, e uma foto alterada ganha um nome novo, então uma versão nova nunca encontra um arquivo antigo.
 - **Content Security Policy restrita.** Ela não aceita script nem estilo dentro da página, a não ser o bloco `<noscript>`, liberado pelo hash. O CI falha quando o hash e a página não batem.
@@ -92,7 +92,7 @@ Eu escrevi o brief: escopo, direção visual, regras de animação e desempenho,
 
 ## Créditos
 
-As fotos são do [Pexels](https://www.pexels.com), e [docs/CREDITS.md](docs/CREDITS.md) traz o autor de cada uma. As fontes são [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) e [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), sob a SIL Open Font License 1.1.
+As fotos são de [RDNE Stock project](https://www.pexels.com/@rdne/), do [Pexels](https://www.pexels.com), todas da mesma sessão, e [docs/CREDITS.md](docs/CREDITS.md) traz o link de cada uma. As fontes são [Big Shoulders Display](https://fonts.google.com/specimen/Big+Shoulders+Display) e [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk), sob a SIL Open Font License 1.1.
 
 ## Licença
 
