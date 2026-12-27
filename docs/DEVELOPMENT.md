@@ -13,6 +13,8 @@ npm run dev
 
 Wrangler serves `public/` at `http://localhost:8787` with the same headers as in production. Any static server also shows the page, but without the headers.
 
+The HTML already has all the content and the links. The script adds the opening status, the gallery viewer, the carousel buttons and the map. The site also has structured data, a preview image for shared links and a 404 page for each language.
+
 ## Project structure
 
 ```text
@@ -54,8 +56,12 @@ On each push, CI runs `check`, opens both pages in a browser with `npm test` and
 
 - **Page:** make the same change in the other language and run `npm run check`.
 - **Stylesheet or script:** run `npm run stamp`. They stay in the cache for a year, so the hash must change.
-- **Photo:** give it a new name and update the references. The photos also stay in the cache for a year.
+- **Photo:** give it a new name and update the references. The photos also stay in the cache for a year, and with a new name or hash a new version never meets an old file.
 - **Style of the `<noscript>` block:** run `npm run check`, which prints the new hash, and put it in `style-src`, in `public/_headers`.
+
+### Without JavaScript
+
+The stylesheet describes the page with JavaScript, and a `<noscript>` block adapts it for the browsers without it. With the opposite order, the menu changed on the first paint and moved the page (a layout shift of 0.21).
 
 ### WhatsApp number
 
@@ -78,15 +84,16 @@ npx wrangler login   # once
 npm run deploy
 ```
 
-After a deployment that changes the page, run [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile) three times on the page of each language and write the medians and the date in "Quality", in both READMEs. The goal is at least 90 in the four categories.
+After a deployment that changes the page, run [PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fnavalha-norte.gustavoabreudias86.workers.dev%2F&form_factor=mobile) three times on the page of each language and write the medians and the date in "PageSpeed Insights", in both READMEs. The goal is at least 90 in the four categories.
 
 ## Design
 
-The brief is in `PRODUCT.md` and `.impeccable/surfaces/public-index-html.md`. These choices came from it:
+The brief is in `PRODUCT.md` and `.impeccable/surfaces/public-index-html.md`: scope, visual direction, motion and performance rules, and the definition of done. These choices came from it:
 
 - **Look:** the painted sign, the price board and the mirror of a classic barbershop, with the stripes of the pole as the recurring motif.
 - **Fonts:** Big Shoulders Display for the headings, because it recalls a shop sign, and Schibsted Grotesk for the text. Only the first one is preloaded.
 - **Photos:** all from the same session, in one barbershop and with the same barber, so the page looks like a real place. No readable brands, and a light adjustment to warm and dark tones.
+- **Price board:** in the style of an old barbershop menu, with a booking link for each service.
 - **Prices:** invented, but plausible for each city: from R$ 15 to R$ 65 in Rio Verde and from $12 to $55 in Austin.
 
 ### Motion

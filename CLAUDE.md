@@ -57,7 +57,7 @@ wrangler.jsonc     Worker name and assets config
 - **Decorative animation lasts 5 s at most** (WCAG 2.2.2). The pole spins for the first 5 s after load, then only on hover; the open-now dot pulses twice. Animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
 - **No inline script, event handlers or `style` attributes:** the CSP in `public/_headers` blocks them. After editing the `<noscript><style>`, put the new hash in `style-src` (`npm run check` prints it).
 - **No third-party requests before the click on the map.** No CDN, web fonts, analytics or cookies.
-- **PageSpeed Insights mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and write the medians and the date in "Quality", in both READMEs.
+- **PageSpeed Insights mobile ≥ 90 in all four categories** on the live site. After a deploy that affects the page, run it three times and write the medians and the date in "PageSpeed Insights", in both READMEs.
 - The page works without JS. WhatsApp links are real `href`s in the HTML; the JS only rebuilds them. Change the number only with `npm run phone`.
 - Everything made up (business, prices, testimonials) stays labeled as sample or fictional.
 - Text contrast meets WCAG AA; touch targets are at least 44 px.
@@ -67,10 +67,10 @@ wrangler.jsonc     Worker name and assets config
 Summary of the standard shared by all of the author's public repositories:
 
 - **Language:** code, comments, internal messages, technical docs, commits, tags, releases and the GitHub About are in English. The interface is in Brazilian Portuguese and in US English, each with its own anchors (`#servicos` and `#services`). File names in `/img/` stay in Portuguese.
-- **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order: Try it, Features, Screenshots, How it works, Technical decisions, Quality, Development, How it was built, Credits, License. Update both together. They present the project; the tools, the structure, the deployment and the design choices are in `docs/DEVELOPMENT.md`, and the author of each photo is in `docs/CREDITS.md`. Each measurement has its date.
+- **README:** `README.md` (English) and `README.pt-BR.md` (Portuguese) have the same content in the same order, with up to 400 words of text each, without counting tables, images and code. There is no fixed list of sections. Update both together. They present the project; the tools, the structure, the deployment and the design choices are in `docs/DEVELOPMENT.md`, and the author of each photo is in `docs/CREDITS.md`. Each measurement has its date.
 - **Never rename** published resources (the Worker name `navalha-norte`), secrets, bindings or stored values.
-- **Commits:** Conventional Commits, imperative mood, using the GitHub noreply email. Do not rewrite history.
-- **Releases:** SemVer tags `vX.Y.Z`, titled `vX.Y.Z · <short summary>`, with notes in English (Highlights, Quality, How it was built).
+- **Commits:** Conventional Commits, imperative mood, using the GitHub noreply email. One change per commit, made when it is ready and its test passes, with a title of up to 72 characters and a body, up to 3 lines, only when the reason is not obvious. Never rewrite pushed history or change a date. A push, a pull request, a release or a deploy needs the author's authorization.
+- **Releases:** SemVer tags `vX.Y.Z`, titled `vX.Y.Z · <short summary>`, with notes in English of up to 80 words on what changed for the visitor.
 - **Screenshots:** `docs/screenshots/<screen>-<device>-<theme>.webp` in English and the same name with `-pt` in Portuguese, each used by the README of that language, `mobile` at 390 px and `desktop` at 1440 px, up to about 150 KB each, without scrollbars.
 - **Social preview:** `docs/social-preview.png` (1280×640), captured from `tools/social-preview.html`.
 - **Credit:** the footer shows "Desenvolvido por Gustavo Abreu Dias" (linked to the GitHub profile) and "Código-fonte" (linked to the repository), "Built by" and "Source code" in English.
